@@ -3,4 +3,4 @@ category: hire-us
 title: Scale without spending a fortune on it
 ---
 
-Senior engineers, no layers of management to pay for.
+Each Developer 2.0 does the work of a whole team.

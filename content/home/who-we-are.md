@@ -1,5 +1,5 @@
 ---
-lead: A team of Full-stack Developers 2.0.
+lead: A team of Full-stack Developers 2.0
 skillsTitle: 'Every engineer brings all four:'
 ---
 
