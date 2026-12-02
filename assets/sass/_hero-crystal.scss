@@ -1,0 +1,28 @@
+// Styles for the rotating crystal hero video, see `layouts/partials/hero-crystal.html`.
+//
+// Not imported anywhere: the homepage hero now shows the Full-stack Developer 2.0
+// illustration. Import this file from the page bundle that renders the partial.
+
+.hero-crystal {
+  aspect-ratio: 166 / 71;
+  flex-shrink: 0;
+  margin-bottom: 100px;
+  mask-composite: intersect;
+  mask-image: linear-gradient(to top, transparent, black 4rem), linear-gradient(to right, transparent, black 4rem), linear-gradient(to left, transparent, black 4rem);
+  max-width: 1140px;
+  min-height: 440px;
+  object-fit: cover;
+  pointer-events: none;
+  position: relative;
+  transform: scaleX(-1);
+  user-select: none;
+  width: 300%;
+  z-index: 1;
+  @include media-up(lg) {
+    margin-bottom: 140px;
+    margin-right: -5rem;
+    margin-top: -3rem;
+    max-width: 1660px;
+    width: 120%;
+  }
+}

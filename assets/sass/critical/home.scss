@@ -13,156 +13,277 @@
   }
 
   &--hero {
-    background-color: #3f13a8;
-    display: flex;
-    justify-content: center;
+    background-color: $hero-violet;
     overflow: hidden;
+    padding-bottom: 2.5rem;
+    padding-top: 6rem;
     position: relative;
-
-    &::after {
-      background: linear-gradient(
-        335deg,
-        rgba(94, 0, 169, 0.6) 10%,
-        rgba(223, 119, 119, 0) 60%
-      );
-      bottom: 0;
-      content: '';
-      left: 0;
-      opacity: 0.6;
-      position: absolute;
-      right: 0;
-      top: 0;
-      z-index: 3;
+    @include media-up(md) {
+      padding-top: 5.75rem;
+    }
+    @include media-up(lg) {
+      padding-bottom: 4rem;
+      padding-top: 9rem;
+    }
+    @include media-up(xl) {
+      padding-bottom: 5rem;
+      padding-top: 12.25rem;
     }
 
-    &-body {
-      bottom: 45%;
-      max-width: $container-default-max-width;
-      padding: 0 1.25rem;
-      position: absolute;
-      width: 100%;
-      z-index: 10;
-      @include media-up(md) {
-        bottom: 40%;
+    // The design's warm glow is missing on purpose. It belongs underneath the
+    // illustration, but the illustration still carries its own opaque violet
+    // background, so a glow below it would only light up the bare section and
+    // outline the artwork's rectangle, and a glow above it tints the figure.
+    // Once the artwork arrives cut out on transparency, put it back here as a
+    // radial-gradient on this element:
+    //   circle 23rem at 52% 77% below lg, circle 40.625rem at 75% 58% from lg,
+    //   rgba(255, 90, 0, 0.255) 0%, rgba(230, 77, 64, 0.15) 30%,
+    //   rgba(128, 38, 153, 0.045) 60%, rgba(61, 20, 168, 0) 100%
+
+    &-inner {
+      display: grid;
+      // The spacing between the hero's parts is set per element, so that the
+      // illustration can sit tight under the heading.
+      gap: 0;
+      @include media-up(lg) {
+        align-items: center;
+        // minmax(0, …) keeps the illustration, which is wider than its column
+        // on purpose, from stretching the track and squeezing the heading.
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
+    }
+
+    // On phones and tablets the illustration sits between the heading and the
+    // button, the way the 375 and 768 designs have it. `display: contents`
+    // lifts the copy's own children into the hero grid so the two can
+    // interleave; from 992 up, where the design goes to two columns, the copy
+    // is one block again and the illustration sits beside it.
+    &-body {
+      display: contents;
+      @include media-up(lg) {
+        display: block;
+        // Keeps the copy above the illustration, whose violet padding reaches
+        // into this column on wide screens.
+        position: relative;
+        z-index: 2;
+      }
+    }
+
+    &-head {
+      order: 1;
     }
 
     &-tagline {
       color: $white;
-      @include media-up(xl) {
+      // The site's default line-height of 2 would add half a line of air above
+      // and below the eyebrow. The design sets this single short line solid, so
+      // the box is exactly the font size and the heading follows 12px below.
+      line-height: 1;
+      // 16px on phones, 18px from the tablet design up
+      @include media-up(md) {
         font-size: $font-size-bigger;
       }
     }
 
     h1 {
       color: $white;
-      margin-top: 1rem;
-      @include media-up(xl) {
-        margin-top: 2rem;
-      }
-    }
-
-    &-video {
-      aspect-ratio: 166 / 71;
-      flex-shrink: 0;
-      margin-bottom: 100px;
-      mask-composite: intersect;
-      mask-image: linear-gradient(to top, transparent, black 4rem), linear-gradient(to right, transparent, black 4rem), linear-gradient(to left, transparent, black 4rem);
-      max-width: 1140px;
-      min-height: 440px;
-      object-fit: cover;
-      pointer-events: none;
-      position: relative;
-      transform: scaleX(-1);
-      user-select: none;
-      width: 300%;
-      z-index: 1;
+      margin-top: 0.75rem;
       @include media-up(lg) {
-        margin-bottom: 140px;
-        margin-right: -5rem;
-        margin-top: -3rem;
-        max-width: 1660px;
-        width: 120%;
-      }
-    }
-
-    &-footer {
-      align-items: flex-start;
-      bottom: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      max-width: $container-default-max-width;
-      padding-inline: 1.25rem;
-      position: absolute;
-      width: 100%;
-      z-index: 10;
-      @include media-up(md) {
-        align-items: center;
-        bottom: 2.5rem;
-        flex-direction: row;
-        gap: 2rem;
-      }
-      @include media-up(lg) {
-        bottom: 3.5rem;
+        margin-top: 1rem;
       }
       @include media-up(xl) {
-        bottom: 5rem;
+        // The hero's own size: at the global 4.5rem "great products" no longer
+        // fits the column on one line, as the design has it.
+        font-size: 4.25rem;
       }
     }
 
     &-cta {
-      margin-right: auto;
+      margin-top: 2.5rem;
+      order: 3;
+      width: 100%;
+      @include media-up(md) {
+        // The tablet design centres the button under the illustration.
+        margin-inline: auto;
+        margin-top: 2rem;
+        width: auto;
+      }
+      @include media-up(lg) {
+        margin-inline: 0;
+        margin-top: 2.5rem;
+      }
+      @include media-up(xl) {
+        margin-top: 3rem;
+      }
+    }
+
+    &-footer {
+      align-items: center;
+      display: flex;
+      // The two groups fill the row at 375 exactly, as the design has them, so
+      // on anything narrower they go one under the other instead of breaking
+      // the labels apart.
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+      order: 4;
+      @include media-up(md) {
+        gap: 2rem;
+        // Centred as a pair under the button, as the tablet design has it.
+        justify-content: center;
+        margin-top: 2rem;
+      }
+      @include media-up(lg) {
+        justify-content: flex-start;
+        margin-top: 3rem;
+      }
+      @include media-up(xl) {
+        margin-top: 5rem;
+      }
     }
 
     &-loved {
       align-items: center;
       display: flex;
-      gap: 0.75rem;
+      gap: 0.5rem;
+      @include media-up(md) {
+        gap: 0.75rem;
+      }
 
       &-avatars {
         display: flex;
 
-        img {
-          border-radius: 50%;
-          border: 2px solid $primary-violet;
-          display: block;
-          height: auto;
-          margin-left: -1rem;
-          max-width: 2.5rem;
+        // The overlap sits on the wrappers, not on the images: image.html puts
+        // every picture inside a <picture>, so the images are never the first
+        // child themselves and the first avatar would hang out of the column.
+        > * {
+          margin-left: -0.875rem;
+          @include media-up(md) {
+            margin-left: -1rem;
+          }
 
           &:first-child {
             margin-left: unset;
           }
         }
+
+        img {
+          border-radius: 50%;
+          border: 2px solid $hero-violet;
+          display: block;
+          height: auto;
+          max-width: 2rem;
+          @include media-up(md) {
+            max-width: 2.5rem;
+          }
+        }
       }
 
+      // 13/18 on phones and 14/20 from 768 up, as the design has it: at the
+      // site's default 14/21 the two groups no longer fit one row at 375.
       &-text {
         color: $white;
-        font-size: $font-size-smaller;
-        line-height: 1.5;
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        @include media-up(md) {
+          font-size: $font-size-smaller;
+          line-height: 1.45;
+        }
       }
     }
 
     &-clutch {
       align-items: center;
       display: flex;
-      gap: 0.75rem;
+      gap: 0.5rem;
+      @include media-up(md) {
+        gap: 0.75rem;
+      }
+
+      > img {
+        height: auto;
+        max-width: 1.75rem;
+        @include media-up(md) {
+          max-width: 2.1875rem;
+        }
+      }
 
       &-text {
         align-items: flex-start;
         color: $white;
         display: flex;
         flex-direction: column;
-        font-size: $font-size-smaller;
+        font-size: 0.8125rem;
         gap: 0.125rem;
-        line-height: 1.5;
+        line-height: 1.4;
+        @include media-up(md) {
+          font-size: $font-size-smaller;
+          line-height: 1.45;
+        }
 
         img {
           display: block;
           max-height: 1rem;
           width: auto;
         }
+      }
+    }
+
+    // The illustration is wider than the figure it contains: the violet padding
+    // around it matches the hero background, so it can run past the container
+    // and off the viewport without showing a seam. The negative margins below
+    // put the figure itself where the design has it.
+    // Up to the two-column layout the artwork runs the full width of the
+    // viewport, as the design has it. Its own violet padding bleeds past the
+    // container either way, and the hero clips it.
+    &-visual {
+      display: flex;
+      justify-content: center;
+      margin-inline: -1.25rem;
+      margin-top: 1rem;
+      order: 2;
+      @include media-up(md) {
+        // On tablets the artwork is a fixed 700px wide, centred, and sits
+        // directly under the heading.
+        margin-inline: 0;
+        margin-top: 0;
+      }
+      @include media-up(lg) {
+        justify-content: flex-end;
+        margin-inline: 0 -7.875rem;
+        margin-top: 0;
+      }
+      @include media-up(xl) {
+        margin-right: -9.375rem;
+      }
+    }
+
+    &-image {
+      // The export carries a three-pixel darker column on its right edge, which
+      // shows as a seam wherever the artwork ends inside the section. Trim it —
+      // the drawing itself is nowhere near that edge.
+      clip-path: inset(0 0.5% 0 0);
+      display: block;
+      height: auto;
+      // The drawing is off-centre inside that same export: 161px of plain
+      // violet on its left against 108px on its right, so a centred file puts
+      // the figure 3.3% of its width to the right of the heading, the button
+      // and the social proof. Nudge it back wherever the design centres the
+      // artwork; from 992 up it is placed by its edges instead.
+      transform: translateX(-3.3%);
+      max-width: none;
+      width: 100%;
+      @include media-up(md) {
+        // Sized so the figure inside matches the tablet design: the artwork
+        // carries its own violet padding, so the file is wider than the drawing.
+        width: 41rem;
+      }
+      @include media-up(lg) {
+        transform: none;
+        width: 41.5625rem;
+      }
+      @include media-up(xl) {
+        width: 50.25rem;
       }
     }
   }

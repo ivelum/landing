@@ -5,103 +5,155 @@
 
 {{- define "styles" }}
   {{- partial "styles.html" "home" }}
-  {{- with .Resources.Get "img/hero-video-cover.png" }}
-  <link rel="preload" as="image" href="{{ .RelPermalink }}" fetchpriority="high">
+  {{- with .Resources.Get "img/hero-developer.png" }}
+  {{/* Mirrors the <source> that image.html renders for the hero, so the preload
+       fetches the same file the browser picks. */}}
+  {{- $hero1x := (.Resize "804x").Process "webp" }}
+  {{- $hero2x := .Process "webp" }}
+  <link
+    rel="preload"
+    as="image"
+    href="{{ $hero1x.RelPermalink }}"
+    imagesrcset="{{ $hero1x.RelPermalink }}, {{ $hero2x.RelPermalink }} 2x"
+    type="image/webp"
+    fetchpriority="high"
+  >
   {{- end }}
 {{- end }}
 
 {{- define "main" }}
   <div class="home">
   <main class="home--hero">
-    <div class="home--hero-body">
-      <div class="home--hero-tagline">Since 2003</div>
-      <h1>
-        Let's build<br/>great things together
-      </h1>
-    </div>
-    <div class="home--hero-footer">
-      <a href="/contact/" data-contact-open="contact" class="btn btn-big btn-with-arrow home--hero-cta">
-        Get in touch
-        {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
-      </a>
-      <div class="home--hero-loved">
-        <div class="home--hero-loved-avatars">
-          {{ partial "image.html" (dict
-               "Img" (.Resources.Get "img/avatars/alex-ford.png")
-               "Alt" "Alex Ford"
-               "Width" 40
-             ) }}
-          {{ partial "image.html" (dict
-               "Img" (.Resources.Get "img/avatars/zach-levine.jpeg")
-               "Alt" "Zach Levine"
-               "Width" 40
-             ) }}
-          {{ partial "image.html" (dict
-               "Img" (.Resources.Get "img/avatars/justin-demaris.png")
-               "Alt" "Justin Demaris"
-               "Width" 40
-             ) }}
+    <div class="container home--hero-inner">
+      <div class="home--hero-body">
+        <div class="home--hero-head">
+          <div class="home--hero-tagline">Since 2003</div>
+          <h1>
+            Let's build great products together
+          </h1>
         </div>
-        <div class="home--hero-loved-text">
-          Loved by 50+<br/>Founders
+        <a href="/contact/" data-contact-open="contact" class="btn btn-big btn-with-arrow home--hero-cta">
+          Get in touch
+          {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
+        </a>
+        <div class="home--hero-footer">
+          <div class="home--hero-loved">
+            <div class="home--hero-loved-avatars">
+              {{ partial "image.html" (dict
+                   "Img" (.Resources.Get "img/avatars/alex-ford.png")
+                   "Alt" "Alex Ford"
+                   "Width" 40
+                 ) }}
+              {{ partial "image.html" (dict
+                   "Img" (.Resources.Get "img/avatars/zach-levine.jpeg")
+                   "Alt" "Zach Levine"
+                   "Width" 40
+                 ) }}
+              {{ partial "image.html" (dict
+                   "Img" (.Resources.Get "img/avatars/justin-demaris.png")
+                   "Alt" "Justin Demaris"
+                   "Width" 40
+                 ) }}
+            </div>
+            <div class="home--hero-loved-text">
+              Loved by 50+<br/>Founders
+            </div>
+          </div>
+          <div class="home--hero-clutch">
+            {{ partial "image.html" (dict
+                 "Img" ($.Resources.Get "img/logo-clutch.svg")
+                 "Alt" "Clutch"
+                 "Width" 35
+               ) }}
+            <div class="home--hero-clutch-text">
+              {{ partial "image.html" (dict
+                   "Img" ($.Resources.Get "img/clutch-stars.svg")
+                   "Alt" "Clutch Review Rating"
+                   "Width" 88
+                 ) }}
+              5.0 Review Rating
+            </div>
+          </div>
         </div>
       </div>
-      <div class="home--hero-clutch">
+      <div class="home--hero-visual">
         {{ partial "image.html" (dict
-             "Img" ($.Resources.Get "img/logo-clutch.svg")
-             "Alt" "Clutch"
-             "Width" 35
+             "Img" (.Resources.Get "img/hero-developer.png")
+             "Class" "home--hero-image"
+             "Alt" "A Full-stack Developer 2.0 — product, design, engineering and security in one engineer"
+             "Width" 804
            ) }}
-        <div class="home--hero-clutch-text">
-          {{ partial "image.html" (dict
-             "Img" ($.Resources.Get "img/clutch-stars.svg")
-             "Alt" "Clutch Review Rating"
-             "Width" 88
-           ) }}
-          5.0 Review Rating
+      </div>
+    </div>
+  </main>
+
+  {{ with .GetPage "who-we-are" }}
+    <div class="container home--who-we-are">
+      <div class="home--who-we-are-body">
+        {{ partial "heading.html" (dict
+          "Level" 2
+          "Text" "Who we are"
+        ) }}
+        <div class="home--who-we-are-lead">{{ .Params.lead }}</div>
+        <div class="home--who-we-are-text">{{ .Content }}</div>
+      </div>
+      <div class="home--who-we-are-skills">
+        <div class="home--who-we-are-skills-title">{{ .Params.skillsTitle }}</div>
+        <div class="home--who-we-are-skills-list">
+        {{- range sort (where $.Pages "Params.category" "skill") "File.Path" }}
+          <div class="home--who-we-are-skill">
+            <div class="home--who-we-are-skill-head">
+              <div class="home--who-we-are-skill-icon">
+                {{ partial "image.html" (dict
+                     "Img" ($.Resources.Get .Params.image)
+                     "Alt" ""
+                     "Width" 18
+                   ) }}
+              </div>
+              {{ .Title }}
+            </div>
+            <div class="home--who-we-are-skill-text">{{ .Content }}</div>
+          </div>
+        {{- end }}
         </div>
       </div>
     </div>
-    <video
-      class="home--hero-video"
-      poster='{{ (.Resources.Get "img/hero-video-cover.png").RelPermalink }}'
-      width="100%"
-      autoPlay
-      loop
-      muted
-      preload="auto"
-      playsInline
-      id="hero-video"
-    >
-      <source type="video/webm" src='{{(.Resources.Get "img/hero-video.webm").RelPermalink}}' />
-      <source type="video/mp4" src='{{(.Resources.Get "img/hero-video.mp4").RelPermalink}}' />
-      <img
-        class="home--hero-video"
-        src='{{ (.Resources.Get "img/hero-video-cover.png").RelPermalink }}'
-        alt="Experts in software development"
-      />
-    </video>
-  </main>
+  {{ end }}
 
   <div class="container">
     {{ partial "heading.html" (dict
       "Level" 2
-      "Text" "Hire us if you need to..."
+      "Anchor" "hire-developer-2-0"
+      "Text" (`Hire <span class="home--hire-us-accent">Developer 2.0</span> if you need to...` | safeHTML)
     ) }}
     <div class="home--hire-us">
-      <div class="home--hire-us-list">
-        {{- (.GetPage "hire-us-list").Content }}
+    {{- range sort (where .Pages "Params.category" "hire-us") "File.Path" }}
+      {{- $item := . }}
+      <div class="home--hire-us-item">
+        <div class="home--hire-us-item-title">
+          {{- with .Params.link -}}
+            <a href="{{ . }}">{{ $item.Title }}</a>
+          {{- else -}}
+            {{ $item.Title }}
+          {{- end -}}
+        </div>
+        <div class="home--hire-us-item-text">{{ .Content }}</div>
       </div>
+    {{- end }}
       <div class="home--hire-us-book">
         {{- (.GetPage "hire-us-book").Content }}
-        {{ partial "author-card.html" (dict
-          "Avatar" (resources.Get "img/avatars/denis-stebunov.png")
-          "Name" "Denis Stebunov"
-          "Position" "CTO at ivelum"
-        ) }}
-        <a href="https://calendly.com/ivelum/consultation" data-contact-open="book" class="btn btn-small btn-outline-violet">
-          Book a free consultation
-        </a>
+        <div class="home--hire-us-book-footer">
+          {{ partial "author-card.html" (dict
+            "Avatar" (resources.Get "img/avatars/denis-stebunov.png")
+            "Name" "Denis Stebunov"
+            "Position" "CTO at ivelum"
+            "Class" "home--hire-us-author"
+          ) }}
+          <a href="https://calendly.com/ivelum/consultation" data-contact-open="book" class="btn btn-small btn-with-arrow">
+            Book a free consultation
+            {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
+          </a>
+        </div>
       </div>
     </div>
   </div>

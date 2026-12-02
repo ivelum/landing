@@ -57,3 +57,15 @@ $border-radius-default: 6px;
 
 // Pastel backgrounds for the focus areas tiles, applied in order
 $area-colors: #fce8c3, #d9ebfb, #d5f0e2, #f8f1c0, #dce2fb, #fddfd0, #f7dae8;
+
+// Homepage hero. A touch deeper than $primary-violet: the hero illustration
+// carries this exact shade as its own background, so the two have to match for
+// the artwork to blend into the section.
+$hero-violet: #3e14a8;
+
+// Accents for the four skills of a Full-stack Developer 2.0 — product, design,
+// engineering, security — applied in that order
+$skill-colors: #ee7430, #8e44d9, #3563d9, #9980e5;
+
+// Markers of the "Hire Developer 2.0 if you need to..." tiles, applied in order
+$hire-us-colors: #8e44d9, #3563d9, #9980e6, #3e14a8;

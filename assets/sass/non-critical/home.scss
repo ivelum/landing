@@ -5,71 +5,308 @@
 @import '../youtube';
 
 .home {
-  &--hire-us {
-    align-items: flex-start;
+  &--who-we-are {
     display: grid;
     gap: 2rem;
-    margin-top: 1rem;
+    margin-top: 3rem;
+    @include media-up(md) {
+      // The tablet design keeps 40px between the copy and the skill cards.
+      gap: 2.5rem;
+    }
     @include media-up(lg) {
-      grid-template-columns: 7fr 5fr;
-      gap: 4rem;
-      margin-top: 2rem;
+      align-items: start;
+      gap: 3rem;
+      // The cards are a fixed-width component in the design: at 382px a skill
+      // description fits on one line, which is what keeps the two columns the
+      // same height. The site's container is narrower than the mock's, so a
+      // fractional track would shave it down and wrap every description.
+      grid-template-columns: minmax(0, 1fr) 23.875rem;
+      margin-top: 4rem;
     }
     @include media-up(xl) {
-      gap: 5rem;
-      margin-top: 3rem;
+      margin-top: 6rem;
     }
 
-    &-list ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    h2 {
+      // The section carries the spacing from the block above, so both columns
+      // can start on the same line.
+      margin-top: 0;
+    }
 
-      li {
-        align-items: flex-start;
-        border-top: 1px solid $border-color-default;
+    &-lead {
+      color: $primary-orange;
+      font-size: 1.375rem;
+      font-weight: $font-weight-semi-bold;
+      line-height: 1.5;
+      margin-top: 1.5rem;
+      @include media-up(md) {
+        margin-top: 2.5rem;
+      }
+    }
+
+    &-text {
+      margin-top: 1.5rem;
+      @include media-up(md) {
+        margin-top: 1.75rem;
+      }
+
+      p + p {
+        margin-top: 1.5rem;
+        @include media-up(md) {
+          margin-top: 1.75rem;
+        }
+      }
+    }
+
+    &-skills {
+      &-title {
+        color: $primary-violet;
+        font-size: 1.375rem;
+        font-weight: $font-weight-semi-bold;
+        line-height: 1.5;
+      }
+
+      &-list {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        @include media-up(md) {
+          // Two by two on tablets, with the design's wider gutter; stacked
+          // again in the narrow column of the desktop layout.
+          gap: 1rem;
+          grid-template-columns: 1fr 1fr;
+        }
+        @include media-up(lg) {
+          gap: 0.5rem;
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+
+    &-skill {
+      @for $i from 1 through length($skill-colors) {
+        &:nth-child(#{$i}) {
+          --skill-color: #{nth($skill-colors, $i)};
+        }
+      }
+      background-color: $background-darker;
+      border-left: 4px solid var(--skill-color);
+      border-radius: 4px;
+      padding: 0.75rem 1rem 0.75rem 1.25rem;
+
+      &-head {
+        align-items: center;
         color: $font-color-dark;
         display: flex;
-        gap: 1rem;
-        padding-block: 1.5rem;
-        @include media-up(lg) {
-          font-size: $font-size-bigger;
-          padding-block: 2rem;
-        }
-        @include media-up(xl) {
-          font-size: 1.375rem;
-          gap: 1.5rem;
-          padding-block: 2.5rem;
-        }
+        font-size: $font-size-bigger;
+        gap: 0.625rem;
+        line-height: 1.4;
+      }
 
-        &::before {
-          background-color: $primary-violet;
-          content: '';
+      &-icon {
+        align-items: center;
+        background-color: var(--skill-color);
+        border-radius: 50%;
+        display: flex;
+        flex-shrink: 0;
+        height: 2rem;
+        justify-content: center;
+        width: 2rem;
+
+        img {
           display: block;
-          height: 1px;
-          margin-top: 1em;
-          width: 1rem;
+          height: auto;
+          width: 1.125rem;
+        }
+      }
+
+      &-text {
+        line-height: 1.5;
+        margin-top: 0.125rem;
+
+        p {
+          font-size: $font-size-default;
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  &--hire-us {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+    @include media-up(md) {
+      gap: 1.5rem;
+      grid-template-columns: 1fr 1fr;
+    }
+    @include media-up(lg) {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 2.5rem;
+    }
+    @include media-up(xl) {
+      margin-top: 3.5rem;
+    }
+
+    &-accent {
+      color: $primary-orange;
+    }
+
+    &-item {
+      @for $i from 1 through length($hire-us-colors) {
+        &:nth-child(#{$i}) {
+          --tile-color: #{nth($hire-us-colors, $i)};
+        }
+      }
+      background-color: $background-darker;
+      border-radius: 4px;
+      // On phones the dot shares the first line of the title and the copy is
+      // indented past it, as the 375 design has it; from 768 up the dot moves
+      // onto a line of its own above the title.
+      column-gap: 0.75rem;
+      display: grid;
+      grid-template-columns: 0.625rem minmax(0, 1fr);
+      // Without this the track takes the widest item's min-content — the CTA
+      // card's `white-space: nowrap` button — and every tile in it overflows
+      // the container on narrow screens.
+      min-width: 0;
+      padding: 1.25rem;
+      @include media-up(md) {
+        display: flex;
+        flex-direction: column;
+        min-height: 16.5rem;
+        padding: 2rem;
+      }
+      @include media-up(lg) {
+        min-height: 17.5rem;
+      }
+
+      &::before {
+        background-color: var(--tile-color);
+        border-radius: 50%;
+        content: '';
+        flex-shrink: 0;
+        grid-column: 1;
+        grid-row: 1;
+        height: 0.625rem;
+        // Puts the dot on the middle of the title's first line beside it.
+        margin-top: 0.625rem;
+        width: 0.625rem;
+        @include media-up(md) {
+          margin-top: 0;
+        }
+      }
+
+      &-title {
+        color: $font-color-dark;
+        font-size: $font-size-bigger;
+        grid-column: 2;
+        grid-row: 1;
+        line-height: 1.6;
+        @include media-up(md) {
+          // The design starts every title on the same line — 40px below the dot
+          // on tablets, 56px on desktop — and reserves two lines for it, so a
+          // one-line title and a wrapping one still begin at the same height
+          // and their descriptions line up.
+          font-size: 1.375rem;
+          margin-top: 2.5rem;
+          min-height: 4.4rem;
+        }
+        @include media-up(lg) {
+          margin-top: 3.5rem;
         }
 
-        &:last-child {
-          border-bottom: 1px solid $border-color-default;
+        a {
+          @include link-underline();
+        }
+      }
+
+      &-text {
+        grid-column: 2;
+        grid-row: 2;
+        margin-top: 0.5rem;
+
+        p {
+          margin: 0;
         }
       }
     }
 
     &-book {
-      align-items: flex-start;
-      background-color: $background-darker;
+      // The violet of the hero, lifted towards the top-left corner
+      background-image: linear-gradient(159deg, #5c3baf 0%, $hero-violet 71.5%);
+      border-radius: 4px;
+      color: $white;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      padding: 1.5rem;
-      @include media-up(lg) {
-        gap: 1.5rem;
-        padding: 2rem;
+      grid-column: 1 / -1;
+      justify-content: space-between;
+      min-width: 0;
+      padding: 2rem 1.25rem;
+      @include media-up(md) {
+        padding: 2.5rem 2rem;
       }
-      @include media-up(xl) {
-        padding: 2.5rem;
+      @include media-up(lg) {
+        grid-column: span 2;
+        min-height: 17.5rem;
+      }
+
+      p {
+        font-size: $font-size-bigger;
+        line-height: 1.5;
+        margin: 0;
+        @include media-up(md) {
+          font-size: 1.375rem;
+          line-height: 1.45;
+          // The design breaks the line here rather than running it the full
+          // width of the card.
+          max-width: 35rem;
+        }
+        @include media-up(lg) {
+          font-size: 1.5rem;
+          line-height: 1.35;
+          max-width: 36rem;
+        }
+      }
+
+      &-footer {
+        align-items: flex-start;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-top: 2rem;
+        @include media-up(md) {
+          align-items: center;
+          flex-direction: row;
+          gap: 2rem;
+          justify-content: space-between;
+          margin-top: 2.5rem;
+        }
+
+        .btn {
+          // The label does not wrap, so on the narrowest screens it only fits
+          // once the button's own padding gives way.
+          padding-inline: 1rem;
+          width: 100%;
+          @include media-up(md) {
+            padding-inline: 2.25rem;
+            width: auto;
+          }
+        }
+      }
+    }
+
+    &-author {
+      .author-card--image {
+        width: 2.75rem;
+      }
+
+      .author-card--name {
+        color: $white;
+      }
+
+      .author-card--position {
+        color: rgba($white, 0.65);
       }
     }
   }
