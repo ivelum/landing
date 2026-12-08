@@ -30,15 +30,14 @@
       padding-top: 12.25rem;
     }
 
-    // The design's warm glow is missing on purpose. It belongs underneath the
-    // illustration, but the illustration still carries its own opaque violet
-    // background, so a glow below it would only light up the bare section and
-    // outline the artwork's rectangle, and a glow above it tints the figure.
-    // Once the artwork arrives cut out on transparency, put it back here as a
-    // radial-gradient on this element:
+    // The artwork is now cut out on transparency, so the design's warm glow
+    // could go back here as a radial-gradient on this element:
     //   circle 23rem at 52% 77% below lg, circle 40.625rem at 75% 58% from lg,
     //   rgba(255, 90, 0, 0.255) 0%, rgba(230, 77, 64, 0.15) 30%,
     //   rgba(128, 38, 153, 0.045) 60%, rgba(61, 20, 168, 0) 100%
+    // It is still left out: the animated corona around the ring now carries
+    // that glow, and the two together wash the section out. Decide between
+    // them before adding it back.
 
     &-inner {
       display: grid;
@@ -71,6 +70,12 @@
 
     &-head {
       order: 1;
+      // Below lg the copy is `display: contents`, so it generates no box of
+      // its own and the z-index on `&-body` cannot apply. Keep each part of
+      // the copy above the corona canvas, which is positioned at z-index 0
+      // and reaches well past the artwork.
+      position: relative;
+      z-index: 2;
     }
 
     &-tagline {
@@ -102,6 +107,13 @@
       margin-top: 2.5rem;
       order: 3;
       width: 100%;
+      // Below lg the copy is `display: contents`, so it generates no box of
+      // its own and the z-index on `&-body` cannot apply. Keep each part of
+      // the copy above the corona canvas, which is positioned at z-index 0
+      // and reaches well past the artwork.
+      position: relative;
+      z-index: 2;
+
       @include media-up(md) {
         // The tablet design centres the button under the illustration.
         margin-inline: auto;
@@ -120,6 +132,13 @@
     &-footer {
       align-items: center;
       display: flex;
+      // Below lg the copy is `display: contents`, so it generates no box of
+      // its own and the z-index on `&-body` cannot apply. Keep each part of
+      // the copy above the corona canvas, which is positioned at z-index 0
+      // and reaches well past the artwork.
+      position: relative;
+      z-index: 2;
+
       // The two groups fill the row at 375 exactly, as the design has them, so
       // on anything narrower they go one under the other instead of breaking
       // the labels apart.
@@ -239,6 +258,8 @@
     &-visual {
       display: flex;
       justify-content: center;
+      // The corona canvas is absolutely positioned inside this wrapper.
+      position: relative;
       margin-inline: -1.25rem;
       margin-top: 1rem;
       order: 2;
@@ -259,6 +280,9 @@
     }
 
     &-image {
+      // Above the corona canvas, which the script inserts at z-index 0.
+      position: relative;
+      z-index: 1;
       // The export carries a three-pixel darker column on its right edge, which
       // shows as a seam wherever the artwork ends inside the section. Trim it —
       // the drawing itself is nowhere near that edge.
