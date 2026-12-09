@@ -23,8 +23,8 @@
     colors: [[0.62, 0.10, 0.12], [1, 0.34, 0.04], [1, 0.70, 0.35]] // deep, main, hot (0..1 RGB)
   };
 
-  // Ring geometry in the hero image, as fractions of hero.webp (804x554)
-  var RING = { cx: 428.3 / 804, cy: 283.4 / 554, r: 222.2 / 804 };
+  // Ring geometry in the hero image, as fractions of the hero artwork (804x565)
+  var RING = { cx: 428.3 / 804, cy: 294.3 / 565, r: 222.2 / 804 };
 
   function mount(img, opts) {
     if (!img || img.__corona) return null;

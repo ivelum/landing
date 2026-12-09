@@ -5,7 +5,7 @@
 
 {{- define "styles" }}
   {{- partial "styles.html" "home" }}
-  {{- with .Resources.Get "img/hero-developer-cutout.webp" }}
+  {{- with .Resources.Get "img/hero-developer-flat.webp" }}
   {{/* Mirrors the src and srcset that image.html renders for the hero, so the
        preload fetches the same file the browser picks. The source is already
        WebP, so there is nothing to convert and no <picture>: image.html serves
@@ -79,9 +79,9 @@
       </div>
       <div class="home--hero-visual">
         {{ partial "image.html" (dict
-             "Img" (.Resources.Get "img/hero-developer-cutout.webp")
+             "Img" (.Resources.Get "img/hero-developer-flat.webp")
              "Class" "home--hero-image"
-             "Alt" "A Full-stack Developer 2.0 — product, design, engineering and security in one engineer"
+             "Alt" "Full-stack Developer 2.0: a developer opening his shirt to reveal product, design, engineering and security skills"
              "Width" 804
            ) }}
       </div>

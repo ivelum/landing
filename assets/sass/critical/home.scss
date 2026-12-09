@@ -283,18 +283,14 @@
       // Above the corona canvas, which the script inserts at z-index 0.
       position: relative;
       z-index: 1;
-      // The export carries a three-pixel darker column on its right edge, which
-      // shows as a seam wherever the artwork ends inside the section. Trim it —
-      // the drawing itself is nowhere near that edge.
-      clip-path: inset(0 0.5% 0 0);
       display: block;
       height: auto;
-      // The drawing is off-centre inside that same export: 161px of plain
-      // violet on its left against 108px on its right, so a centred file puts
-      // the figure 3.3% of its width to the right of the heading, the button
+      // The drawing is off-centre inside the export: 159px of transparent
+      // padding on its left against 106px on its right, so a centred file puts
+      // the figure 3.23% of its width to the right of the heading, the button
       // and the social proof. Nudge it back wherever the design centres the
       // artwork; from 992 up it is placed by its edges instead.
-      transform: translateX(-3.3%);
+      transform: translateX(-3.23%);
       max-width: none;
       width: 100%;
       @include media-up(md) {
