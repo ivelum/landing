@@ -1,36 +1,37 @@
 /*!
- * hero-corona.js: animated arcs around the Developer 2.0 hero ring (ivelum.com).
+ * hero-corona.js v2 "Sparks": twinkling four-point sparkles around the Developer 2.0 hero ring (ivelum.com).
+ * Flat style to match the flat hero illustration: solid colours, no blur, no glow, no blend modes.
  * No dependencies. Draws on a <canvas> placed behind the hero image.
  *
  * Usage:
- *   <div class="hero-visual"><img class="hero-img" src="/img/hero.webp" ...></div>
+ *   <div class="hero-visual"><img class="hero-img" src="/img/hero.webp" width="804" height="565" alt="..."></div>
  *   <script src="/js/hero-corona.js" defer></script>
  *   <script>addEventListener('DOMContentLoaded',()=>HeroCorona.mount(document.querySelector('.hero-img')))</script>
  *
- * The ring position is given as fractions of the image (see RING below), so the
- * corona follows the image at any size and breakpoint.
+ * The ring position is stored as fractions of the image, so the effect follows the image at any size.
  */
 (function () {
   'use strict';
 
-  // Approved parameters (from the prototype, 2026-12-08)
+  // Approved parameters (prototype, 2026-12-10)
   var DEFAULTS = {
-    intensity: 0.7,   // overall brightness
-    speed: 1.75,      // animation speed multiplier
-    rotation: 0.4,    // arcs drift around the ring, rad/s at speed 1; negative = other way
-    reachPx: 30,      // how far arcs peel off the ring, px when the image is shown at 804px wide
-    detail: 7.3,      // controls the number of arcs: round(detail * 2.6), clamped 4..16
-    colors: [[0.62, 0.10, 0.12], [1, 0.34, 0.04], [1, 0.70, 0.35]] // deep, main, hot (0..1 RGB)
+    opacity: 0.9,     // overall opacity of the sparkles
+    speed: 1.35,      // animation speed multiplier
+    rotation: 0,      // slow drift of all sparkles around the ring; 0 = they stay where they appear
+    reachPx: 50,      // how far from the ring sparkles can appear, px when the image is shown 804px wide
+    amount: 4,        // number of sparkles = round(6 + amount * 2.5) -> 16
+    colors: ['#FF5A00', '#C9B7FF'], // orange, lilac; a third of sparkles are white
+    white: '#FFFFFF'
   };
 
-  // Ring geometry in the hero image, as fractions of the hero artwork (804x565)
-  var RING = { cx: 428.3 / 804, cy: 294.3 / 565, r: 222.2 / 804 };
+  // Ring geometry in the hero image (hero export 1608x1129 = 2x of 804x564.5)
+  var RING = { cx: 428.3 / 804, cy: 294.3 / 564.5, r: 222.2 / 804 };
 
   function mount(img, opts) {
     if (!img || img.__corona) return null;
-    var P = {}, k;
-    for (k in DEFAULTS) P[k] = DEFAULTS[k];
-    for (k in (opts || {})) P[k] = opts[k];
+    var P = {}, key;
+    for (key in DEFAULTS) P[key] = DEFAULTS[key];
+    for (key in (opts || {})) P[key] = opts[key];
 
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     // The element the canvas is positioned inside. It defaults to the image's
@@ -42,7 +43,7 @@
 
     var cv = document.createElement('canvas');
     cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:absolute;pointer-events:none;z-index:0;mix-blend-mode:screen';
+    cv.style.cssText = 'position:absolute;pointer-events:none;z-index:0';
     // Behind the image: its own child when the host is the image's parent,
     // otherwise the host's first child, since insertBefore needs a real child.
     host.insertBefore(cv, host === img.parentElement ? img : host.firstChild);
@@ -50,28 +51,23 @@
     img.style.zIndex = img.style.zIndex || '1';
 
     var ctx = cv.getContext('2d');
-    var G = {}, arcs = [], t = 0, last = performance.now(), raf = 0, visible = true;
+    var G = {}, items = [], t = 0, last = performance.now(), raf = 0, visible = true;
 
-    function col(m, a) { // m: 0..1 deep->main, 1..2 main->hot
-      var c = P.colors, lo = m <= 1 ? c[0] : c[1], hi = m <= 1 ? c[1] : c[2], u = m <= 1 ? m : m - 1;
-      return 'rgba(' + [0, 1, 2].map(function (j) { return Math.round((lo[j] * (1 - u) + hi[j] * u) * 255); }).join(',') + ',' + a + ')';
-    }
-
-    function respawn(o, now) {
-      o.a0 = (o.slot + 0.5) / G.n * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
-      o.w = 0.22 + Math.random() * 0.16;
-      o.h = 0.55 + Math.random() * 0.45;
-      o.per = 3 + Math.random() * 2.2;
+    function spawn(o, now) {
+      o.a0 = Math.random() * Math.PI * 2;           // angle around the ring
+      o.d = 0.15 + Math.random() * 1.05;            // distance from the ring, in units of reach
+      o.sz = 0.55 + Math.random() * 0.6;            // size factor
+      o.per = 1.6 + Math.random() * 1.8;            // lifetime, s
+      o.c = Math.random() < 0.45 ? 0 : (Math.random() < 0.5 ? 1 : 2); // 0 orange, 1 lilac, 2 white
+      o.spin = (Math.random() - 0.5) * 1.2;         // small rotation over the lifetime
       o.born = now;
-      o.drift = 0.75 + Math.random() * 0.5;
-      o.lw = 0.9 + Math.random() * 0.5;
     }
 
     function layout() {
       var iw = img.clientWidth, ih = img.clientHeight;
       if (!iw || !ih) return false;
-      G.k = iw / 804; // 1 when the hero image is shown at its native 804px width
-      G.R = RING.r * iw;
+      G.k = iw / 804;                    // 1 when the image is shown at 804px wide
+      G.R = RING.r * iw + 6 * G.k;       // sparkles start just outside the ring
       G.reach = P.reachPx * G.k;
       G.box = Math.ceil(2 * (G.R + G.reach * 2.4));
       // Measure the image against the host rather than using offsetLeft and
@@ -86,57 +82,47 @@
       cv.style.width = cv.style.height = G.box + 'px';
       G.dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = cv.height = Math.round(G.box * G.dpr);
-      G.n = Math.max(4, Math.min(16, Math.round(P.detail * 2.6)));
-      arcs.length = 0;
-      for (var i = 0; i < G.n; i++) { var o = { slot: i }; respawn(o, t); o.born = t - Math.random() * o.per; arcs.push(o); }
+      var n = Math.round(6 + P.amount * 2.5);
+      items.length = 0;
+      for (var i = 0; i < n; i++) { var o = {}; spawn(o, t); o.born = t - Math.random() * o.per; items.push(o); }
       return true;
     }
 
-    // One arc: a line that peels off the ring and bulges outward; its ends stay on the ring
-    function arch(o, a, h, alpha) {
-      var c = G.box / 2, R = G.R, kk = G.k, N = 40, w = o.w * (1 + 0.35 * h / (G.reach || 1));
-      var path = new Path2D(), A, B;
-      for (var i = 0; i <= N; i++) {
-        var u = i / N * 2 - 1, th = a + u * w, b = Math.max(0, 1 - u * u), r = R + 1.5 * kk + h * Math.pow(b, 1.3);
-        var x = c + Math.cos(th) * r, y = c + Math.sin(th) * r;
-        if (i === 0) { path.moveTo(x, y); A = [x, y]; } else path.lineTo(x, y);
-        if (i === N) B = [x, y];
+    function colour(i) { return i === 2 ? P.white : P.colors[i % P.colors.length]; }
+
+    // Four-point sparkle, same shape as the star in the centre of the emblem
+    function sparkle(S) {
+      ctx.beginPath();
+      for (var j = 0; j < 8; j++) {
+        var ang = j * Math.PI / 4, rr = j % 2 ? S * 0.22 : S;
+        var px = Math.cos(ang - Math.PI / 2) * rr, py = Math.sin(ang - Math.PI / 2) * rr;
+        if (j === 0) ctx.moveTo(px, py);
+        else { var pa = (j - 0.5) * Math.PI / 4; ctx.quadraticCurveTo(Math.cos(pa - Math.PI / 2) * S * 0.12, Math.sin(pa - Math.PI / 2) * S * 0.12, px, py); }
       }
-      [[1.0, 0.10, 9], [1.12, 0.22, 4], [1.4, 0.8, 1.6]].forEach(function (L) {
-        var g = ctx.createLinearGradient(A[0], A[1], B[0], B[1]), v = L[1] * alpha;
-        g.addColorStop(0, col(L[0], 0)); g.addColorStop(0.3, col(L[0], v * 0.6)); g.addColorStop(0.5, col(L[0], v));
-        g.addColorStop(0.7, col(L[0], v * 0.6)); g.addColorStop(1, col(L[0], 0));
-        ctx.strokeStyle = g; ctx.lineWidth = o.lw * kk * L[2]; ctx.stroke(path);
-      });
+      ctx.quadraticCurveTo(Math.cos(-Math.PI / 8 - Math.PI / 2) * S * 0.12, Math.sin(-Math.PI / 8 - Math.PI / 2) * S * 0.12, 0, -S);
+      ctx.fill();
     }
 
     function draw() {
-      var c = G.box / 2, R = G.R, I = P.intensity, kk = G.k;
+      var c = G.box / 2, k = G.k, A = P.opacity;
       ctx.setTransform(G.dpr, 0, 0, G.dpr, 0, 0);
       ctx.clearRect(0, 0, G.box, G.box);
-      ctx.globalCompositeOperation = 'lighter';
-      var pulse = 0.88 + 0.12 * Math.sin(t * 0.8);
-      // soft aura
-      var g = ctx.createRadialGradient(c, c, R * 0.97, c, c, R + G.reach * 1.3);
-      g.addColorStop(0, col(1.05, 0.14 * I * pulse)); g.addColorStop(0.5, col(0.9, 0.04 * I * pulse)); g.addColorStop(1, col(0.5, 0));
-      ctx.fillStyle = g; ctx.fillRect(0, 0, G.box, G.box);
-      // warm halo hugging the ring
-      var hw = 12 * kk;
-      g = ctx.createRadialGradient(c, c, R - hw * 0.4, c, c, R + hw * 1.6);
-      g.addColorStop(0, col(1, 0)); g.addColorStop(0.2, col(1.15, 0.5 * I * pulse)); g.addColorStop(0.5, col(0.95, 0.2 * I * pulse)); g.addColorStop(1, col(0.7, 0));
-      ctx.fillStyle = g; ctx.fillRect(0, 0, G.box, G.box);
-      ctx.lineCap = 'round';
-      for (var i = 0; i < arcs.length; i++) {
-        var o = arcs[i], age = (t - o.born) / o.per;
-        if (age >= 1 || age < 0) { respawn(o, t); age = 0; }
-        var ease = 1 - Math.pow(1 - age, 2), life = Math.pow(Math.sin(Math.PI * Math.min(1, age * 1.05)), 0.9);
-        if (life < 0.01) continue;
-        var a = o.a0 + P.rotation * (t + (o.drift - 1) * (t - o.born)), H = G.reach * 0.75 * o.h * ease;
-        arch(o, a, H, life * I);            // main arc
-        arch(o, a, H * 0.62, life * I * 0.45); // fainter rows behind it
-        arch(o, a, H * 0.3, life * I * 0.25);
+      for (var i = 0; i < items.length; i++) {
+        var o = items[i], age = (t - o.born) / o.per;
+        if (age >= 1 || age < 0) { spawn(o, t); age = 0; }
+        var life = Math.sin(Math.PI * age);
+        if (life < 0.02) continue;
+        var a = o.a0 + P.rotation * 0.5 * t, r = G.R + 6 * k + G.reach * o.d;
+        var S = (7 + 9 * o.sz) * k * (0.35 + 0.65 * life);   // grows in, then shrinks out
+        ctx.save();
+        ctx.translate(c + Math.cos(a) * r, c + Math.sin(a) * r);
+        ctx.rotate(o.spin * age);
+        ctx.globalAlpha = A * Math.min(1, life * 1.4);
+        ctx.fillStyle = colour(o.c);
+        sparkle(S);
+        ctx.restore();
       }
-      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
     }
 
     function loop(now) {
@@ -149,7 +135,7 @@
 
     function start() {
       if (!layout()) return;
-      if (reduce) { t = 2; draw(); return; } // one still frame, no motion
+      if (reduce) { t = 1.3; draw(); return; } // one still frame, no motion
       cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop);
     }
 
@@ -164,7 +150,7 @@
     if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
 
     var api = {
-      set: function (o) { for (var key in o) P[key] = o[key]; layout(); if (reduce) draw(); },
+      set: function (o) { for (var key2 in o) P[key2] = o[key2]; layout(); if (reduce) draw(); },
       destroy: function () { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); cv.remove(); img.__corona = null; }
     };
     img.__corona = api;
