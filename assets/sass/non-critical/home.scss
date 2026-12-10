@@ -187,9 +187,13 @@
           // so a one-line title and a wrapping one begin at the same height
           // and their descriptions line up. On desktop the icon takes the
           // empty space the old dot left above the title, which stays where
-          // it was (98px from the top of the card).
-          font-size: 1.375rem;
+          // it was (98px from the top of the card). Tablets keep the 18px
+          // titles of the neighbouring blocks; 22px starts at 992.
           margin-top: 1.125rem;
+          min-height: 3.6rem;
+        }
+        @include media-up(lg) {
+          font-size: 1.375rem;
           min-height: 4.4rem;
         }
 
