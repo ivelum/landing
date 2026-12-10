@@ -1,6 +1,7 @@
 ---
 category: hire-us
 title: Launch an MVP fast
+icon: img/icon-mvp-rocket.svg
 link: /services/mvp-development/
 ---
 

@@ -131,6 +131,14 @@
     {{- range sort (where .Pages "Params.category" "hire-us") "File.Path" }}
       {{- $item := . }}
       <div class="home--hire-us-item">
+        {{- with .Params.icon }}
+        {{ partial "image.html" (dict
+             "Img" ($.Resources.Get .)
+             "Class" "home--hire-us-item-icon"
+             "Alt" ""
+             "Width" 48
+           ) }}
+        {{- end }}
         <div class="home--hire-us-item-title">
           {{- with .Params.link -}}
             <a href="{{ . }}">{{ $item.Title }}</a>

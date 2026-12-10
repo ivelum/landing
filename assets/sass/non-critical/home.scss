@@ -153,27 +153,16 @@
     }
 
     &-item {
-      @for $i from 1 through length($hire-us-colors) {
-        &:nth-child(#{$i}) {
-          --tile-color: #{nth($hire-us-colors, $i)};
-        }
-      }
       background-color: $background-darker;
       border-radius: 4px;
-      // On phones the dot shares the first line of the title and the copy is
-      // indented past it, as the 375 design has it; from 768 up the dot moves
-      // onto a line of its own above the title.
-      column-gap: 0.75rem;
-      display: grid;
-      grid-template-columns: 0.625rem minmax(0, 1fr);
+      display: flex;
+      flex-direction: column;
       // Without this the track takes the widest item's min-content — the CTA
       // card's `white-space: nowrap` button — and every tile in it overflows
       // the container on narrow screens.
       min-width: 0;
       padding: 1.25rem;
       @include media-up(md) {
-        display: flex;
-        flex-direction: column;
         min-height: 16.5rem;
         padding: 2rem;
       }
@@ -181,39 +170,27 @@
         min-height: 17.5rem;
       }
 
-      &::before {
-        background-color: var(--tile-color);
-        border-radius: 50%;
-        content: '';
+      &-icon {
+        display: block;
         flex-shrink: 0;
-        grid-column: 1;
-        grid-row: 1;
-        height: 0.625rem;
-        // Puts the dot on the middle of the title's first line beside it.
-        margin-top: 0.625rem;
-        width: 0.625rem;
-        @include media-up(md) {
-          margin-top: 0;
-        }
+        height: 3rem;
+        width: 3rem;
       }
 
       &-title {
         color: $font-color-dark;
         font-size: $font-size-bigger;
-        grid-column: 2;
-        grid-row: 1;
         line-height: 1.6;
+        margin-top: 1rem;
         @include media-up(md) {
-          // The design starts every title on the same line — 40px below the dot
-          // on tablets, 56px on desktop — and reserves two lines for it, so a
-          // one-line title and a wrapping one still begin at the same height
-          // and their descriptions line up.
+          // Every title starts on the same line and has two lines reserved,
+          // so a one-line title and a wrapping one begin at the same height
+          // and their descriptions line up. On desktop the icon takes the
+          // empty space the old dot left above the title, which stays where
+          // it was (98px from the top of the card).
           font-size: 1.375rem;
-          margin-top: 2.5rem;
+          margin-top: 1.125rem;
           min-height: 4.4rem;
-        }
-        @include media-up(lg) {
-          margin-top: 3.5rem;
         }
 
         a {
@@ -222,8 +199,6 @@
       }
 
       &-text {
-        grid-column: 2;
-        grid-row: 2;
         margin-top: 0.5rem;
 
         p {
