@@ -4,4 +4,4 @@ title: Product
 image: img/skill-product.svg
 ---
 
-Decides what’s worth building, and why.
+Knows what’s worth building, and why.
