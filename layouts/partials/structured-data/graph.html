@@ -1,0 +1,372 @@
+{{- /*
+  One JSON-LD @graph per page. Every page gets the organization, the website,
+  the header with its navigation, the footer, the page itself and its
+  breadcrumbs; then whatever the page is about: a blog post with its author,
+  tables and videos, a service, an FAQ, a list of pages, the team.
+  Nodes refer to each other by @id, so each fact is stated once.
+*/ -}}
+{{- $page := . -}}
+{{- $base := site.BaseURL -}}
+{{- $data := site.Data.structured_data -}}
+{{- $orgID := printf "%s#organization" $base -}}
+{{- $websiteID := printf "%s#website" $base -}}
+{{- $logoID := printf "%s#logo" $base -}}
+{{- $headerID := printf "%s#header" $base -}}
+{{- $navID := printf "%s#navigation" $base -}}
+{{- $footerID := printf "%s#footer" $base -}}
+{{- $blogID := printf "%sblog/#blog" $base -}}
+{{- $pageID := printf "%s#webpage" .Permalink -}}
+{{- $people := partial "structured-data/people.html" . -}}
+{{- /* The home page is content/home with url "/", not Hugo's home kind. */ -}}
+{{- $isHome := eq .RelPermalink "/" -}}
+{{- $siteDescription := (site.GetPage "/home").Description -}}
+{{- $graph := slice -}}
+
+{{- /* Organization: contacts and addresses come from the contact page. */ -}}
+{{- $addresses := slice -}}
+{{- $contactPoints := slice -}}
+{{- with site.GetPage "/contact" -}}
+  {{- range $office := sort (where .Pages "Params.category" "address") "File.Path" -}}
+    {{- $address := dict
+      "@type" "PostalAddress"
+      "streetAddress" $office.Params.streetAddress
+      "addressLocality" $office.Params.addressLocality
+      "postalCode" $office.Params.postalCode
+      "addressCountry" $office.Params.addressCountry
+    -}}
+    {{- with $office.Params.addressRegion -}}
+      {{- $address = merge $address (dict "addressRegion" .) -}}
+    {{- end -}}
+    {{- $addresses = $addresses | append $address -}}
+    {{- $contactPoints = $contactPoints | append (dict
+      "@type" "ContactPoint"
+      "contactType" "sales"
+      "name" $office.Title
+      "telephone" (replace $office.Params.phone " " "")
+      "email" $data.organization.email
+      "areaServed" $office.Params.addressCountry
+      "availableLanguage" "en"
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $logoURL := absURL "img/favicon/android-chrome-512x512.png" -}}
+{{- $organization := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" site.Title
+  "legalName" $data.organization.legalName
+  "url" $base
+  "description" $siteDescription
+  "logo" (dict
+    "@type" "ImageObject"
+    "@id" $logoID
+    "url" $logoURL
+    "contentUrl" $logoURL
+    "width" 512
+    "height" 512
+    "caption" site.Title
+  )
+  "image" (dict "@id" $logoID)
+  "foundingDate" $data.organization.foundingDate
+  "email" $data.organization.email
+  "address" $addresses
+  "contactPoint" $contactPoints
+  "sameAs" $data.organization.sameAs
+-}}
+{{- with index $contactPoints 0 -}}
+  {{- $organization = merge $organization (dict "telephone" .telephone) -}}
+{{- end -}}
+{{- /* Employees: the CTO is in every page's footer, the rest of the team is
+       shown on the About page. */ -}}
+{{- $employeeRefs := slice -}}
+{{- $personNodes := slice -}}
+{{- range $name, $person := $people -}}
+  {{- if or (eq $page.RelPermalink "/about/") (eq $name "Denis Stebunov") (eq $name $page.Params.author) -}}
+    {{- $employeeRefs = $employeeRefs | append (dict "@id" (index $person "@id")) -}}
+    {{- $personNodes = $personNodes | append $person -}}
+  {{- end -}}
+{{- end -}}
+{{- with $employeeRefs -}}
+  {{- $organization = merge $organization (dict "employee" .) -}}
+{{- end -}}
+{{- $graph = $graph | append $organization -}}
+
+{{- /* WebSite */ -}}
+{{- $graph = $graph | append (dict
+  "@type" "WebSite"
+  "@id" $websiteID
+  "url" $base
+  "name" site.Title
+  "description" $siteDescription
+  "publisher" (dict "@id" $orgID)
+  "inLanguage" site.Language.Locale
+) -}}
+
+{{- /* Header and its navigation: the same menu header.html renders. */ -}}
+{{- $navItems := slice -}}
+{{- range site.Menus.main -}}
+  {{- if .HasChildren -}}
+    {{- range .Children -}}
+      {{- $navItems = $navItems | append (dict
+        "@type" "SiteNavigationElement"
+        "name" .Name
+        "url" (absURL .URL)
+      ) -}}
+    {{- end -}}
+  {{- else if .URL -}}
+    {{- $navItems = $navItems | append (dict
+      "@type" "SiteNavigationElement"
+      "name" .Name
+      "url" (absURL .URL)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $navItems = $navItems | append (dict
+  "@type" "SiteNavigationElement"
+  "name" "Get in touch"
+  "url" (absURL "contact/")
+) -}}
+{{- $graph = $graph | append (dict
+  "@type" "WPHeader"
+  "@id" $headerID
+  "name" "Site header"
+  "hasPart" (dict "@id" $navID)
+) -}}
+{{- $graph = $graph | append (dict
+  "@type" "SiteNavigationElement"
+  "@id" $navID
+  "name" "Main menu"
+  "hasPart" $navItems
+) -}}
+
+{{- /* Footer: contacts, offices and the privacy policy link. */ -}}
+{{- $graph = $graph | append (dict
+  "@type" "WPFooter"
+  "@id" $footerID
+  "name" "Site footer"
+  "about" (dict "@id" $orgID)
+  "copyrightHolder" (dict "@id" $orgID)
+  "copyrightYear" (now.Format "2006")
+  "hasPart" (slice
+    (dict "@type" "SiteNavigationElement" "name" "Book a call" "url" "https://calendly.com/ivelum/consultation")
+    (dict "@type" "SiteNavigationElement" "name" "Privacy policy" "url" (absURL "privacy/"))
+  )
+) -}}
+
+{{- /* What the page is about. */ -}}
+{{- $section := .Section -}}
+{{- $isPost := and (eq $section "blog") .IsPage -}}
+{{- $isDetail := and (in (slice "services" "industries") $section) .IsSection (ne .CurrentSection.Parent.Kind "home") -}}
+{{- $isIndex := and (in (slice "services" "industries") $section) .IsSection (eq .CurrentSection.Parent.Kind "home") -}}
+{{- $mainEntity := dict -}}
+{{- $extra := slice -}}
+
+{{- $image := dict -}}
+{{- with .Params.thumbnail -}}
+  {{- with $page.Resources.Get . -}}
+    {{- $image = dict
+      "@type" "ImageObject"
+      "@id" (printf "%s#primaryimage" $page.Permalink)
+      "url" .Permalink
+      "contentUrl" .Permalink
+    -}}
+    {{- if in (slice "image/png" "image/jpeg" "image/webp" "image/gif") .MediaType.Type -}}
+      {{- $image = merge $image (dict "width" .Width "height" .Height) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $image -}}
+  {{- $graph = $graph | append $image -}}
+{{- end -}}
+
+{{- $pageType := "WebPage" -}}
+{{- if $isHome -}}
+  {{- $mainEntity = dict "@id" $orgID -}}
+{{- else if eq .RelPermalink "/about/" -}}
+  {{- $pageType = "AboutPage" -}}
+  {{- $mainEntity = dict "@id" $orgID -}}
+{{- else if eq .RelPermalink "/contact/" -}}
+  {{- $pageType = "ContactPage" -}}
+  {{- $mainEntity = dict "@id" $orgID -}}
+{{- else if and (eq $section "blog") .IsSection -}}
+  {{- $pageType = "CollectionPage" -}}
+  {{- $mainEntity = dict "@id" $blogID -}}
+  {{- $posts := .Pages.ByDate.Reverse -}}
+  {{- if hugo.IsProduction }}{{ $posts = where $posts "Params.sitemap.disable" "ne" true }}{{ end -}}
+  {{- $postNodes := slice -}}
+  {{- range $posts -}}
+    {{- $postNodes = $postNodes | append (dict
+      "@type" "BlogPosting"
+      "@id" (printf "%s#article" .Permalink)
+      "headline" .Title
+      "url" .Permalink
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    ) -}}
+  {{- end -}}
+  {{- $extra = $extra | append (dict
+    "@type" "Blog"
+    "@id" $blogID
+    "name" "ivelum blog"
+    "url" .Permalink
+    "description" .Description
+    "publisher" (dict "@id" $orgID)
+    "inLanguage" site.Language.Locale
+    "blogPost" $postNodes
+  ) -}}
+{{- else if $isPost -}}
+  {{- $articleID := printf "%s#article" .Permalink -}}
+  {{- $mainEntity = dict "@id" $articleID -}}
+  {{- $article := dict
+    "@type" "BlogPosting"
+    "@id" $articleID
+    "headline" .Title
+    "description" .Description
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@id" $pageID)
+    "isPartOf" (dict "@id" $blogID)
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "publisher" (dict "@id" $orgID)
+    "wordCount" .WordCount
+    "timeRequired" (printf "PT%dM" .ReadingTime)
+    "articleSection" "Blog"
+    "inLanguage" site.Language.Locale
+  -}}
+  {{- with .Params.author -}}
+    {{- with index $people . -}}
+      {{- $article = merge $article (dict "author" (dict "@id" (index . "@id"))) -}}
+    {{- else -}}
+      {{- $author := dict "@type" "Person" "name" . -}}
+      {{- with resources.Get (printf "img/avatars/%s.png" (urlize .)) -}}
+        {{- $author = merge $author (dict "image" .Permalink) -}}
+      {{- end -}}
+      {{- $article = merge $article (dict "author" $author) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $image -}}
+    {{- $article = merge $article (dict "image" (dict "@id" (index $image "@id"))) -}}
+  {{- end -}}
+  {{- with partial "structured-data/videos.html" . -}}
+    {{- $article = merge $article (dict "video" .) -}}
+  {{- end -}}
+  {{- with partial "structured-data/tables.html" (dict "Html" (string .Content) "ID" .Permalink) -}}
+    {{- $article = merge $article (dict "hasPart" .) -}}
+  {{- end -}}
+  {{- $extra = $extra | append $article -}}
+  {{- $extra = $extra | append (dict
+    "@type" "Blog"
+    "@id" $blogID
+    "name" "ivelum blog"
+    "url" (absURL "blog/")
+    "publisher" (dict "@id" $orgID)
+  ) -}}
+{{- else if $isIndex -}}
+  {{- $pageType = "CollectionPage" -}}
+  {{- $listID := printf "%s#list" .Permalink -}}
+  {{- $mainEntity = dict "@id" $listID -}}
+  {{- $items := slice -}}
+  {{- range sort .Pages "Params.listOrder" -}}
+    {{- $items = $items | append (dict
+      "@type" "ListItem"
+      "position" (add (len $items) 1)
+      "name" (default .Title (cond (eq $section "services") .Params.h1 .Params.caption))
+      "url" .Permalink
+    ) -}}
+  {{- end -}}
+  {{- $extra = $extra | append (dict
+    "@type" "ItemList"
+    "@id" $listID
+    "name" (default .Title .Params.h1)
+    "numberOfItems" (len $items)
+    "itemListElement" $items
+  ) -}}
+{{- else if $isDetail -}}
+  {{- $serviceID := printf "%s#service" .Permalink -}}
+  {{- $mainEntity = dict "@id" $serviceID -}}
+  {{- $service := dict
+    "@type" "Service"
+    "@id" $serviceID
+    "name" (default .Title .Params.h1)
+    "description" .Description
+    "url" .Permalink
+    "provider" (dict "@id" $orgID)
+    "serviceType" (default (default .Title .Params.h1) .Params.serviceType)
+  -}}
+  {{- if eq $section "industries" -}}
+    {{- $service = merge $service (dict
+      "serviceType" (default "Custom software development" .Params.serviceType)
+      "audience" (dict "@type" "BusinessAudience" "audienceType" .Params.caption)
+    ) -}}
+  {{- end -}}
+  {{- if $image -}}
+    {{- $service = merge $service (dict "image" (dict "@id" (index $image "@id"))) -}}
+  {{- end -}}
+  {{- $extra = $extra | append $service -}}
+{{- end -}}
+
+{{- /* FAQ blocks: on the page itself or in its page blocks. */ -}}
+{{- $faqSources := slice . -}}
+{{- if .IsSection -}}
+  {{- $faqSources = $faqSources | append (where .Pages "Params.category" "page-block") -}}
+{{- end -}}
+{{- with partial "structured-data/faq.html" $faqSources -}}
+  {{- $extra = $extra | append (dict
+    "@type" "FAQPage"
+    "@id" (printf "%s#faq" $page.Permalink)
+    "url" $page.Permalink
+    "name" (printf "FAQ: %s" (default $page.Title $page.Params.h1))
+    "isPartOf" (dict "@id" $pageID)
+    "inLanguage" site.Language.Locale
+    "mainEntity" .
+  ) -}}
+{{- end -}}
+
+{{- /* Tables outside blog posts, e.g. in service page blocks. */ -}}
+{{- $pageTables := slice -}}
+{{- if not $isPost -}}
+  {{- $html := string .Content -}}
+  {{- if .IsSection -}}
+    {{- range where .Pages "Params.category" "page-block" -}}
+      {{- $html = printf "%s%s" $html (string .Content) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $pageTables = partial "structured-data/tables.html" (dict "Html" $html "ID" .Permalink) -}}
+{{- end -}}
+
+{{- /* The page. */ -}}
+{{- $breadcrumb := partial "structured-data/breadcrumbs.html" . -}}
+{{- $hasPart := slice (dict "@id" $headerID) (dict "@id" $footerID) -}}
+{{- range $pageTables }}{{ $hasPart = $hasPart | append . }}{{ end -}}
+{{- $webPage := dict
+  "@type" (default $pageType .Params.schemaType)
+  "@id" $pageID
+  "url" .Permalink
+  "name" .Title
+  "description" .Description
+  "isPartOf" (dict "@id" $websiteID)
+  "inLanguage" site.Language.Locale
+  "hasPart" $hasPart
+-}}
+{{- if or $isHome (eq .RelPermalink "/about/") -}}
+  {{- $webPage = merge $webPage (dict "about" (dict "@id" $orgID)) -}}
+{{- end -}}
+{{- with $mainEntity }}{{ $webPage = merge $webPage (dict "mainEntity" .) }}{{ end -}}
+{{- with $breadcrumb }}{{ $webPage = merge $webPage (dict "breadcrumb" (dict "@id" (index . "@id"))) }}{{ end -}}
+{{- if $image -}}
+  {{- $webPage = merge $webPage (dict "primaryImageOfPage" (dict "@id" (index $image "@id"))) -}}
+{{- end -}}
+{{- if $isPost -}}
+  {{- $webPage = merge $webPage (dict
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  ) -}}
+{{- end -}}
+{{- $graph = $graph | append $webPage -}}
+{{- with $breadcrumb }}{{ $graph = $graph | append . }}{{ end -}}
+{{- range $extra }}{{ $graph = $graph | append . }}{{ end -}}
+{{- range $personNodes }}{{ $graph = $graph | append . }}{{ end -}}
+
+{{- $schema := dict "@context" "https://schema.org" "@graph" $graph -}}
+<script type="application/ld+json">
+  {{- $schema | jsonify | safeJS -}}
+</script>

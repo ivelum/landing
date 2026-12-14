@@ -1,0 +1,28 @@
+{{- /* Returns a map of Person nodes keyed by name, for everyone on the team
+       page (content/about/team.md: "![alt](img)***Name**Role*"). Facts the
+       page doesn't show, like profile links, come from data/structured_data. */ -}}
+{{- $about := site.GetPage "/about" -}}
+{{- $team := $about.GetPage "team" -}}
+{{- $orgID := printf "%s#organization" site.BaseURL -}}
+{{- $people := dict -}}
+{{- with $team -}}
+  {{- range findRESubmatch `!\[[^\]]*\]\(([^)]+)\)\*\*\*([^*]+)\*\*([^*]+)\*` .RawContent -}}
+    {{- $name := strings.TrimSpace (index . 2) -}}
+    {{- $person := dict
+      "@type" "Person"
+      "@id" (printf "%s#%s" $about.Permalink (urlize $name))
+      "name" $name
+      "jobTitle" (strings.TrimSpace (index . 3))
+      "url" $about.Permalink
+      "worksFor" (dict "@id" $orgID)
+    -}}
+    {{- with $about.Resources.Get (index . 1) -}}
+      {{- $person = merge $person (dict "image" .Permalink) -}}
+    {{- end -}}
+    {{- with index site.Data.structured_data.people $name -}}
+      {{- with .sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+    {{- end -}}
+    {{- $people = merge $people (dict $name $person) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $people -}}

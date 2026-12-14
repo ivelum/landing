@@ -1,33 +1,39 @@
-{{- /* Build breadcrumbs from Hugo's content tree so they stay in sync with URLs. */ -}}
-{{- $pages := .Ancestors.Reverse | append . -}}
-{{- $items := slice -}}
-{{- $seenURLs := newScratch -}}
-{{- range $page := $pages -}}
-  {{- if not ($seenURLs.Get $page.Permalink) -}}
-  {{- $seenURLs.Set $page.Permalink true -}}
-  {{- $name := $page.Title -}}
-  {{- if $page.IsHome -}}
-    {{- $name = "Home" -}}
-  {{- else if $page.Params.breadcrumbTitle -}}
-    {{- $name = $page.Params.breadcrumbTitle -}}
-  {{- else if $page.Params.caption -}}
-    {{- $name = $page.Params.caption -}}
-  {{- else if eq $page.Kind "section" -}}
-    {{- $name = path.Base (strings.TrimSuffix "/" $page.RelPermalink) | humanize | title -}}
+{{- /* Returns a BreadcrumbList node built from Hugo's content tree, so it stays
+       in sync with URLs. Returns nothing on the home page: a one-item list
+       says nothing. */ -}}
+{{- $node := dict -}}
+{{- if and (not .IsHome) (ne .RelPermalink "/") -}}
+  {{- $pages := .Ancestors.Reverse | append . -}}
+  {{- $items := slice -}}
+  {{- $seenURLs := newScratch -}}
+  {{- range $page := $pages -}}
+    {{- if and $page.Permalink (not ($seenURLs.Get $page.Permalink)) -}}
+    {{- $seenURLs.Set $page.Permalink true -}}
+    {{- $name := $page.Title -}}
+    {{- if $page.IsHome -}}
+      {{- $name = "Home" -}}
+    {{- else if $page.Params.breadcrumbTitle -}}
+      {{- $name = $page.Params.breadcrumbTitle -}}
+    {{- else if and (eq $page.Section "services") $page.Params.h1 -}}
+      {{- /* On service pages the caption is a badge ("Free"); h1 is the name. */ -}}
+      {{- $name = $page.Params.h1 -}}
+    {{- else if $page.Params.caption -}}
+      {{- $name = $page.Params.caption -}}
+    {{- else if eq $page.Kind "section" -}}
+      {{- $name = path.Base (strings.TrimSuffix "/" $page.RelPermalink) | humanize | title -}}
+    {{- end -}}
+    {{- $items = $items | append (dict
+      "@type" "ListItem"
+      "position" (add (len $items) 1)
+      "name" $name
+      "item" $page.Permalink
+    ) -}}
+    {{- end -}}
   {{- end -}}
-  {{- $items = $items | append (dict
-    "@type" "ListItem"
-    "position" (add (len $items) 1)
-    "name" $name
-    "item" $page.Permalink
-  ) -}}
-  {{- end -}}
+  {{- $node = dict
+    "@type" "BreadcrumbList"
+    "@id" (printf "%s#breadcrumb" .Permalink)
+    "itemListElement" $items
+  -}}
 {{- end -}}
-{{- $schema := dict
-  "@context" "https://schema.org"
-  "@type" "BreadcrumbList"
-  "itemListElement" $items
--}}
-<script type="application/ld+json">
-  {{- $schema | jsonify | safeJS -}}
-</script>
+{{- return $node -}}
