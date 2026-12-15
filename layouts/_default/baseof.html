@@ -27,12 +27,19 @@
   <link rel="preload" href="/fonts/montserrat-v26-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="description" content="{{ .Description }}">
   <link rel="canonical" href="{{ .Permalink }}">
+{{- if and (eq .Section "blog") .IsPage }}
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+  <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- else }}
   <meta property="og:type" content="website">
+{{- end }}
+  <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ .Description }}">
   <meta property="og:url" content="{{ .Permalink }}">
 {{- with .Params.author }}
-  <meta property="author" content="{{ . }}">
+  <meta name="author" content="{{ . }}">
 {{- end }}
 
 {{- with .Resources.Get .Params.thumbnail }}
@@ -45,9 +52,7 @@
   <meta name="twitter:title" content="{{ .Title }}">
   <meta name="twitter:description" content="{{ .Description }}">
   <meta name="twitter:url" content="{{ .Permalink }}">
-{{- block "structured-data" . }}
-  {{ partial "structured-data/breadcrumbs.html" . }}
-{{- end }}
+  {{ partial "structured-data/graph.html" . }}
   <script type="importmap">
     {
       "imports": {

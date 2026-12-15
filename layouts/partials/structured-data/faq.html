@@ -1,0 +1,16 @@
+{{- /* Returns Question nodes for every {{< details summary="..." >}} block in
+       the given pages: that is how the site renders FAQ sections. */ -}}
+{{- $questions := slice -}}
+{{- range . -}}
+  {{- $page := . -}}
+  {{- range findRESubmatch `(?s)\{\{<\s*details\s+summary="([^"]+)"\s*>\}\}(.*?)\{\{<\s*/details\s*>\}\}` .RawContent -}}
+    {{- $answer := $page.RenderString (index . 2) | plainify | htmlUnescape -}}
+    {{- $answer = replaceRE `\s+` " " $answer | strings.TrimSpace -}}
+    {{- $questions = $questions | append (dict
+      "@type" "Question"
+      "name" (index . 1 | htmlUnescape)
+      "acceptedAnswer" (dict "@type" "Answer" "text" $answer)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $questions -}}

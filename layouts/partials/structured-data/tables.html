@@ -1,0 +1,26 @@
+{{- /* Returns a Table node for every <table> in the rendered content, named
+       after the headings it sits under. Takes (dict "Html" "ID"). */ -}}
+{{- $tables := slice -}}
+{{- $section := "" -}}
+{{- $sub := "" -}}
+{{- range findRE `(?s)<h[1-4][^>]*>.*?</h[1-4]>|<table` .Html -}}
+  {{- if hasPrefix . "<table" -}}
+    {{- $name := $section -}}
+    {{- if and $sub $section }}{{ $name = printf "%s — %s" $section $sub }}{{ else if $sub }}{{ $name = $sub }}{{ end -}}
+    {{- $table := dict
+      "@type" "Table"
+      "@id" (printf "%s#table-%d" $.ID (add (len $tables) 1))
+    -}}
+    {{- with $name }}{{ $table = merge $table (dict "name" .) }}{{ end -}}
+    {{- $tables = $tables | append $table -}}
+  {{- else -}}
+    {{- $text := . | plainify | htmlUnescape | strings.TrimSpace -}}
+    {{- if findRE `^<h[12]` . -}}
+      {{- $section = $text -}}
+      {{- $sub = "" -}}
+    {{- else -}}
+      {{- $sub = $text -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $tables -}}
