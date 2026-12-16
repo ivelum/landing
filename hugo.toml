@@ -2,6 +2,14 @@ baseURL = 'https://ivelum.com/'
 locale = 'en-US'
 title = "ivelum"
 disableKinds = ['taxonomy', 'term']
+# Pages without dates in front matter (services, industries, about...) get
+# their last-modified date (sitemap <lastmod>, schema.org dateModified) from
+# the last Git commit that touched the content file. CI must check out full
+# history for this. Blog posts keep using `lastmod`/`date` from front matter.
+enableGitInfo = true
+
+[frontmatter]
+lastmod = ['lastmod', 'date', ':git']
 
 [markup.goldmark.extensions.typographer]
 disable = true

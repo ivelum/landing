@@ -65,10 +65,22 @@ Resources:
                 '/blog/dont-start-with-mobile/': { location: '/blog/why-most-startups-shouldnt-start-with-a-mobile-app/', statusCode: 301 },
                 '/admin': { location: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', statusCode: 302 },
                 '/consultation': { location: 'https://calendly.com/ivelum/consultation', statusCode: 302 },
+                // Old URLs that Google still crawls (Search Console, "Not found (404)")
+                '/fractional-cto/': { location: '/services/fractional-cto/', statusCode: 301 },
+                '/services/cloud-costs-optimization/': { location: '/services/cloud-cost-optimization/', statusCode: 301 },
+                '/solutions/': { location: '/services/', statusCode: 301 },
+                '/terms-of-use/': { location: '/privacy/', statusCode: 301 },
+                '/npm/': { location: '/', statusCode: 301 },
+                '/4506218350641152': { location: '/', statusCode: 301 },
             };
+            // Same, for every path under a prefix (old URLs only, keep it short).
+            var prefixRedirects = [
+                { prefix: '/fractional-cto/', location: '/services/fractional-cto/' },
+            ];
 
             var request = event.request;
-            var path = request.uri.replace(/\/+$/, '') || '/';
+            var uri = request.uri;
+            var path = uri.replace(/\/+$/, '') || '/';
             var paths = Object.keys(redirects);
             var redirect;
             for (var i = 0; i < paths.length; i++) {
@@ -78,17 +90,77 @@ Resources:
                 }
             }
             if (!redirect) {
-                return request;
+                for (var j = 0; j < prefixRedirects.length; j++) {
+                    if (uri.indexOf(prefixRedirects[j].prefix) === 0) {
+                        redirect = { location: prefixRedirects[j].location, statusCode: 301 };
+                        break;
+                    }
+                }
+            }
+            if (redirect) {
+                return redirectResponse(redirect.statusCode, redirect.location);
             }
 
+            // One URL per page. These keep the query string (UTM tags etc.).
+            // /about/index.html -> /about/ (the page is served as /about/)
+            if (/\/index\.html$/.test(uri)) {
+                return redirectResponse(301, uri.replace(/index\.html$/, '') + queryString(request));
+            }
+            // /about -> /about/ (S3 would answer with a temporary 302 instead).
+            // Paths whose last segment has a dot are files and are left alone.
+            var lastSegment = uri.substring(uri.lastIndexOf('/') + 1);
+            if (lastSegment !== '' && lastSegment.indexOf('.') === -1) {
+                return redirectResponse(301, uri + '/' + queryString(request));
+            }
+
+            return request;
+        }
+
+        function redirectResponse(statusCode, location) {
             return {
-                statusCode: redirect.statusCode,
-                statusDescription: redirect.statusCode === 302 ? 'Found' : 'Moved Permanently',
+                statusCode: statusCode,
+                statusDescription: statusCode === 302 ? 'Found' : 'Moved Permanently',
                 headers: {
-                    location: { value: redirect.location }
+                    location: { value: location }
                 }
             };
         }
+
+        function queryString(request) {
+            var parts = [];
+            var qs = request.querystring;
+            Object.keys(qs).forEach(function (name) {
+                var param = qs[name];
+                var values = param.multiValue ? param.multiValue : [param];
+                values.forEach(function (v) {
+                    parts.push(v.value === '' ? name : name + '=' + v.value);
+                });
+            });
+            return parts.length ? '?' + parts.join('&') : '';
+        }
+
+  WebsiteResponseHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${AWS::StackName}-security-headers'
+        Comment: Security headers for the website
+        SecurityHeadersConfig:
+          # No includeSubDomains/preload: other ivelum.com subdomains are not
+          # covered by this stack. Add them once every subdomain is HTTPS-only.
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 31536000
+            IncludeSubdomains: false
+            Preload: false
+            Override: true
+          ContentTypeOptions:
+            Override: true
+          FrameOptions:
+            FrameOption: SAMEORIGIN
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: strict-origin-when-cross-origin
+            Override: true
 
   WebsiteDistribution:
     Type: AWS::CloudFront::Distribution
@@ -118,7 +190,8 @@ Resources:
               HTTPSPort: 443
               OriginProtocolPolicy: 'http-only'
         Enabled: 'true'
-        DefaultRootObject: index.html
+        # No DefaultRootObject: the S3 website endpoint already serves
+        # index.html for "/", and the redirect function sends /index.html to /.
         DefaultCacheBehavior:
           TargetOriginId:
             Ref: WebsiteBucket
@@ -126,6 +199,7 @@ Resources:
           FunctionAssociations:
             - EventType: viewer-request
               FunctionARN: !GetAtt WebsiteRedirectFunction.FunctionMetadata.FunctionARN
+          ResponseHeadersPolicyId: !Ref WebsiteResponseHeadersPolicy
           AllowedMethods:
             - GET
             - HEAD
