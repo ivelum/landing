@@ -64,7 +64,7 @@
     font-size: $font-size-smaller;
   }
 
-  &--panel h2 {
+  &--panel :is(h2, .h2) {
     margin: 12px 0 0;
     font-size: 20px;
     line-height: 1.4;
@@ -98,7 +98,7 @@
     padding-top: 17px;
     border-top: 1px solid $border-color-default;
 
-    h3 {
+    :is(h3, .h3) {
       margin: 0 0 16px;
       font-size: 20px;
       line-height: 1.5;
@@ -943,7 +943,7 @@
 
     &--panel { padding: 24px; }
 
-    &--panel h2 {
+    &--panel :is(h2, .h2) {
       margin: 32px 0 0;
       font-size: 26px;
       line-height: 1.15;
