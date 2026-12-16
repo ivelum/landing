@@ -1,6 +1,6 @@
 {{- $name := . }}
 {{- with resources.Get (printf "sass/critical/%s.scss" $name) }}
-  {{- $css := . | toCSS (dict "transpiler" "libsass") }}
+  {{- $css := . | css.Sass (partial "sass-options.html") }}
   {{- if hugo.IsProduction }}
     {{- $css = $css | minify }}
   {{- end }}
@@ -9,7 +9,7 @@
   </style>
 {{- end }}
 {{- with resources.Get (printf "sass/non-critical/%s.scss" $name) }}
-  {{- $css := . | toCSS (dict "transpiler" "libsass") }}
+  {{- $css := . | css.Sass (partial "sass-options.html") }}
   {{- if hugo.IsProduction }}
     {{- $css = $css | minify | fingerprint }}
   {{- end }}

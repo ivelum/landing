@@ -1,0 +1,8 @@
+{{- /*
+  Returns the options for css.Sass. The silenced warnings are about syntax that
+  Dart Sass 3 will remove. Moving the styles from @import to @use fixes them.
+*/ -}}
+{{- return dict
+  "transpiler" "dartsass"
+  "silenceDeprecations" (slice "import" "global-builtin" "color-functions" "slash-div")
+-}}

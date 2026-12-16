@@ -65,6 +65,10 @@ jobs:
           "$RUNNER_TEMP/hugo" version
           "$RUNNER_TEMP/hugo" deploy --help > /dev/null
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Install Dart Sass
+        run: |
+          bash scripts/install-dart-sass.sh "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
       - uses: astral-sh/setup-uv@v4
         with:
           version: '0.5.x'

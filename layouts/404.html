@@ -23,8 +23,7 @@
   />
   <link rel="manifest" href="/img/favicon/site.webmanifest" />
   {{- with resources.Get "sass/404.scss" }}
-    {{- $opts := dict "transpiler" "libsass" }}
-    {{- with . | toCSS $opts }}
+    {{- with . | css.Sass (partial "sass-options.html") }}
       {{- if hugo.IsDevelopment }}
         <link rel="stylesheet" href="{{ .RelPermalink }}">
       {{- else }}

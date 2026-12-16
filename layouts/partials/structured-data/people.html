@@ -19,7 +19,7 @@
     {{- with $about.Resources.Get (index . 1) -}}
       {{- $person = merge $person (dict "image" .Permalink) -}}
     {{- end -}}
-    {{- with index site.Data.structured_data.people $name -}}
+    {{- with index hugo.Data.structured_data.people $name -}}
       {{- with .sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
     {{- end -}}
     {{- $people = merge $people (dict $name $person) -}}

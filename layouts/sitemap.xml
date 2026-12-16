@@ -9,7 +9,7 @@
   {{- range where .Pages "Sitemap.Disable" "ne" true }}
     {{- if .Permalink }}
       {{- $lastmod := .Lastmod }}
-      {{- if .IsNode }}
+      {{- if .IsBranch }}
         {{- range .RegularPagesRecursive }}
           {{- if .Lastmod.After $lastmod }}{{ $lastmod = .Lastmod }}{{ end }}
         {{- end }}
