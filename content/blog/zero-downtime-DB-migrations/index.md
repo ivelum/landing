@@ -455,4 +455,6 @@ the second problem and provides some links for further reading.
 
 I hope this article may help you avoid some downtime in your project. Less
 downtime enables more frequent deployments, and therefore makes development
-faster. Happy migrations!
+faster. If your releases still need maintenance windows, a
+[software project audit](/services/software-project-audit/) is a quick way to
+find what blocks zero-downtime deployments in your project. Happy migrations!
