@@ -96,10 +96,14 @@ import { isPlainClick, setupModal } from './modal.js';
 
   close.addEventListener('click', () => modal.close());
 
+  // Calendly is heavy (widget.js, then the booking page with reCAPTCHA and
+  // Stripe), so it starts a second after the page has loaded rather than
+  // right at the load event, leaving that second to the page itself.
+  const preloadLater = () => setTimeout(preload, 1000);
   if (document.readyState === 'complete') {
-    preload();
+    preloadLater();
   } else {
-    window.addEventListener('load', preload, { once: true });
+    window.addEventListener('load', preloadLater, { once: true });
   }
 
   if ('IntersectionObserver' in window) {
