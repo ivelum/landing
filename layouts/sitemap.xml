@@ -1,0 +1,25 @@
+{{- /*
+  Same as Hugo's built-in sitemap, except that a list page (home, sections)
+  gets the latest date of its own file and of every page under it, so that
+  /blog/ changes when a post is published or updated.
+*/ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {{- range where .Pages "Sitemap.Disable" "ne" true }}
+    {{- if .Permalink }}
+      {{- $lastmod := .Lastmod }}
+      {{- if .IsNode }}
+        {{- range .RegularPagesRecursive }}
+          {{- if .Lastmod.After $lastmod }}{{ $lastmod = .Lastmod }}{{ end }}
+        {{- end }}
+      {{- end }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not $lastmod.IsZero }}
+    <lastmod>{{ $lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{- end }}
+  </url>
+    {{- end }}
+  {{- end }}
+</urlset>
