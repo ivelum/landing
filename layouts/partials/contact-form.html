@@ -60,7 +60,7 @@
     <div class="contact-form-modal--header">
       {{/* The heading leads, which is the reading order and the order on a
            phone. On a wide window the stylesheet lifts the badge above it. */}}
-      <h2 class="contact-form-modal--title" id="contact-form-title">Tell us about your project</h2>
+      <div class="h2 contact-form-modal--title" id="contact-form-title" role="heading" aria-level="2">Tell us about your project</div>
 
       <p class="contact-form-modal--badge">
         {{ (resources.Get "img/ico-gift-small.svg").Content | strings.TrimSpace | safeHTML }}
@@ -130,7 +130,7 @@
       <p class="contact-form-modal--success-icon">
         {{ (resources.Get "img/ico-check.svg").Content | strings.TrimSpace | safeHTML }}
       </p>
-      <h2 class="contact-form-modal--success-title" id="contact-form-success-title">Thank you! We’ve got your request</h2>
+      <div class="h2 contact-form-modal--success-title" id="contact-form-success-title" role="heading" aria-level="2">Thank you! We’ve got your request</div>
       <p class="contact-form-modal--success-text">We’ll get back to you within 24 hours.</p>
       <button class="contact-form-modal--success-close btn btn-big btn-outline-violet" type="button">Close</button>
     </div>
