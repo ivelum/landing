@@ -224,6 +224,8 @@ updates frequently without downtime.
 However, this is not an exhaustive guide, and there's a chance you may run into
 a tricky situation that is not covered here. If so, please feel free to reach
 out to us via [this website](/contact/) or [on X >](https://x.com/ivelum_dev),
-and we'll be happy to brainstorm with you.
+and we'll be happy to brainstorm with you. And if you'd rather have a team that
+already deploys this way, take a look at our
+[web and mobile development services](/services/web-and-mobile-development/).
 
 

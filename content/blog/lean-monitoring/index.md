@@ -128,3 +128,8 @@ To summarize, all types of monitoring exist for good reasons, and as the project
 matures, you shouldn't hesitate to invest in better production monitoring. However,
 uptime and error monitoring give just enough reassurance to launch a new project
 for the first time, knowing it will be reliable and stable enough.
+
+Monitoring is one half of keeping a young project lean; the other half is the
+cloud bill. If yours keeps growing, see how
+[cloud cost optimization](/services/cloud-cost-optimization/) can cut it in half
+without hurting uptime or performance.

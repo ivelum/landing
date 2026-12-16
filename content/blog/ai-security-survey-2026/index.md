@@ -141,3 +141,8 @@ respondents have at least some AI-written code running in production.
 Second, contrary to many headlines, cost doesn’t appear to be a problem
 yet. Engineering leaders are primarily focused on security and code quality,
 with only a tiny fraction citing cost as a concern.
+
+If you'd like an outside look at how AI-written code affects the security and
+quality of your own product, our
+[software project audit](/services/software-project-audit/) reviews the code,
+security, infrastructure, and processes in one week.

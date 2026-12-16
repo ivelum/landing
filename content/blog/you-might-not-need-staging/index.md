@@ -346,4 +346,7 @@ Quite the opposite—it gives us more confidence in what we build, speeds up the
 development process, and improves quality. The best teams in the world are
 doing it, and most likely, you can do it, too. If your team still uses staging,
 we collected some arguments above on why you shouldn't and proposed concrete
-practices for safe testing in production. Happy testing!
+practices for safe testing in production. If you'd like help setting up such a
+process, every ivelum client gets a
+[free fractional CTO](/services/fractional-cto/) who can do exactly that.
+Happy testing!

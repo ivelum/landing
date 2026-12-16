@@ -279,5 +279,5 @@ at how you could test this particular feature with good confidence, minimal
 effort, and reasonable speed, and don't hesitate to use whatever kinds of tests
 if they fit the job.
 
-And if you're looking for a development partner that combines confidence,
+And if you're looking for a [development partner](/services/web-and-mobile-development/) that combines confidence,
 speed, and pragmatism—[Let's talk](https://ivelum.com/contact/#talk)!

@@ -138,6 +138,6 @@ As I mentioned above, not everyone will move into this Developer 2.0 role, but
 some people will. We at ivelum specialize in finding and training such people,
 who can build it all. We provide them everything they might need, tools,
 practice, coaching, and also put a certain bar on the quality of their work,
-so if you hire a senior full-stack developer from us, it means they’re really
+so if you [hire a senior full-stack developer](/services/web-and-mobile-development/) from us, it means they’re really
 senior. And if you need such a superhero for your project —
 just [get in touch](/contact/).

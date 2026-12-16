@@ -229,4 +229,7 @@ Here are a couple of random thoughts on this topic:
   things to learn on the backend, and with Node, you won't have to start by
   learning a new programming language.
 
+At ivelum, every [web and mobile development team](/services/web-and-mobile-development/) we
+build for clients is made of full-stack developers, for exactly these reasons.
+
 And that's all I have for today. Happy coding!

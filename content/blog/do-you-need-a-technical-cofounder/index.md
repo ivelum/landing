@@ -139,7 +139,8 @@ CTOs are high. Hiring someone less experienced is risky, since this person
 will be responsible for many high-impact decisions, and getting those
 decisions wrong can be expensive or even sink the startup.
 
-A popular option for early-stage startups is a fractional CTO. It's the same
+A popular option for early-stage startups is a
+[fractional CTO](/services/fractional-cto/). It's the same
 job as a full-time CTO, just part-time, so you get an experienced technology
 leader for a fraction of the cost. Depending on where you look, the size of
 your company, and the level of involvement, a fractional CTO can cost from
