@@ -22,11 +22,11 @@
   {{/* View "hub": the contact choices, shown by buttons that are not about
        booking a call. Its CTA switches the dialog to the calendar. */}}
   <section class="booking-modal--hub" aria-labelledby="booking-hub-title">
-    <h2 id="booking-hub-title" class="booking-modal--hub-title">Contact us</h2>
+    <div id="booking-hub-title" class="h2 booking-modal--hub-title" role="heading" aria-level="2">Contact us</div>
 
     <div class="booking-modal--card booking-modal--card-email">
       {{ index $icon "mail" | strings.TrimSpace | safeHTML }}
-      <h3 class="booking-modal--card-title">Email</h3>
+      <div class="h3 booking-modal--card-title" role="heading" aria-level="3">Email</div>
       <p class="booking-modal--card-text">
         Write to us about your project or any question.
       </p>
@@ -35,7 +35,7 @@
 
     <div class="booking-modal--card booking-modal--card-offices">
       {{ index $icon "location" | strings.TrimSpace | safeHTML }}
-      <h3 class="booking-modal--card-title">Offices</h3>
+      <div class="h3 booking-modal--card-title" role="heading" aria-level="3">Offices</div>
       <div class="booking-modal--office-columns">
         {{- range $offices }}
         <div class="booking-modal--hub-office">
@@ -52,7 +52,7 @@
 
     <div class="booking-modal--card booking-modal--card-chat" data-chat-status>
       {{ index $icon "chat" | strings.TrimSpace | safeHTML }}
-      <h3 class="booking-modal--card-title">Live chat</h3>
+      <div class="h3 booking-modal--card-title" role="heading" aria-level="3">Live chat</div>
       <p class="booking-modal--card-text">
         We&rsquo;re online from 10 AM to 8 PM, EET<br />
         <span data-chat-local-time></span>
@@ -112,7 +112,7 @@
       </div>
     </div>
 
-    <h2 id="booking-title">Book a discovery meeting</h2>
+    <div id="booking-title" class="h2" role="heading" aria-level="2">Book a discovery meeting</div>
 
     <ul class="booking-modal--meta">
       <li>
@@ -167,7 +167,7 @@
     </div>
 
     <div class="booking-modal--contacts">
-      <h3>Contact us</h3>
+      <div class="h3" role="heading" aria-level="3">Contact us</div>
       <a href="mailto:info@ivelum.com">info@ivelum.com</a>
 
       {{- range $offices }}

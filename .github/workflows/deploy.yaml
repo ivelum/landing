@@ -48,6 +48,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: Hugo's enableGitInfo takes page dates from it
+          fetch-depth: 0
       - name: Install Hugo
         env:
           HUGO_VERSION: '0.165.0'

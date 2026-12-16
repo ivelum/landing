@@ -16,7 +16,7 @@
     <description>Experts in software development</description>
     <language>{{ site.Language.Locale }}</language>
     {{ with .Site.Copyright }}<copyright>{{ . }}</copyright>{{ end }}
-    {{ if not .Date.IsZero }}<lastBuildDate>{{ .Date.Format "2006-01-02T15:04:05-0700" | safeHTML }}</lastBuildDate>{{ end }}
+    {{ with index $pages 0 }}<lastBuildDate>{{ .Date.Format "2006-01-02T15:04:05-0700" | safeHTML }}</lastBuildDate>{{ end }}
     {{- with .OutputFormats.Get "RSS" }}
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{- end }}
