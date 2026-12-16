@@ -296,3 +296,7 @@ that work better in many situations:
   in days - see if you can give developers a few days to work on the task
   before asking for an estimate. It significantly improves the chances of
   getting a more accurate figure.
+
+This is also how we run
+[web and mobile development projects](/services/web-and-mobile-development/) for our clients:
+deadlines, flexible scope, and regular check-ins instead of padded estimates.
