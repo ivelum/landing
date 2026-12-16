@@ -133,3 +133,6 @@ When you start working on a new feature:
 4. Code.
 
 In that order.
+
+The same routine scales from a single feature to a whole product: it's how we
+start [MVP development for startups](/services/mvp-development/), too.
