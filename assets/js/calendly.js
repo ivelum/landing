@@ -96,18 +96,23 @@ import { isPlainClick, setupModal } from './modal.js';
 
   close.addEventListener('click', () => modal.close());
 
-  if (document.readyState === 'complete') {
+  // Calendly (widget.js, then the booking page with reCAPTCHA, Stripe and
+  // analytics: about 2 MB of JavaScript) is not loaded with the page, as it
+  // used to be: on phones it took seconds of main-thread time on every page
+  // view. It starts loading on the first sign of intent instead: a pointer
+  // over a button, a touch or keyboard focus on it, and at the latest the click.
+  const contactButtons = document.querySelectorAll('[data-contact-open]:not([data-contact-open="form"])');
+  const onIntent = () => {
     preload();
-  } else {
-    window.addEventListener('load', preload, { once: true });
-  }
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      preload();
-    }, { rootMargin: '600px 0px' });
-    observer.observe(document.querySelector('.footer--default'));
-  }
+    contactButtons.forEach((button) => {
+      ['pointerenter', 'touchstart', 'focus'].forEach((type) => {
+        button.removeEventListener(type, onIntent);
+      });
+    });
+  };
+  contactButtons.forEach((button) => {
+    button.addEventListener('pointerenter', onIntent, { passive: true });
+    button.addEventListener('touchstart', onIntent, { passive: true });
+    button.addEventListener('focus', onIntent);
+  });
 })();
