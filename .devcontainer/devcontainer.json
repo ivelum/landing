@@ -9,11 +9,5 @@
       ]
     }
   },
-  "features": {
-    "ghcr.io/devcontainers/features/hugo:1": {
-      "version": "0.165.0",
-      "extended": true
-    }
-  },
-  "onCreateCommand": "sudo bash scripts/install-dart-sass.sh /opt && sudo ln -sf /opt/dart-sass/sass /usr/local/bin/sass"
+  "onCreateCommand": "sudo bash scripts/install-hugo.sh /usr/local/bin && sudo bash scripts/install-dart-sass.sh /opt && sudo ln -sf /opt/dart-sass/sass /usr/local/bin/sass"
 }
