@@ -10,10 +10,10 @@ date: 2025-03-19T14:37:00+0200
 
 ---
 
-We at ivelum work with startups a lot, and sometimes we meet startup founders
+We at ivelum [work with startups](/industries/startups/) a lot, and sometimes we meet startup founders
 who want to build a mobile app. While it may be justified in some situations,
 more often than not, it's a risky choice. We think most startups should build
-their MVP as a web app. Let's dive in.
+their [MVP as a web app](/services/mvp-development/). Let's dive in.
 
 We'll compare the development speed, technology capabilities, user experience,
 and take a quick look from the business perspective. Finally, we'll talk about
