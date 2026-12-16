@@ -115,3 +115,6 @@ behind most of the reasons why IT projects fail. Involving themselves in
 frictionless team communication is arguably the best thing a team leader can
 do, as the rest of their team members will most likely follow suit and make
 it a habit.
+
+Open communication is one of the habits we bring to every
+[development team we build for clients](/services/web-and-mobile-development/).
