@@ -1,0 +1,160 @@
+{{- /* The homepage from "Hire Developer 2.0" down to the end. Called with the
+       homepage itself as the context, so the homepage and its design
+       prototypes under /preview/ share the same blocks. */ -}}
+  <div class="container">
+    {{ partial "heading.html" (dict
+      "Level" 2
+      "Anchor" "hire-developer-2-0"
+      "Text" (`Hire <span class="home--hire-us-accent">Developer 2.0</span> if you need to...` | safeHTML)
+    ) }}
+    <div class="home--hire-us">
+    {{- range sort (where .Pages "Params.category" "hire-us") "File.Path" }}
+      {{- $item := . }}
+      <div class="home--hire-us-item">
+        {{- with .Params.icon }}
+        {{ partial "image.html" (dict
+             "Img" ($.Resources.Get .)
+             "Class" "home--hire-us-item-icon"
+             "Alt" ""
+             "Width" 48
+           ) }}
+        {{- end }}
+        <div class="home--hire-us-item-title">
+          {{- with .Params.link -}}
+            <a href="{{ . }}">{{ $item.Title }}</a>
+          {{- else -}}
+            {{ $item.Title }}
+          {{- end -}}
+        </div>
+        <div class="home--hire-us-item-text">{{ .Content }}</div>
+      </div>
+    {{- end }}
+      <div class="home--hire-us-book">
+        {{- (.GetPage "hire-us-book").Content }}
+        <div class="home--hire-us-book-footer">
+          {{ partial "author-card.html" (dict
+            "Avatar" (resources.Get "img/avatars/denis-stebunov.png")
+            "Name" "Denis Stebunov"
+            "Position" "CTO at ivelum"
+            "Class" "home--hire-us-author"
+          ) }}
+          <a href="https://calendly.com/ivelum/consultation" data-contact-open="book" class="btn btn-small btn-with-arrow">
+            Book a free consultation
+            {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    {{ partial "heading.html" (dict
+      "Level" 2
+      "Text" "Who we help"
+    ) }}
+    <div class="home--who-we-help">
+    {{- range sort (where .Pages "Params.category" "who-we-help") "File.Path" }}
+      <div class="home--who-we-help-item">
+        {{ partial "image.html" (dict
+             "Img" ($.Resources.Get .Params.image)
+             "Class" "home--who-we-help-image"
+             "Alt" .Title
+             "Width" 140
+           ) }}
+        <div class="home--who-we-help-body">
+          <a href="{{ .Params.link }}" class="home--who-we-help-title">
+            {{ .Title }}
+          </a>
+          <div class="home--who-we-help-text">
+            {{ .Content }}
+          </div>
+        </div>
+      </div>
+    {{- end }}
+    </div>
+  </div>
+
+  <div class="container home--action with-border">
+    <div class="home--action-text">
+      {{- (.GetPage "call-to-action").Content }}
+    </div>
+    <a class="btn btn-big btn-with-arrow" href="/contact/" data-contact-open="contact">
+      Get in touch
+      {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
+    </a>
+  </div>
+
+  <div class="container">
+    {{ partial "heading.html" (dict
+      "Level" 2
+      "Text" "Why ivelum"
+    ) }}
+    <div class="home--why-ivelum">
+    {{- range sort (where .Pages "Params.category" "why-ivelum") "File.Path" }}
+      <div class="home--why-ivelum-item">
+        <div class="home--why-ivelum-title">
+          {{ partial "image.html" (dict
+               "Img" ($.Resources.Get .Params.image)
+               "Alt" .Title
+               "Width" 48
+             ) }}
+          {{ .Title }}
+        </div>
+        <div class="home--why-ivelum-text">
+          {{ .Content }}
+        </div>
+      </div>
+    {{- end }}
+    </div>
+  </div>
+
+  {{ $page := .GetPage "full-work-transparency" }}
+  {{ with $page }}
+    <div class="container">
+      <div class="home--teamplify">
+        <div class="home--teamplify-body">
+          <div class="home--teamplify-title">{{ .Title }}</div>
+          <div class="home--teamplify-text">{{ .Content }}</div>
+          <a
+            href="{{ .Params.link }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="home--teamplify-link"
+          >
+            Teamplify
+          </a>
+        </div>
+        {{ partial "youtube-preview" (dict
+          "Id" "0Xq_-akvEHM"
+          "Popup" true
+        ) }}
+      </div>
+    </div>
+  {{ end }}
+
+  <div class="container home--action">
+    <a class="btn btn-big btn-with-arrow" href="/contact/" data-contact-open="contact">
+      Get in touch
+      {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
+    </a>
+  </div>
+
+  <div class="container">
+    {{ partial "shared/youtube-latest.html" (dict
+      "Title" "Learn more about our approach"
+    ) }}
+  </div>
+
+  <div class="container">
+    {{- (site.GetPage "/services/web-and-mobile-development/5-reviews").Content }}
+  </div>
+
+  <div class="container">
+    {{ partial "heading.html" (dict
+      "Level" 2
+      "Text" "Technologies"
+    ) }}
+    <div class="home--technologies">
+      {{ partial "shared/technology-stack.html" . }}
+    </div>
+  </div>

@@ -1,0 +1,41 @@
+{{- /* "Loved by 50+ Founders" and the Clutch rating under the hero button.
+       Called with the homepage as the context: the avatars are its resources. */ -}}
+<div class="home--hero-footer">
+  <div class="home--hero-loved">
+    <div class="home--hero-loved-avatars">
+      {{ partial "image.html" (dict
+           "Img" (.Resources.Get "img/avatars/alex-ford.png")
+           "Alt" "Alex Ford"
+           "Width" 40
+         ) }}
+      {{ partial "image.html" (dict
+           "Img" (.Resources.Get "img/avatars/zach-levine.jpeg")
+           "Alt" "Zach Levine"
+           "Width" 40
+         ) }}
+      {{ partial "image.html" (dict
+           "Img" (.Resources.Get "img/avatars/justin-demaris.png")
+           "Alt" "Justin Demaris"
+           "Width" 40
+         ) }}
+    </div>
+    <div class="home--hero-loved-text">
+      Loved by 50+<br/>Founders
+    </div>
+  </div>
+  <div class="home--hero-clutch">
+    {{ partial "image.html" (dict
+         "Img" ($.Resources.Get "img/logo-clutch.svg")
+         "Alt" "Clutch"
+         "Width" 35
+       ) }}
+    <div class="home--hero-clutch-text">
+      {{ partial "image.html" (dict
+           "Img" ($.Resources.Get "img/clutch-stars.svg")
+           "Alt" "Clutch Review Rating"
+           "Width" 88
+         ) }}
+      5.0 Review Rating
+    </div>
+  </div>
+</div>

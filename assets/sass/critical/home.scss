@@ -1,5 +1,14 @@
 @import './base';
 
+// The looping formula in the hero: 758px wide in the design, one cycle of 5.9s
+$eq-width: 758;
+$eq-duration: 5.9s;
+
+// A moment of the loop, in seconds, as a keyframe percentage
+@function eq-at($seconds) {
+  @return percentage($seconds / 5.9);
+}
+
 .home {
   h2 {
     color: $primary-violet;
@@ -12,152 +21,57 @@
     }
   }
 
+  // The hero: the looping formula, the slogan, the button and the social
+  // proof, centred on a violet gradient. Sizes are from the 1440 and 375
+  // designs.
   &--hero {
-    background-color: $hero-violet;
+    background:
+      radial-gradient(circle 19rem at 50% 26.5rem, rgba(#7b4dff, 0.28), rgba(#7b4dff, 0)),
+      linear-gradient(128deg, #4a1bb8 14.286%, $hero-violet 53.571%, #25096e 85.714%);
     overflow: hidden;
-    padding-bottom: 2.5rem;
-    padding-top: 6rem;
+    padding-bottom: 3.5rem;
+    padding-top: 7.75rem;
     position: relative;
     @include media-up(md) {
-      padding-top: 5.75rem;
-    }
-    @include media-up(lg) {
-      padding-bottom: 4rem;
+      padding-bottom: 4.5rem;
       padding-top: 9rem;
     }
-    @include media-up(xl) {
-      padding-bottom: 5rem;
-      padding-top: 12.25rem;
+    @include media-up(lg) {
+      background:
+        radial-gradient(circle 34.375rem at 50% 25.625rem, rgba(#7b4dff, 0.28), rgba(#7b4dff, 0)),
+        linear-gradient(151deg, #4a1bb8 14.286%, $hero-violet 53.571%, #25096e 85.714%);
+      padding-bottom: 6.0625rem;
+      padding-top: 12.5rem;
     }
-
-    // The artwork is now cut out on transparency, so the design's warm glow
-    // could go back here as a radial-gradient on this element:
-    //   circle 23rem at 52% 77% below lg, circle 40.625rem at 75% 58% from lg,
-    //   rgba(255, 90, 0, 0.255) 0%, rgba(230, 77, 64, 0.15) 30%,
-    //   rgba(128, 38, 153, 0.045) 60%, rgba(61, 20, 168, 0) 100%
-    // It is still left out: the animated corona around the ring now carries
-    // that glow, and the two together wash the section out. Decide between
-    // them before adding it back.
+    @include media-up(xl) {
+      padding-top: 15.4375rem;
+    }
 
     &-inner {
-      display: grid;
-      // The spacing between the hero's parts is set per element, so that the
-      // illustration can sit tight under the heading.
-      gap: 0;
-      @include media-up(lg) {
-        align-items: center;
-        // minmax(0, …) keeps the illustration, which is wider than its column
-        // on purpose, from stretching the track and squeezing the heading.
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      }
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
     }
 
-    // On phones and tablets the illustration sits between the heading and the
-    // button, the way the 375 and 768 designs have it. `display: contents`
-    // lifts the copy's own children into the hero grid so the two can
-    // interleave; from 992 up, where the design goes to two columns, the copy
-    // is one block again and the illustration sits beside it.
-    &-body {
-      display: contents;
-      @include media-up(lg) {
-        display: block;
-        // Keeps the copy above the illustration, whose violet padding reaches
-        // into this column on wide screens.
-        position: relative;
-        z-index: 2;
-      }
-    }
-
-    &-head {
-      order: 1;
-      // Below lg the copy is `display: contents`, so it generates no box of
-      // its own and the z-index on `&-body` cannot apply. Keep each part of
-      // the copy above the corona canvas, which is positioned at z-index 0
-      // and reaches well past the artwork.
-      position: relative;
-      z-index: 2;
-    }
-
-    &-tagline {
-      color: $white;
-      // The site's default line-height of 2 would add half a line of air above
-      // and below the eyebrow. The design sets this single short line solid, so
-      // the box is exactly the font size and the heading follows 12px below.
-      line-height: 1;
-      // 16px on phones, 18px from the tablet design up
-      @include media-up(md) {
-        font-size: $font-size-bigger;
-      }
-    }
-
-    h1 {
-      color: $white;
-      margin-top: 0.75rem;
-      @include media-up(lg) {
-        margin-top: 1rem;
-      }
-      @include media-up(xl) {
-        // The hero's own size: at the global 4.5rem "great products" no longer
-        // fits the column on one line, as the design has it.
-        font-size: 4.25rem;
-      }
-    }
-
-    &-cta {
-      margin-top: 2.5rem;
-      order: 3;
-      width: 100%;
-      // Below lg the copy is `display: contents`, so it generates no box of
-      // its own and the z-index on `&-body` cannot apply. Keep each part of
-      // the copy above the corona canvas, which is positioned at z-index 0
-      // and reaches well past the artwork.
-      position: relative;
-      z-index: 2;
-
-      @include media-up(md) {
-        // The tablet design centres the button under the illustration.
-        margin-inline: auto;
-        margin-top: 2rem;
-        width: auto;
-      }
-      @include media-up(lg) {
-        margin-inline: 0;
-        margin-top: 2.5rem;
-      }
-      @include media-up(xl) {
-        margin-top: 3rem;
-      }
-    }
-
+    // The social proof, centred under the button
     &-footer {
       align-items: center;
       display: flex;
-      // Below lg the copy is `display: contents`, so it generates no box of
-      // its own and the z-index on `&-body` cannot apply. Keep each part of
-      // the copy above the corona canvas, which is positioned at z-index 0
-      // and reaches well past the artwork.
-      position: relative;
-      z-index: 2;
-
       // The two groups fill the row at 375 exactly, as the design has them, so
       // on anything narrower they go one under the other instead of breaking
       // the labels apart.
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-top: 2.5rem;
-      order: 4;
+      justify-content: center;
+      margin-top: 3.5rem;
+      // The hero centres its text; the captions stay left-aligned.
+      text-align: left;
       @include media-up(md) {
         gap: 2rem;
-        // Centred as a pair under the button, as the tablet design has it.
-        justify-content: center;
-        margin-top: 2rem;
       }
       @include media-up(lg) {
-        justify-content: flex-start;
-        margin-top: 3rem;
-      }
-      @include media-up(xl) {
-        margin-top: 5rem;
+        margin-top: 6.5625rem;
       }
     }
 
@@ -188,12 +102,30 @@
 
         img {
           border-radius: 50%;
-          border: 2px solid $hero-violet;
+          // A clear 2px ring: the hero's gradient shows through it, whatever
+          // its colour at this spot
+          border: 2px solid transparent;
           display: block;
           height: auto;
           max-width: 2rem;
           @include media-up(md) {
             max-width: 2.5rem;
+          }
+        }
+
+        // Each avatar but the last is cut where the next one overlaps it, so
+        // the gap between them is clear too: the next avatar's circle (centre
+        // one width minus the overlap to the right), whose own clear ring
+        // leaves the 2px gap.
+        > img:not(:last-child),
+        > :not(:last-child) img {
+          $cut: radial-gradient(circle 1rem at calc(50% + 1.125rem) 50%, transparent 99%, #000 100%);
+          -webkit-mask-image: $cut;
+          mask-image: $cut;
+          @include media-up(md) {
+            $cut: radial-gradient(circle 1.25rem at calc(50% + 1.5rem) 50%, transparent 99%, #000 100%);
+            -webkit-mask-image: $cut;
+            mask-image: $cut;
           }
         }
       }
@@ -247,64 +179,592 @@
         }
       }
     }
+  }
 
-    // The illustration is wider than the figure it contains: the violet padding
-    // around it matches the hero background, so it can run past the container
-    // and off the viewport without showing a seam. The negative margins below
-    // put the figure itself where the design has it.
-    // Up to the two-column layout the artwork runs the full width of the
-    // viewport, as the design has it. Its own violet padding bleeds past the
-    // container either way, and the hero clips it.
-    &-visual {
+  // The looping formula. Every size is a multiple of --u, 1/758 of the
+  // formula's width (758px in the design), so it scales with the container.
+  &--eq {
+    container-type: inline-size;
+    max-width: #{$eq-width}px;
+    pointer-events: none;
+    width: 100%;
+
+    &-row {
+      --u: calc(100cqw / #{$eq-width});
+      align-items: center;
+      color: $white;
       display: flex;
+      font-weight: $font-weight-bold;
+      gap: calc(27.54 * var(--u));
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    &-tile,
+    &-slot,
+    &-ghost,
+    &-card {
+      align-items: center;
+      display: flex;
+      flex-shrink: 0;
+      height: calc(77.76 * var(--u));
       justify-content: center;
-      // The corona canvas is absolutely positioned inside this wrapper.
       position: relative;
-      margin-inline: -1.25rem;
-      margin-top: 1rem;
-      order: 2;
+    }
+
+    &-tile {
+      border-radius: calc(2 * var(--u));
+      font-size: calc(34.02 * var(--u));
+      letter-spacing: 0.04em;
+
+      &.is-ai {
+        background-color: rgba($white, 0.06);
+        width: calc(121.5 * var(--u));
+      }
+
+      &.is-result {
+        animation: eq-result $eq-duration infinite;
+        background-color: rgba($white, 0.16);
+        overflow: hidden;
+        width: calc(186.3 * var(--u));
+      }
+    }
+
+    // Corner brackets: four L-shapes in the corners of their box, in the
+    // current text colour
+    &-corner {
+      border: 0 solid currentColor;
+      height: calc(16 * var(--u));
+      position: absolute;
+      width: calc(16 * var(--u));
+
+      &.is-tl,
+      &.is-tr {
+        border-top-width: #{'max(1px, calc(2 * var(--u)))'};
+        top: 0;
+      }
+
+      &.is-bl,
+      &.is-br {
+        border-bottom-width: #{'max(1px, calc(2 * var(--u)))'};
+        bottom: 0;
+      }
+
+      &.is-tl,
+      &.is-bl {
+        border-left-width: #{'max(1px, calc(2 * var(--u)))'};
+        left: 0;
+      }
+
+      &.is-tr,
+      &.is-br {
+        border-right-width: #{'max(1px, calc(2 * var(--u)))'};
+        right: 0;
+      }
+    }
+
+    &-slot-corners,
+    &-result-corners {
+      position: absolute;
+    }
+
+    &-slot-corners {
+      animation: eq-slot-corners $eq-duration infinite;
+      color: $primary-orange;
+      inset: calc(-7 * var(--u));
+    }
+
+    &-result-corners {
+      animation: eq-result-corners $eq-duration infinite;
+      color: $white;
+      inset: 0;
+    }
+
+    // SLOP over TOP; the column rolls up by one tile height for TOP
+    &-words {
+      animation: eq-words $eq-duration infinite;
+      align-self: flex-start;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(calc(-77.76 * var(--u)));
+
+      > span {
+        align-items: center;
+        display: flex;
+        height: calc(77.76 * var(--u));
+        justify-content: center;
+      }
+
+      > span:first-child {
+        color: rgba($white, 0.6);
+      }
+    }
+
+    // Operators are drawn, so that "−" can grow into "+"
+    &-op {
+      flex-shrink: 0;
+      height: calc(77.76 * var(--u));
+      position: relative;
+      width: calc(32.4 * var(--u));
+
+      i {
+        background-color: currentColor;
+        border-radius: calc(1 * var(--u));
+        height: calc(5.5 * var(--u));
+        left: 50%;
+        margin: calc(-2.75 * var(--u)) 0 0 calc(-12 * var(--u));
+        position: absolute;
+        top: 50%;
+        width: calc(24 * var(--u));
+      }
+
+      &.is-plus {
+        animation: eq-plus $eq-duration infinite;
+        color: $primary-orange;
+
+        i:last-child {
+          animation: eq-plus-bar $eq-duration infinite;
+          transform: rotate(90deg);
+        }
+      }
+
+      &.is-equals {
+        animation: eq-equals $eq-duration infinite;
+        color: $primary-orange;
+
+        i:first-child {
+          margin-top: calc(-9.25 * var(--u));
+        }
+
+        i:last-child {
+          margin-top: calc(3.75 * var(--u));
+        }
+      }
+    }
+
+    &-slot {
+      width: calc(275.4 * var(--u));
+    }
+
+    &-ghost {
+      color: rgba($white, 0.45);
+      font-size: calc(32.4 * var(--u));
+      letter-spacing: 0.04em;
+    }
+
+    &-card {
+      animation: eq-card $eq-duration infinite;
+      background-color: $primary-orange;
+      border-radius: calc(2 * var(--u));
+      box-shadow: 0 calc(6.48 * var(--u)) calc(16.2 * var(--u)) rgba(#140040, 0.18);
+      font-size: calc(32.4 * var(--u));
+      inset: 0;
+      letter-spacing: 0.04em;
+      position: absolute;
+      z-index: 1;
+    }
+
+    &-cursor {
+      animation: eq-cursor $eq-duration infinite;
+      height: calc(40 * var(--u));
+      left: calc(100% - 26 * var(--u));
+      opacity: 0;
+      position: absolute;
+      top: calc(100% - 14 * var(--u));
+      width: calc(32 * var(--u));
+    }
+
+    // Paused while the formula is off screen (the script in home.html sets
+    // the class), so the loop does not keep repainting the page
+    &.is-paused,
+    &.is-paused * {
+      animation-play-state: paused;
+    }
+
+    // Reduced motion: no animation, everything rests on the TOP state above
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      & {
+        animation: none !important;
+      }
+    }
+  }
+
+
+  &--slogan {
+    color: $white;
+    // 38px at 375, as the design has it; on narrower phones it shrinks with
+    // the screen rather than breaking the line.
+    font-size: #{'min(2.375rem, 9.6vw)'};
+    line-height: 1.2;
+    margin-top: 2.25rem;
+    @include media-up(md) {
+      font-size: 2.75rem;
+      margin-top: 3rem;
+    }
+    @include media-up(lg) {
+      font-size: 3.25rem;
+      margin-top: 3.375rem;
+    }
+    @include media-up(xl) {
+      font-size: 3.75rem;
+    }
+
+    &-accent {
+      color: $primary-orange;
+    }
+  }
+
+  // On phones the site's regular orange button, centred, as the 375 design
+  // has it. From 768 up the header's "Get in touch" colours at the size of a
+  // big button.
+  &--cta {
+    font-weight: $font-weight-default;
+    margin-top: 2.25rem;
+    // .btn-big's padding is for the white button only
+    padding: 1rem 2rem 1.125rem;
+    @include media-up(md) {
+      background-color: $white;
+      color: $primary-violet;
+      margin-top: 2.5rem;
+      padding: 1.125rem 2.5rem 1.0625rem;
+
+      @include hover-focus {
+        background-color: lighten($primary-violet, 55%);
+        color: $primary-violet;
+      }
+    }
+    @include media-up(lg) {
+      margin-top: 2.75rem;
+    }
+  }
+
+  // "Who we are": a lavender band right under the hero, with the Developer 2.0
+  // illustration and its sparkles (hero-corona.js) beside the copy and the
+  // skill cards in a row below.
+  &--who-we-are {
+    background-color: $background-darker;
+    padding-block: 3.5rem;
+    @include media-up(md) {
+      padding-block: 4.5rem;
+    }
+    @include media-up(lg) {
+      padding-block: 6.25rem;
+    }
+
+    h2 {
+      // The band carries the spacing from the hero
+      margin-top: 0;
+    }
+
+    &-row {
+      display: grid;
+      gap: 2rem;
       @include media-up(md) {
-        // On tablets the artwork is a fixed 700px wide, centred, and sits
-        // directly under the heading.
-        margin-inline: 0;
-        margin-top: 0;
+        gap: 2.5rem;
       }
       @include media-up(lg) {
-        justify-content: flex-end;
-        margin-inline: 0 -7.875rem;
-        margin-top: 0;
+        align-items: center;
+        gap: 3.5rem;
+        grid-template-columns: minmax(0, 583fr) minmax(0, 481fr);
       }
-      @include media-up(xl) {
-        margin-right: -9.375rem;
-      }
+    }
+
+    &-visual {
+      justify-self: center;
+      max-width: 36.4375rem;
+      // hero-corona.js places its sparkle canvas inside this wrapper
+      position: relative;
+      width: 100%;
     }
 
     &-image {
-      // Above the corona canvas, which the script inserts at z-index 0.
-      position: relative;
-      z-index: 1;
       display: block;
       height: auto;
+      // Above the sparkle canvas, which the script inserts at z-index 0
+      position: relative;
       // The drawing is off-centre inside the export: 159px of transparent
-      // padding on its left against 106px on its right, so a centred file puts
-      // the figure 3.23% of its width to the right of the heading, the button
-      // and the social proof. Nudge it back wherever the design centres the
-      // artwork; from 992 up it is placed by its edges instead.
+      // padding on its left against 106px on its right. Nudge it back so the
+      // figure is centred in its column.
       transform: translateX(-3.23%);
-      max-width: none;
       width: 100%;
+      z-index: 1;
+    }
+
+    &-lead {
+      color: $primary-orange;
+      font-size: 1.375rem;
+      font-weight: $font-weight-semi-bold;
+      line-height: 1.5;
+      margin-top: 1.5rem;
       @include media-up(md) {
-        // Sized so the figure inside matches the tablet design: the artwork
-        // carries its own violet padding, so the file is wider than the drawing.
-        width: 41rem;
-      }
-      @include media-up(lg) {
-        transform: none;
-        width: 41.5625rem;
-      }
-      @include media-up(xl) {
-        width: 50.25rem;
+        margin-top: 2.5rem;
       }
     }
+
+    &-text {
+      margin-top: 1.5rem;
+      @include media-up(md) {
+        margin-top: 1.75rem;
+      }
+
+      p + p {
+        margin-top: 1.5rem;
+        @include media-up(md) {
+          margin-top: 1.75rem;
+        }
+      }
+    }
+
+    &-skills {
+      margin-top: 2rem;
+      @include media-up(md) {
+        margin-top: 3rem;
+      }
+      @include media-up(lg) {
+        margin-top: 4.5rem;
+      }
+
+      &-title {
+        color: $primary-violet;
+        font-size: 1.375rem;
+        font-weight: $font-weight-semi-bold;
+        line-height: 1.5;
+      }
+
+      &-list {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        @include media-up(md) {
+          gap: 1rem;
+          grid-template-columns: 1fr 1fr;
+        }
+        @include media-up(lg) {
+          grid-template-columns: repeat(4, 1fr);
+          margin-top: 1.25rem;
+        }
+      }
+    }
+
+    &-skill {
+      @for $i from 1 through length($skill-colors) {
+        &:nth-child(#{$i}) {
+          --skill-color: #{nth($skill-colors, $i)};
+        }
+      }
+      // White cards on the lavender band
+      background-color: $white;
+      border-left: 4px solid var(--skill-color);
+      border-radius: 4px;
+      padding: 0.75rem 1rem 0.75rem 1.25rem;
+
+      &-head {
+        align-items: center;
+        color: $font-color-dark;
+        display: flex;
+        font-size: $font-size-bigger;
+        gap: 0.625rem;
+        line-height: 1.4;
+      }
+
+      &-icon {
+        align-items: center;
+        background-color: var(--skill-color);
+        border-radius: 50%;
+        display: flex;
+        flex-shrink: 0;
+        height: 2rem;
+        justify-content: center;
+        width: 2rem;
+
+        img {
+          display: block;
+          height: auto;
+          width: 1.125rem;
+        }
+      }
+
+      &-text {
+        line-height: 1.5;
+        margin-top: 0.125rem;
+
+        p {
+          font-size: $font-size-default;
+          margin: 0;
+        }
+      }
+    }
+  }
+}
+
+// The loop. Times are in seconds from the start of the cycle; the base styles
+// above are the TOP state, held from 1.8s to 4.6s.
+
+// The orange card: flies in from the top right, dragged by the cursor, lands
+// at 1.4s, is lifted out at 4.8s and fades away to the top right.
+@keyframes eq-card {
+  0%,
+  #{eq-at(0.45)} {
+    box-shadow: 0 calc(18 * var(--u)) calc(28 * var(--u)) rgba(#140040, 0.35);
+    opacity: 0;
+    transform: translate(calc(260 * var(--u)), calc(-110 * var(--u))) rotate(6deg);
+  }
+  #{eq-at(0.6)} {
+    opacity: 1;
+    transform: translate(calc(170 * var(--u)), calc(-64 * var(--u))) rotate(2deg);
+  }
+  #{eq-at(0.8)} {
+    transform: translate(calc(40 * var(--u)), calc(-38 * var(--u))) rotate(3deg);
+  }
+  #{eq-at(1)} {
+    transform: translate(calc(14 * var(--u)), calc(-32 * var(--u))) rotate(3deg);
+  }
+  #{eq-at(1.2)} {
+    box-shadow: 0 calc(18 * var(--u)) calc(28 * var(--u)) rgba(#140040, 0.35);
+    transform: translate(calc(5 * var(--u)), calc(-10 * var(--u))) rotate(1.5deg);
+  }
+  #{eq-at(1.4)},
+  #{eq-at(4.8)} {
+    box-shadow: 0 calc(6.48 * var(--u)) calc(16.2 * var(--u)) rgba(#140040, 0.18);
+    opacity: 1;
+    transform: none;
+  }
+  #{eq-at(5)} {
+    box-shadow: 0 calc(18 * var(--u)) calc(28 * var(--u)) rgba(#140040, 0.35);
+    opacity: 1;
+    transform: translate(calc(23 * var(--u)), calc(-34 * var(--u))) rotate(3deg);
+  }
+  #{eq-at(5.2)} {
+    opacity: 0.2;
+    transform: translate(calc(287 * var(--u)), calc(-87 * var(--u))) rotate(2deg);
+  }
+  #{eq-at(5.3)},
+  100% {
+    opacity: 0;
+    transform: translate(calc(320 * var(--u)), calc(-97 * var(--u))) rotate(2deg);
+  }
+}
+
+// The cursor rides on the card; it lets go after landing and comes back to
+// pick the card up.
+@keyframes eq-cursor {
+  0%,
+  #{eq-at(1.4)} {
+    opacity: 1;
+    transform: none;
+  }
+  #{eq-at(1.7)},
+  #{eq-at(4.55)} {
+    opacity: 0;
+    transform: translate(calc(18 * var(--u)), calc(18 * var(--u)));
+  }
+  #{eq-at(4.8)},
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// The empty slot's faint brackets close in and turn orange around the card
+@keyframes eq-slot-corners {
+  0%,
+  #{eq-at(1.3)},
+  #{eq-at(5)},
+  100% {
+    color: rgba($white, 0.45);
+    inset: calc(-15 * var(--u));
+  }
+  #{eq-at(1.45)},
+  #{eq-at(4.85)} {
+    color: $primary-orange;
+    inset: calc(-7 * var(--u));
+  }
+}
+
+// "−" grows into "+" as the card lands, and back
+@keyframes eq-plus {
+  0%,
+  #{eq-at(1.3)},
+  #{eq-at(5.75)},
+  100% {
+    color: rgba($white, 0.45);
+  }
+  #{eq-at(1.45)},
+  #{eq-at(5.5)} {
+    color: $primary-orange;
+  }
+}
+
+@keyframes eq-plus-bar {
+  0%,
+  #{eq-at(1.3)},
+  #{eq-at(5.8)},
+  100% {
+    transform: rotate(90deg) scaleX(0);
+  }
+  #{eq-at(1.5)},
+  #{eq-at(5.55)} {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes eq-equals {
+  0%,
+  #{eq-at(1.5)},
+  #{eq-at(5.65)},
+  100% {
+    color: rgba($white, 0.45);
+  }
+  #{eq-at(1.65)},
+  #{eq-at(5.45)} {
+    color: $primary-orange;
+  }
+}
+
+// SLOP rolls up and TOP comes in from below; the reverse at the end
+@keyframes eq-words {
+  0%,
+  #{eq-at(1.55)},
+  #{eq-at(5.75)},
+  100% {
+    transform: none;
+  }
+  #{eq-at(1.8)},
+  #{eq-at(5.5)} {
+    transform: translateY(calc(-77.76 * var(--u)));
+  }
+}
+
+@keyframes eq-result {
+  0%,
+  #{eq-at(1.55)},
+  #{eq-at(5.75)},
+  100% {
+    background-color: rgba($white, 0.08);
+  }
+  #{eq-at(1.8)},
+  #{eq-at(5.5)} {
+    background-color: rgba($white, 0.16);
+  }
+}
+
+// The result's brackets brighten and pulse once as TOP arrives
+@keyframes eq-result-corners {
+  0%,
+  #{eq-at(1.5)},
+  #{eq-at(5.75)},
+  100% {
+    color: rgba($white, 0.5);
+    inset: 0;
+  }
+  #{eq-at(1.65)} {
+    color: $white;
+    inset: calc(-4 * var(--u));
+  }
+  #{eq-at(1.85)},
+  #{eq-at(5.5)} {
+    color: $white;
+    inset: 0;
   }
 }

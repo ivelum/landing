@@ -1,278 +1,91 @@
 {{- define "styles" }}
   {{- partial "styles.html" "home" }}
-  {{- with .Resources.Get "img/hero-developer-flat.webp" }}
-  {{/* Mirrors the src and srcset that image.html renders for the hero, so the
-       preload fetches the same file the browser picks. The source is already
-       WebP, so there is nothing to convert and no <picture>: image.html serves
-       the file itself as the 2x and a resized copy as the 1x. */}}
-  {{- $hero1x := .Resize "804x" }}
-  <link
-    rel="preload"
-    as="image"
-    href="{{ $hero1x.RelPermalink }}"
-    imagesrcset="{{ $hero1x.RelPermalink }}, {{ .RelPermalink }} 2x"
-    type="image/webp"
-    fetchpriority="high"
-  >
-  {{- end }}
 {{- end }}
 
 {{- define "main" }}
   <div class="home">
   <main class="home--hero">
     <div class="container home--hero-inner">
-      <div class="home--hero-body">
-        <div class="home--hero-head">
-          <div class="home--hero-tagline">Since 2003</div>
-          <h1>
-            Let's build great products together
-          </h1>
-        </div>
-        <a href="/contact/" data-contact-open="contact" class="btn btn-big btn-with-arrow home--hero-cta">
-          Get in touch
-          {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
-        </a>
-        <div class="home--hero-footer">
-          <div class="home--hero-loved">
-            <div class="home--hero-loved-avatars">
-              {{ partial "image.html" (dict
-                   "Img" (.Resources.Get "img/avatars/alex-ford.png")
-                   "Alt" "Alex Ford"
-                   "Width" 40
-                 ) }}
-              {{ partial "image.html" (dict
-                   "Img" (.Resources.Get "img/avatars/zach-levine.jpeg")
-                   "Alt" "Zach Levine"
-                   "Width" 40
-                 ) }}
-              {{ partial "image.html" (dict
-                   "Img" (.Resources.Get "img/avatars/justin-demaris.png")
-                   "Alt" "Justin Demaris"
-                   "Width" 40
-                 ) }}
-            </div>
-            <div class="home--hero-loved-text">
-              Loved by 50+<br/>Founders
-            </div>
-          </div>
-          <div class="home--hero-clutch">
-            {{ partial "image.html" (dict
-                 "Img" ($.Resources.Get "img/logo-clutch.svg")
-                 "Alt" "Clutch"
-                 "Width" 35
-               ) }}
-            <div class="home--hero-clutch-text">
-              {{ partial "image.html" (dict
-                   "Img" ($.Resources.Get "img/clutch-stars.svg")
-                   "Alt" "Clutch Review Rating"
-                   "Width" 88
-                 ) }}
-              5.0 Review Rating
-            </div>
-          </div>
+      {{- /* AI − EXPERTISE = SLOP turns into AI + EXPERTISE = TOP and back: a
+             cursor drags the orange EXPERTISE card into its slot and out
+             again, a 5.9s loop drawn in HTML and CSS. Without animation
+             (reduced motion) it rests on the TOP state. */}}
+      {{- $corners := `<i class="home--eq-corner is-tl"></i><i class="home--eq-corner is-tr"></i><i class="home--eq-corner is-bl"></i><i class="home--eq-corner is-br"></i>` | safeHTML }}
+      <div class="home--eq" role="img" aria-label="AI plus expertise equals top">
+        <div class="home--eq-row" aria-hidden="true">
+          <span class="home--eq-tile is-ai">AI{{ $corners }}</span>
+          <span class="home--eq-op is-plus"><i></i><i></i></span>
+          <span class="home--eq-slot">
+            <span class="home--eq-ghost">EXPERTISE</span>
+            <span class="home--eq-slot-corners">{{ $corners }}</span>
+            <span class="home--eq-card">
+              EXPERTISE
+              <svg class="home--eq-cursor" viewBox="0 0 24 30" aria-hidden="true"><path d="M2 2v22l6-5.5 3.8 9 4-1.7-3.8-8.8H20z" fill="#18171a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+          </span>
+          <span class="home--eq-op is-equals"><i></i><i></i></span>
+          <span class="home--eq-tile is-result">
+            <span class="home--eq-words"><span>SLOP</span><span>TOP</span></span>
+            <span class="home--eq-result-corners">{{ $corners }}</span>
+          </span>
         </div>
       </div>
-      <div class="home--hero-visual">
-        {{ partial "image.html" (dict
-             "Img" (.Resources.Get "img/hero-developer-flat.webp")
-             "Class" "home--hero-image"
-             "Alt" "Full-stack Developer 2.0: a developer opening his shirt to reveal product, design, engineering and security skills"
-             "Width" 804
-           ) }}
-      </div>
+      <h1 class="home--slogan">We sell <span class="home--slogan-accent">expertise</span></h1>
+      <a href="/contact/" data-contact-open="contact" class="btn btn-big btn-with-arrow home--cta">
+        Talk to an expert
+        {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
+      </a>
+      {{ partial "home/social-proof.html" . }}
     </div>
   </main>
 
   {{ with .GetPage "who-we-are" }}
-    <div class="container home--who-we-are">
-      <div class="home--who-we-are-body">
-        {{ partial "heading.html" (dict
-          "Level" 2
-          "Text" "Who we are"
-        ) }}
-        <div class="home--who-we-are-lead">{{ .Params.lead }}</div>
-        <div class="home--who-we-are-text">{{ .Content }}</div>
-      </div>
-      <div class="home--who-we-are-skills">
-        <div class="home--who-we-are-skills-title">{{ .Params.skillsTitle }}</div>
-        <div class="home--who-we-are-skills-list">
-        {{- range sort (where $.Pages "Params.category" "skill") "File.Path" }}
-          <div class="home--who-we-are-skill">
-            <div class="home--who-we-are-skill-head">
-              <div class="home--who-we-are-skill-icon">
-                {{ partial "image.html" (dict
-                     "Img" ($.Resources.Get .Params.image)
-                     "Alt" ""
-                     "Width" 18
-                   ) }}
+    <section class="home--who-we-are">
+      <div class="container">
+        <div class="home--who-we-are-row">
+          <div class="home--who-we-are-visual">
+            {{ partial "image.html" (dict
+                 "Img" ($.Resources.Get "img/hero-developer-flat.webp")
+                 "Class" "home--who-we-are-image"
+                 "LazyLoading" true
+                 "Alt" "Full-stack Developer 2.0: a developer opening his shirt to reveal product, design, engineering and security skills"
+                 "Width" 804
+               ) }}
+          </div>
+          <div class="home--who-we-are-body">
+            {{ partial "heading.html" (dict
+              "Level" 2
+              "Text" "Who we are"
+            ) }}
+            <div class="home--who-we-are-lead">{{ .Params.lead }}</div>
+            <div class="home--who-we-are-text">{{ .Content }}</div>
+          </div>
+        </div>
+        <div class="home--who-we-are-skills">
+          <div class="home--who-we-are-skills-title">{{ .Params.skillsTitle }}</div>
+          <div class="home--who-we-are-skills-list">
+          {{- range sort (where $.Pages "Params.category" "skill") "File.Path" }}
+            <div class="home--who-we-are-skill">
+              <div class="home--who-we-are-skill-head">
+                <div class="home--who-we-are-skill-icon">
+                  {{ partial "image.html" (dict
+                       "Img" ($.Resources.Get .Params.image)
+                       "Alt" ""
+                       "Width" 18
+                     ) }}
+                </div>
+                {{ .Title }}
               </div>
-              {{ .Title }}
+              <div class="home--who-we-are-skill-text">{{ .Content }}</div>
             </div>
-            <div class="home--who-we-are-skill-text">{{ .Content }}</div>
-          </div>
-        {{- end }}
-        </div>
-      </div>
-    </div>
-  {{ end }}
-
-  <div class="container">
-    {{ partial "heading.html" (dict
-      "Level" 2
-      "Anchor" "hire-developer-2-0"
-      "Text" (`Hire <span class="home--hire-us-accent">Developer 2.0</span> if you need to...` | safeHTML)
-    ) }}
-    <div class="home--hire-us">
-    {{- range sort (where .Pages "Params.category" "hire-us") "File.Path" }}
-      {{- $item := . }}
-      <div class="home--hire-us-item">
-        {{- with .Params.icon }}
-        {{ partial "image.html" (dict
-             "Img" ($.Resources.Get .)
-             "Class" "home--hire-us-item-icon"
-             "Alt" ""
-             "Width" 48
-           ) }}
-        {{- end }}
-        <div class="home--hire-us-item-title">
-          {{- with .Params.link -}}
-            <a href="{{ . }}">{{ $item.Title }}</a>
-          {{- else -}}
-            {{ $item.Title }}
-          {{- end -}}
-        </div>
-        <div class="home--hire-us-item-text">{{ .Content }}</div>
-      </div>
-    {{- end }}
-      <div class="home--hire-us-book">
-        {{- (.GetPage "hire-us-book").Content }}
-        <div class="home--hire-us-book-footer">
-          {{ partial "author-card.html" (dict
-            "Avatar" (resources.Get "img/avatars/denis-stebunov.png")
-            "Name" "Denis Stebunov"
-            "Position" "CTO at ivelum"
-            "Class" "home--hire-us-author"
-          ) }}
-          <a href="https://calendly.com/ivelum/consultation" data-contact-open="book" class="btn btn-small btn-with-arrow">
-            Book a free consultation
-            {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="container">
-    {{ partial "heading.html" (dict
-      "Level" 2
-      "Text" "Who we help"
-    ) }}
-    <div class="home--who-we-help">
-    {{- range sort (where .Pages "Params.category" "who-we-help") "File.Path" }}
-      <div class="home--who-we-help-item">
-        {{ partial "image.html" (dict
-             "Img" ($.Resources.Get .Params.image)
-             "Class" "home--who-we-help-image"
-             "Alt" .Title
-             "Width" 140
-           ) }}
-        <div class="home--who-we-help-body">
-          <a href="{{ .Params.link }}" class="home--who-we-help-title">
-            {{ .Title }}
-          </a>
-          <div class="home--who-we-help-text">
-            {{ .Content }}
+          {{- end }}
           </div>
         </div>
       </div>
-    {{- end }}
-    </div>
-  </div>
-
-  <div class="container home--action with-border">
-    <div class="home--action-text">
-      {{- (.GetPage "call-to-action").Content }}
-    </div>
-    <a class="btn btn-big btn-with-arrow" href="/contact/" data-contact-open="contact">
-      Get in touch
-      {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
-    </a>
-  </div>
-
-  <div class="container">
-    {{ partial "heading.html" (dict
-      "Level" 2
-      "Text" "Why ivelum"
-    ) }}
-    <div class="home--why-ivelum">
-    {{- range sort (where .Pages "Params.category" "why-ivelum") "File.Path" }}
-      <div class="home--why-ivelum-item">
-        <div class="home--why-ivelum-title">
-          {{ partial "image.html" (dict
-               "Img" ($.Resources.Get .Params.image)
-               "Alt" .Title
-               "Width" 48
-             ) }}
-          {{ .Title }}
-        </div>
-        <div class="home--why-ivelum-text">
-          {{ .Content }}
-        </div>
-      </div>
-    {{- end }}
-    </div>
-  </div>
-
-  {{ $page := .GetPage "full-work-transparency" }}
-  {{ with $page }}
-    <div class="container">
-      <div class="home--teamplify">
-        <div class="home--teamplify-body">
-          <div class="home--teamplify-title">{{ .Title }}</div>
-          <div class="home--teamplify-text">{{ .Content }}</div>
-          <a
-            href="{{ .Params.link }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="home--teamplify-link"
-          >
-            Teamplify
-          </a>
-        </div>
-        {{ partial "youtube-preview" (dict
-          "Id" "0Xq_-akvEHM"
-          "Popup" true
-        ) }}
-      </div>
-    </div>
+    </section>
   {{ end }}
 
-  <div class="container home--action">
-    <a class="btn btn-big btn-with-arrow" href="/contact/" data-contact-open="contact">
-      Get in touch
-      {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
-    </a>
-  </div>
-
-  <div class="container">
-    {{ partial "shared/youtube-latest.html" (dict
-      "Title" "Learn more about our approach"
-    ) }}
-  </div>
-
-  <div class="container">
-    {{- (site.GetPage "/services/web-and-mobile-development/5-reviews").Content }}
-  </div>
-
-  <div class="container">
-    {{ partial "heading.html" (dict
-      "Level" 2
-      "Text" "Technologies"
-    ) }}
-    <div class="home--technologies">
-      {{ partial "shared/technology-stack.html" . }}
-    </div>
-  </div>
+  {{ partial "home/sections.html" . }}
   </div>
 
 {{- $corona := resources.Get "js/hero-corona.js" | js.Build (dict "minify" true) | fingerprint }}
@@ -282,9 +95,17 @@
        The canvas goes in the wrapper, not in the <img>'s parent, which is a
        <picture> whenever image.html has a format to choose between. */}}
   addEventListener('DOMContentLoaded', function () {
-    var img = document.querySelector('.home--hero-image');
+    {{/* Pause the formula's CSS loop while it is off screen. */}}
+    var eq = document.querySelector('.home--eq');
+    if (eq && window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        eq.classList.toggle('is-paused', !entries[0].isIntersecting);
+      }).observe(eq);
+    }
+
+    var img = document.querySelector('.home--who-we-are-image');
     if (img && window.HeroCorona) {
-      HeroCorona.mount(img, { host: img.closest('.home--hero-visual') });
+      HeroCorona.mount(img, { host: img.closest('.home--who-we-are-visual') });
     }
   });
 </script>
