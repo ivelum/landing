@@ -1,9 +1,9 @@
 ---
 category: why-ivelum
-title: Senior full-stack developers
+title: Senior Full-stack 2.0 developers
 image: img/full-stack-developers.svg
 ---
 
-Experienced engineers who deliver production-ready code from day one.
+End-to-end builders fluent in product, design, engineering, and security.
 
 [Web and Mobile Development](/services/web-and-mobile-development/)
