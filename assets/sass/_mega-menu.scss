@@ -177,15 +177,13 @@
   }
 
   &--bottom-link {
-    color: $font-color-default;
-    text-decoration: underline;
-    text-decoration-thickness: from-font;
-    text-underline-position: from-font;
+    color: $font-color-dark;
 
-    &:hover {
+    @include hover-focus {
       color: $primary-violet;
       text-decoration: underline;
       text-decoration-thickness: from-font;
+      text-underline-position: from-font;
     }
   }
 
