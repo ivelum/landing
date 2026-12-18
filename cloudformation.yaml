@@ -75,7 +75,7 @@ Resources:
             };
             // Same, for every path under a prefix (old URLs only, keep it short).
             var prefixRedirects = [
-                { prefix: '/fractional-cto/', location: '/services/fractional-cto/' },
+                { prefix: '/fractional-cto/', location: '/services/fractional-cto/', statusCode: 301 },
             ];
 
             var request = event.request;
@@ -92,7 +92,7 @@ Resources:
             if (!redirect) {
                 for (var j = 0; j < prefixRedirects.length; j++) {
                     if (uri.indexOf(prefixRedirects[j].prefix) === 0) {
-                        redirect = { location: prefixRedirects[j].location, statusCode: 301 };
+                        redirect = prefixRedirects[j];
                         break;
                     }
                 }
