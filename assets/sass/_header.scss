@@ -21,6 +21,7 @@ $header-menu-open-duration: 0.3s;
     margin: 0 auto;
     max-width: $container-default-max-width;
     padding: 0 1.25rem;
+    position: relative;
     width: 100%;
   }
 
@@ -102,7 +103,8 @@ $header-menu-open-duration: 0.3s;
     align-items: flex-start;
     display: flex;
     flex-direction: column;
-    padding: 1.75rem 1.25rem 2rem;
+    gap: 0.75rem;
+    padding: 2rem 1.25rem;
     @include media-up(lg) {
       flex-direction: row;
       gap: 1.75rem;
@@ -119,11 +121,11 @@ $header-menu-open-duration: 0.3s;
     cursor: pointer;
     display: inline-block;
     font-size: 1.375rem;
-    padding: 0.125rem 0;
+    line-height: 1.7;
     position: relative;
     @include media-up(lg) {
       font-size: $font-size-smaller;
-      padding: 0;
+      line-height: $line-height-default;
     }
     @include media-up(xl) {
       font-size: $font-size-default;
@@ -153,90 +155,171 @@ $header-menu-open-duration: 0.3s;
         transform: none;
       }
     }
+  }
 
-    &.with-submenu {
-      cursor: default;
-      @include media-up(lg) {
-        cursor: pointer;
-        margin-right: 1.5rem;
-      }
-
-      &:after {
-        content: unset;
-        @include media-up(lg) {
-          content: '';
-        }
-      }
-
-      &::before {
-        @include transition(transform 200ms);
-        background-color: $white;
-        display: block;
-        height: 1rem;
-        left: calc(100% + 0.5rem);
-        mask-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12.7803 6.21967C13.0732 6.51256 13.0732 6.98744 12.7803 7.28033L8.53033 11.5303C8.23744 11.8232 7.76256 11.8232 7.46967 11.5303L3.21967 7.28033C2.92678 6.98744 2.92678 6.51256 3.21967 6.21967C3.51256 5.92678 3.98744 5.92678 4.28033 6.21967L8 9.93934L11.7197 6.21967C12.0126 5.92678 12.4874 5.92678 12.7803 6.21967Z' fill='%23000'/%3E%3C/svg%3E%0A");
-        mask-repeat: no-repeat;
-        mask-size: 1rem;
-        position: absolute;
-        top: 0.4375rem;
-        width: 1rem;
-        @include media-up(lg) {
-          content: '';
-        }
-      }
-
-      &.is-open::before {
-        transform: rotate(180deg);
-      }
+  // In the burger menu a tap anywhere on the row of a section opens it, so
+  // the underline, which stands for a link, is only there on desktop.
+  &--submenu &--menu-item::after {
+    @media screen and (max-width: 991.98px) {
+      content: none;
     }
   }
 
   &--submenu {
-    align-items: flex-start;
-    display: flex;
-    flex-direction: column;
-    perspective: 1000px;
+    width: 100%;
     @include media-up(lg) {
-      align-items: center;
+      width: auto;
+    }
+
+    &:not(.is-mega) {
+      position: relative;
+    }
+  }
+
+  &--submenu-trigger {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    @include media-up(lg) {
+      justify-content: flex-start;
+    }
+
+    &:hover .header--menu-item::after {
+      transform: none;
+    }
+  }
+
+  &--submenu-toggle {
+    align-items: center;
+    appearance: none;
+    background: none;
+    border: 0;
+    border-radius: 2px;
+    color: $white;
+    cursor: pointer;
+    display: flex;
+    flex-grow: 1;
+    // Browsers reset the text styles on buttons, and the label has to look the
+    // same as the links next to it
+    font: inherit;
+    justify-content: space-between;
+    letter-spacing: inherit;
+    padding: 0;
+    text-align: left;
+    text-rendering: inherit;
+    @include media-up(lg) {
+      flex-grow: 0;
+      justify-content: flex-start;
+    }
+
+    // Stretched over the whole row, including the link
+    &::before {
+      content: '';
+      inset: 0;
+      position: absolute;
+      z-index: 1;
+      @include media-up(lg) {
+        content: none;
+      }
+    }
+
+    svg {
+      @include transition(transform 200ms);
+      flex-shrink: 0;
+      height: 1.25rem;
+      margin-left: auto;
+      width: 1.25rem;
+      @include media-up(lg) {
+        height: 1rem;
+        margin-left: 0.5rem;
+        width: 1rem;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  // The gap between an open menu and its item belongs to the menu: the cursor
+  // can stop there for as long as it likes. As wide as the panel, which covers
+  // its lower edge; _mega-menu.scss has the sizes for the Services menu.
+  &--submenu.is-open::after {
+    @include media-up(lg) {
+      content: '';
+      height: 0.625rem;
+      left: 50%;
+      margin-left: -6rem;
+      min-width: 12rem;
+      position: absolute;
+      top: 100%;
+    }
+  }
+
+  &--submenu.is-open &--submenu-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  // What a menu item opens: a section of the accordion in the burger menu and
+  // a dropdown on desktop.
+  &--submenu-panel {
+    display: none;
+    @include media-up(lg) {
+      display: block;
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      transform: translateY(-6px);
+      transition: opacity 150ms ease-out, transform 150ms ease-out, visibility 0s linear 150ms;
+      visibility: hidden;
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+        transition: none;
+      }
+    }
+  }
+
+  &--submenu.is-open &--submenu-panel {
+    @media screen and (max-width: 991.98px) {
+      display: block;
+    }
+    @include media-up(lg) {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+      transition-delay: 0s;
+      visibility: visible;
     }
   }
 
   &--submenu-items {
-    display: flex;
-    flex-direction: column;
+    padding-top: 0.3125rem;
+  }
+
+  &--submenu-panel#{&}--submenu-items {
     @include media-up(lg) {
       background-color: $white;
       border-radius: 1rem;
       border: 1px solid transparent;
       box-shadow: 0 1rem 2rem -0.75rem rgba($font-color-dark, 0.5);
+      left: 50%;
+      margin-left: -6rem;
       min-width: 12rem;
-      opacity: 0;
       padding: 1rem 2rem;
-      pointer-events: none;
-      position: absolute;
       top: calc(100% + 0.5rem);
-      transform-origin: center -100px;
-      transform: rotateX(-15deg);
-      will-change: transform, opacity;
     }
-  }
-
-  &--submenu-items.is-animate {
-    @include transition(opacity 100ms, transform 100ms);
-  }
-
-  &--submenu-items.is-open {
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
   }
 
   &--submenu-item {
     color: $white;
-    padding: 0.125rem 0;
+    display: block;
+    line-height: 1.7;
+    padding: 0.4375rem 0;
     @include media-up(lg) {
       color: $font-color-dark;
       font-size: $font-size-smaller;
+      line-height: $line-height-default;
       padding: 0;
     }
     @include media-up(xl) {
@@ -311,13 +394,13 @@ $header-menu-open-duration: 0.3s;
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    height: 2.75rem;
+    height: 3rem;
     justify-content: center;
-    margin: -0.75rem;
+    margin-right: -0.75rem;
     outline: none;
-    padding: 0.75rem;
+    padding: 0 0.75rem 0 1rem;
     position: relative;
-    width: 2.75rem;
+    width: 3rem;
     z-index: 200;
 
     @include media-up(lg) {
@@ -330,19 +413,19 @@ $header-menu-open-duration: 0.3s;
       border-radius: 5px;
       content: '';
       height: 2px;
-      left: 0.75rem;
+      left: 1rem;
       position: absolute;
       width: 1.25rem;
     }
 
     &::before {
       @include transition(all 0.25s);
-      top: 0.875rem;
+      top: 1rem;
     }
 
     &::after {
       @include transition(all 0.25s);
-      bottom: 0.875rem;
+      bottom: 1rem;
     }
 
     span {
@@ -364,12 +447,14 @@ $header-menu-open-duration: 0.3s;
     }
 
     &.is-open::before {
+      left: 0.875rem;
       top: calc(50% - 1px);
       transform: rotate(135deg);
     }
 
     &.is-open::after {
       bottom: calc(50% - 1px);
+      left: 0.875rem;
       transform: rotate(-135deg);
     }
   }
@@ -431,15 +516,17 @@ $header-menu-open-duration: 0.3s;
     }
   }
 
-  .header--menu-item.with-submenu::before {
+  .header--submenu-toggle {
     @include media-up(lg) {
-      background-color: $font-color-default;
+      color: $font-color-default;
     }
   }
 
-  .header--submenu-items {
-    border-color: rgba($border-color-default, 0.75);
-    box-shadow: 0 1rem 2rem -0.75rem rgba($font-color-dark, 0.15);
+  .header--submenu-panel.header--submenu-items {
+    @include media-up(lg) {
+      border-color: rgba($border-color-default, 0.75);
+      box-shadow: 0 1rem 2rem -0.75rem rgba($font-color-dark, 0.15);
+    }
   }
 
   .header--button {

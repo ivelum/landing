@@ -1,0 +1,288 @@
+// The Services menu. Opening and closing is shared with the other dropdowns:
+// see `--submenu-panel` in _header.scss.
+.mega-menu {
+  @include media-up(lg) {
+    background-color: $white;
+    border: 1px solid $border-color-default;
+    border-radius: 4px;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(23, 23, 26, 0.08);
+    color: $font-color-default;
+    font-size: $font-size-default;
+    left: 1.25rem;
+    line-height: 1.6;
+    overflow: hidden;
+    right: 1.25rem;
+    // 1rem below the "Get in touch" button, the tallest thing in the header
+    top: calc(50% + 2.4375rem);
+  }
+  @include media-up(xl) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    // The full width of the container, paddings included: anything narrower
+    // would not fit "Web & Mobile Development" on one line
+    left: 0;
+    right: 0;
+
+    &.has-promo {
+      grid-template-columns: minmax(0, 1fr) 326px;
+    }
+  }
+
+  &--groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--mega-menu-rows), auto);
+    row-gap: 2rem;
+    @include media-up(xl) {
+      // 2px more for the first column: its descriptions fit on two lines then
+      grid-template-columns: minmax(0, calc(50% + 2px)) minmax(0, 1fr);
+    }
+  }
+
+  // Rows are shared by both columns, so the items line up whatever their height
+  &--group {
+    align-items: start;
+    display: grid;
+    grid-row: span var(--mega-menu-rows);
+    grid-template-rows: subgrid;
+    padding: 2.5rem;
+
+    & + & {
+      border-left: 1px solid $border-color-default;
+    }
+  }
+
+  &--group-title,
+  &--bottom-label {
+    color: $font-color-gray;
+  }
+
+  &--item {
+    color: $font-color-default;
+    column-gap: 1rem;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    row-gap: 0.5rem;
+
+    &:hover {
+      color: $font-color-default;
+    }
+  }
+
+  &--item-icon {
+    align-items: center;
+    display: flex;
+    grid-row: span 2;
+    height: 2.5rem;
+    justify-content: center;
+  }
+
+  // The icons are drawn at their own size and must not be squeezed
+  img {
+    display: block;
+    flex-shrink: 0;
+    max-width: none;
+  }
+
+  &--item-title {
+    @include transition(color);
+    color: $font-color-dark;
+    font-size: $font-size-bigger;
+  }
+
+  &--item:hover &--item-title,
+  &--item:focus-visible &--item-title,
+  &--item.is-active &--item-title {
+    color: $primary-violet;
+  }
+
+  &--note {
+    align-items: center;
+    background-color: $menu-note-background;
+    border-radius: 4px;
+    display: flex;
+    gap: 0.75rem;
+    line-height: 1.5;
+    padding: 1rem 1.25rem;
+
+    strong {
+      color: $primary-violet;
+      font-weight: $font-weight-semi-bold;
+    }
+  }
+
+  &--note-icon {
+    display: flex;
+    flex: 0 0 1.5rem;
+    justify-content: center;
+  }
+
+  &--promo {
+    align-items: center;
+    background-color: $primary-violet;
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.75rem 2.5rem;
+    @include media-up(xl) {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2.5rem 2.25rem;
+    }
+  }
+
+  &--promo-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 0.375rem;
+    @include media-up(xl) {
+      gap: 1rem;
+    }
+  }
+
+  &--promo-label {
+    color: $menu-promo-accent;
+  }
+
+  &--promo-title {
+    color: $white;
+    font-size: 1.75rem;
+    line-height: 1.3;
+  }
+
+  &--promo-text {
+    color: rgba($white, 0.85);
+  }
+
+  &--promo-button {
+    flex-shrink: 0;
+    font-size: $font-size-default;
+    gap: 0.625rem;
+    padding: 1.0625rem 1.5rem;
+    @include media-up(xl) {
+      width: 100%;
+    }
+  }
+
+  &--bottom {
+    align-items: center;
+    background-color: $background-darker;
+    border-top: 1px solid $border-color-default;
+    display: flex;
+    gap: 1.75rem;
+    grid-column: 1 / -1;
+    line-height: 1.25;
+    padding: 1.25rem 2.5rem;
+  }
+
+  &--bottom-link {
+    color: $font-color-default;
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+
+    &:hover {
+      color: $primary-violet;
+      text-decoration: underline;
+      text-decoration-thickness: from-font;
+    }
+  }
+
+  &--bottom-all {
+    align-items: center;
+    display: flex;
+    font-weight: $font-weight-semi-bold;
+    gap: 0.5rem;
+    margin-left: auto;
+
+    svg {
+      @include transition(transform 0.25s);
+    }
+
+    @include hover-focus {
+      svg {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  a:focus-visible {
+    outline: 2px solid $primary-violet;
+    outline-offset: 4px;
+  }
+
+  // Violet on violet would not be seen
+  &--promo a:focus-visible {
+    outline-color: $white;
+  }
+}
+
+// The gap above the panel. The other menu items and the header button come
+// later or lie higher, so the strip does not take clicks away from them.
+.header--submenu.is-mega.is-open::after {
+  @include media-up(lg) {
+    height: 1.625rem;
+    left: 1.25rem;
+    margin-left: 0;
+    right: 1.25rem;
+    top: calc(50% + 0.875rem);
+  }
+  @include media-up(xl) {
+    left: 0;
+    right: 0;
+  }
+}
+
+// The same content as a section of the burger menu
+.mega-menu-mobile--promo {
+  align-items: center;
+  background-color: rgba($white, 0.08);
+  border: 1px solid rgba($white, 0.12);
+  border-radius: 4px;
+  display: flex;
+  gap: 0.875rem;
+  margin: 1.0625rem 0 0.5rem;
+  padding: 1rem;
+  position: relative;
+
+  &-title {
+    color: $white;
+    font-size: 0.9375rem;
+    font-weight: $font-weight-semi-bold;
+    line-height: 1.35;
+  }
+
+  &-link {
+    align-items: center;
+    color: $menu-promo-accent;
+    display: flex;
+    font-size: $font-size-smaller;
+    gap: 0.375rem;
+    line-height: 1.5;
+    margin-top: 0.25rem;
+
+    &:hover {
+      color: $menu-promo-accent;
+    }
+
+    // The whole card can be tapped
+    &::after {
+      content: '';
+      inset: 0;
+      position: absolute;
+    }
+  }
+}
+
+@include media-up(lg) {
+  .header--submenu-panel.mega-menu-mobile {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 991.98px) {
+  .header--submenu.is-open .header--submenu-panel.mega-menu {
+    display: none;
+  }
+}

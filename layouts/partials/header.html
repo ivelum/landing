@@ -13,26 +13,53 @@
     <div class="header--menu">
       <div class="header--menu-inner">
         <div class="header--menu-items">
-          {{- range site.Menus.main }}
-            {{- if and .HasChildren (ne .Params.dropdown false) }}
-              <div class="header--submenu">
-                <div
-                  class="header--menu-item with-submenu"
-                >
-                  {{- .Name -}}
-                </div>
-                <div
-                  class="header--submenu-items"
-                >
-                  {{- range .Children }}
+          {{- range $index, $entry := site.Menus.main }}
+            {{- $dropdown := and .HasChildren (ne .Params.dropdown false) }}
+            {{- if or .Params.megaMenu $dropdown }}
+              {{- /* Items that have no page of their own (Company) are a single
+                     button; the others are a link with a button next to it. */}}
+              {{- $id := printf "header-submenu-%d" $index }}
+              {{- $chevron := (resources.Get "img/ico-chevron-down.svg").Content | strings.TrimSpace | safeHTML }}
+              <div
+                class="header--submenu{{ if .Params.megaMenu }} is-mega{{ end }}"
+                {{- if .Params.megaMenu }} data-submenu-default{{ end }}
+              >
+                <div class="header--submenu-trigger">
+                  {{- if .URL }}
                     <a
-                      class="header--submenu-item{{- if eq $.RelPermalink .URL }} is-active{{ end -}}"
+                      class="header--menu-item{{- if eq $.RelPermalink .URL }} is-active{{ end -}}"
                       href="{{ .URL }}"
                     >
                       {{- .Name -}}
                     </a>
                   {{- end }}
+                  <button
+                    type="button"
+                    class="header--submenu-toggle"
+                    {{- if .URL }} aria-label="{{ .Name }} menu"{{ end }}
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                    aria-controls="{{ $id }}{{ if .Params.megaMenu }} {{ $id }}-mobile{{ end }}"
+                  >
+                    {{- if not .URL }}<span class="header--menu-item">{{ .Name }}</span>{{ end -}}
+                    {{ $chevron -}}
+                  </button>
                 </div>
+                {{- if .Params.megaMenu }}
+                  {{ partial "header/mega-menu.html" (dict "ID" $id "URL" .URL "RelPermalink" $.RelPermalink) }}
+                  {{ partial "header/mega-menu-mobile.html" (dict "ID" (printf "%s-mobile" $id) "URL" .URL "RelPermalink" $.RelPermalink) }}
+                {{- else }}
+                  <div class="header--submenu-panel header--submenu-items" id="{{ $id }}">
+                    {{- range .Children }}
+                      <a
+                        class="header--submenu-item{{- if eq $.RelPermalink .URL }} is-active{{ end -}}"
+                        href="{{ .URL }}"
+                      >
+                        {{- .Name -}}
+                      </a>
+                    {{- end }}
+                  </div>
+                {{- end }}
               </div>
             {{- else }}
               <a
@@ -60,104 +87,13 @@
       type="button"
       class="header--burger"
       aria-label="Menu"
+      aria-expanded="false"
     >
       <span></span>
     </button>
   </nav>
 </div>
 
-<script type="module">
-  const mediaLg = '(min-width: 992px)';
-  let scrollLockPromise;
-
-  const getScrollLock = () => {
-    scrollLockPromise ||= import('scroll-lock').then(({ default: scrollLock }) => {
-      scrollLock.addScrollableSelector('.header--menu-inner');
-      return scrollLock;
-    });
-    return scrollLockPromise;
-  };
-
-  document.querySelectorAll('.header').forEach((header) => {
-    const logo = header.querySelector('.header--logo');
-    const menu = header.querySelector('.header--menu');
-    const burger = header.querySelector('.header--burger');
-    const checkMediaLg = window.matchMedia(mediaLg);
-    let isMenuOpen = false;
-
-    const renderMenu = () => {
-      logo.classList.toggle('is-open', isMenuOpen);
-      menu.classList.toggle('is-open', isMenuOpen);
-      burger.classList.toggle('is-open', isMenuOpen);
-    };
-
-    const closeMenu = () => {
-      isMenuOpen = false;
-      renderMenu();
-      scrollLockPromise?.then((scrollLock) => {
-        scrollLock.enablePageScroll();
-      });
-    };
-
-    const openMenu = async () => {
-      isMenuOpen = true;
-      renderMenu();
-      const scrollLock = await getScrollLock();
-      if (isMenuOpen) scrollLock.disablePageScroll();
-    };
-
-    burger.addEventListener('click', () => {
-      isMenuOpen ? closeMenu() : openMenu();
-    });
-
-    checkMediaLg.addEventListener('change', (event) => {
-      if (event.matches) closeMenu();
-    });
-
-    header.querySelector('[data-contact-open]')?.addEventListener('click', (event) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey ||
-          event.shiftKey || event.altKey) return;
-      closeMenu();
-    });
-
-    header.querySelectorAll('.header--submenu').forEach((submenu) => {
-      const toggle = submenu.querySelector('.header--menu-item');
-      const items = submenu.querySelector('.header--submenu-items');
-      let isSubMenuOpen = false;
-      let animateTimeout;
-
-      const setAnimate = (active) => {
-        items.classList.add('is-animate');
-        clearTimeout(animateTimeout);
-        if (!active) {
-          animateTimeout = setTimeout(() => {
-            items.classList.remove('is-animate');
-          }, 100);
-        }
-      };
-
-      const renderSubMenu = () => {
-        toggle.classList.toggle('is-open', isSubMenuOpen);
-        items.classList.toggle('is-open', isSubMenuOpen);
-      };
-
-      const closeSubMenu = () => {
-        if (!isSubMenuOpen) return;
-        isSubMenuOpen = false;
-        setAnimate(false);
-        renderSubMenu();
-      };
-
-      toggle.addEventListener('click', (event) => {
-        event.stopPropagation();
-        isSubMenuOpen = !isSubMenuOpen;
-        setAnimate(isSubMenuOpen);
-        renderSubMenu();
-      });
-
-      document.addEventListener('click', (event) => {
-        if (!items.contains(event.target)) closeSubMenu();
-      });
-    });
-  });
-</script>
+{{- /* scroll-lock comes from the import map, not the bundle. */}}
+{{- $script := resources.Get "js/header.js" | js.Build (dict "minify" true "format" "esm" "externals" (slice "scroll-lock")) | fingerprint }}
+<script src="{{ $script.RelPermalink }}" type="module"></script>

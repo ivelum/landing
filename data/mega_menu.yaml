@@ -1,0 +1,50 @@
+# Content of the Services menu in the header (layouts/partials/header/*).
+# The "By industry" links are not here: they come from the Industries section.
+#
+# `page` is a page of this site; the build fails if there is no such page.
+# `icon` is a file from assets/img/mega-menu.
+groups:
+  - title: Build your product
+    items:
+      - page: /services/web-and-mobile-development
+        title: Web & Mobile Development
+        mobileTitle: Web and Mobile Development
+        text: One senior full-stack team for web, mobile and backend
+        icon: web-and-mobile.svg
+      - page: /services/mvp-development
+        title: MVP Development
+        text: Launch fast on budget, then improve with real user feedback
+        icon: mvp.svg
+    # Markdown; the words in bold are highlighted
+    note:
+      text: Every team comes with a **[free fractional CTO](/services/fractional-cto/)**
+      icon: free-cto.svg
+  - title: Advise & optimize
+    items:
+      - page: /services/fractional-cto
+        title: Fractional CTO
+        text: Architecture, security, hiring and scaling guidance
+        icon: fractional-cto.svg
+      - page: /services/software-project-audit
+        title: Software Project Audit
+        text: One-week code, security and infrastructure review · $1,500
+        icon: audit.svg
+      - page: /services/cloud-cost-optimization
+        title: Cloud Cost Optimization
+        text: Cut your cloud bill by 50%+ without hurting uptime
+        icon: cloud-cost.svg
+
+# The advertising slot. Remove the whole block to hide it. The button opens the
+# same popup as the buttons on the pages: see `mode` and `variant` in
+# layouts/shortcodes/contact-button.html. `link` is the fallback without
+# JavaScript; leave only `link` to make it an ordinary link.
+promo:
+  label: Special offer
+  title: 'Startup discount: 20% off your MVP'
+  text: Get 20% off MVP development, saving up to $2,000.
+  icon: gift.svg
+  mobileIcon: gift-small.svg
+  button: Claim your discount
+  link: /contact/
+  mode: form
+  variant: startup-discount

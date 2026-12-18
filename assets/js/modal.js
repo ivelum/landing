@@ -41,7 +41,13 @@ export function setupModal(modal, { onClose } = {}) {
   modal.addEventListener('close', () => {
     modal.inert = true;
     unlockPage();
-    opener?.focus();
+    // A button inside a menu that has closed since cannot take focus: give it
+    // to the control that opens the menu.
+    const closedMenu = opener?.closest('[inert]');
+    const target = closedMenu
+      ? document.querySelector(`[aria-controls~="${closedMenu.id}"]`)
+      : opener;
+    target?.focus();
     onClose?.();
   });
 
