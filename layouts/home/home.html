@@ -99,7 +99,7 @@
     var eq = document.querySelector('.home--eq');
     if (eq && window.IntersectionObserver) {
       new IntersectionObserver(function (entries) {
-        eq.classList.toggle('is-paused', !entries[0].isIntersecting);
+        eq.classList.toggle('is-paused', !entries[entries.length - 1].isIntersecting);
       }).observe(eq);
     }
 

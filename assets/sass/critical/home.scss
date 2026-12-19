@@ -375,10 +375,12 @@ $eq-duration: 5.9s;
     }
 
     // Paused while the formula is off screen (the script in home.html sets
-    // the class), so the loop does not keep repainting the page
+    // the class), so the loop does not keep repainting the page. !important:
+    // every part has to stop, whatever the specificity of its own `animation`,
+    // or it runs on alone and falls out of step with the rest.
     &.is-paused,
     &.is-paused * {
-      animation-play-state: paused;
+      animation-play-state: paused !important;
     }
 
     // Reduced motion: no animation, everything rests on the TOP state above
@@ -713,26 +715,27 @@ $eq-duration: 5.9s;
 @keyframes eq-equals {
   0%,
   #{eq-at(1.5)},
-  #{eq-at(5.65)},
+  #{eq-at(5.05)},
   100% {
     color: rgba($white, 0.45);
   }
   #{eq-at(1.65)},
-  #{eq-at(5.45)} {
+  #{eq-at(4.85)} {
     color: $primary-orange;
   }
 }
 
-// SLOP rolls up and TOP comes in from below; the reverse at the end
+// SLOP rolls up and TOP comes in from below; the reverse happens together
+// with "+" turning into "−", so that the formula never reads AI − EXPERTISE = TOP
 @keyframes eq-words {
   0%,
   #{eq-at(1.55)},
-  #{eq-at(5.75)},
+  #{eq-at(5.1)},
   100% {
     transform: none;
   }
   #{eq-at(1.8)},
-  #{eq-at(5.5)} {
+  #{eq-at(4.85)} {
     transform: translateY(calc(-77.76 * var(--u)));
   }
 }
@@ -740,12 +743,12 @@ $eq-duration: 5.9s;
 @keyframes eq-result {
   0%,
   #{eq-at(1.55)},
-  #{eq-at(5.75)},
+  #{eq-at(5.1)},
   100% {
     background-color: rgba($white, 0.08);
   }
   #{eq-at(1.8)},
-  #{eq-at(5.5)} {
+  #{eq-at(4.85)} {
     background-color: rgba($white, 0.16);
   }
 }
@@ -754,7 +757,7 @@ $eq-duration: 5.9s;
 @keyframes eq-result-corners {
   0%,
   #{eq-at(1.5)},
-  #{eq-at(5.75)},
+  #{eq-at(5.1)},
   100% {
     color: rgba($white, 0.5);
     inset: 0;
@@ -764,7 +767,7 @@ $eq-duration: 5.9s;
     inset: calc(-4 * var(--u));
   }
   #{eq-at(1.85)},
-  #{eq-at(5.5)} {
+  #{eq-at(4.85)} {
     color: $white;
     inset: 0;
   }
