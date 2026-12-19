@@ -1,14 +1,16 @@
 /*!
- * hero-corona.js v2 "Sparks": twinkling four-point sparkles around the Developer 2.0 hero ring (ivelum.com).
+ * hero-corona.js v2 "Sparks": twinkling four-point sparkles around the ring of the Developer 2.0 illustration
+ * in the "Who we are" block of the homepage (ivelum.com).
  * Flat style to match the flat hero illustration: solid colours, no blur, no glow, no blend modes.
  * No dependencies. Draws on a <canvas> placed behind the hero image.
  *
  * Usage:
- *   <div class="hero-visual"><img class="hero-img" src="/img/hero.webp" width="804" height="565" alt="..."></div>
+ *   <div class="hero-visual"><img class="hero-img" src="/img/hero.webp" width="583" height="407" alt=""></div>
  *   <script src="/js/hero-corona.js" defer></script>
  *   <script>addEventListener('DOMContentLoaded',()=>HeroCorona.mount(document.querySelector('.hero-img')))</script>
  *
  * The ring position is stored as fractions of the image, so the effect follows the image at any size.
+ * With prefers-reduced-motion there are no sparkles at all.
  */
 (function () {
   'use strict';
@@ -20,20 +22,20 @@
     rotation: 0,      // slow drift of all sparkles around the ring; 0 = they stay where they appear
     reachPx: 50,      // how far from the ring sparkles can appear, px when the image is shown 804px wide
     amount: 4,        // number of sparkles = round(6 + amount * 2.5) -> 16
-    colors: ['#FF5A00', '#C9B7FF'], // orange, lilac; a third of sparkles are white
-    white: '#FFFFFF'
+    colors: ['#FF5A00', '#C9B7FF', '#8E44D9'] // orange, lilac, violet; all three show on the light background
   };
 
-  // Ring geometry in the hero image (hero export 1608x1129 = 2x of 804x564.5)
-  var RING = { cx: 428.3 / 804, cy: 294.3 / 564.5, r: 222.2 / 804 };
+  // Ring geometry in the hero image (hero-developer.png, 1166x814 = 2x of 583x407),
+  // from the "Hero ring" layer in Figma: 284.09px across, at 148.95, 33.91
+  var RING = { cx: 291 / 583, cy: 175.95 / 407, r: 142.04 / 583 };
 
   function mount(img, opts) {
     if (!img || img.__corona) return null;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
     var P = {}, key;
     for (key in DEFAULTS) P[key] = DEFAULTS[key];
     for (key in (opts || {})) P[key] = opts[key];
 
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     // The element the canvas is positioned inside. It defaults to the image's
     // parent, but that parent is a <picture> whenever the image is served
     // through image.html, and a <picture> may only contain <source> and <img>,
@@ -58,7 +60,7 @@
       o.d = 0.15 + Math.random() * 1.05;            // distance from the ring, in units of reach
       o.sz = 0.55 + Math.random() * 0.6;            // size factor
       o.per = 1.6 + Math.random() * 1.8;            // lifetime, s
-      o.c = Math.random() < 0.45 ? 0 : (Math.random() < 0.5 ? 1 : 2); // 0 orange, 1 lilac, 2 white
+      o.c = Math.random() < 0.45 ? 0 : (Math.random() < 0.5 ? 1 : 2); // index in colors
       o.spin = (Math.random() - 0.5) * 1.2;         // small rotation over the lifetime
       o.born = now;
     }
@@ -71,8 +73,7 @@
       G.reach = P.reachPx * G.k;
       G.box = Math.ceil(2 * (G.R + G.reach * 2.4));
       // Measure the image against the host rather than using offsetLeft and
-      // offsetTop: the hero image is nudged with a CSS transform, which the
-      // offsets ignore. clientLeft and clientTop drop the host's border,
+      // offsetTop, which ignore CSS transforms. clientLeft and clientTop drop the host's border,
       // because an absolutely positioned canvas is placed against its padding box.
       var ir = img.getBoundingClientRect(), hr = host.getBoundingClientRect();
       var cx = ir.left - hr.left - host.clientLeft + RING.cx * iw;
@@ -87,8 +88,6 @@
       for (var i = 0; i < n; i++) { var o = {}; spawn(o, t); o.born = t - Math.random() * o.per; items.push(o); }
       return true;
     }
-
-    function colour(i) { return i === 2 ? P.white : P.colors[i % P.colors.length]; }
 
     // Four-point sparkle, same shape as the star in the centre of the emblem
     function sparkle(S) {
@@ -118,7 +117,7 @@
         ctx.translate(c + Math.cos(a) * r, c + Math.sin(a) * r);
         ctx.rotate(o.spin * age);
         ctx.globalAlpha = A * Math.min(1, life * 1.4);
-        ctx.fillStyle = colour(o.c);
+        ctx.fillStyle = P.colors[o.c % P.colors.length];
         sparkle(S);
         ctx.restore();
       }
@@ -135,11 +134,10 @@
 
     function start() {
       if (!layout()) return;
-      if (reduce) { t = 1.3; draw(); return; } // one still frame, no motion
       cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop);
     }
 
-    var ro = new ResizeObserver(function () { if (layout() && reduce) draw(); });
+    var ro = new ResizeObserver(function () { layout(); });
     ro.observe(img);
     // The image can keep its size while the wrapper around it moves, which
     // changes where the ring sits inside the host.
@@ -150,7 +148,7 @@
     if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
 
     var api = {
-      set: function (o) { for (var key2 in o) P[key2] = o[key2]; layout(); if (reduce) draw(); },
+      set: function (o) { for (var key2 in o) P[key2] = o[key2]; layout(); },
       destroy: function () { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); cv.remove(); img.__corona = null; }
     };
     img.__corona = api;

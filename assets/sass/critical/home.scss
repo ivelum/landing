@@ -1,8 +1,15 @@
+@use 'sass:math';
+
 @import './base';
 
 // The looping formula in the hero: 758px wide in the design, one cycle of 5.9s
 $eq-width: 758;
 $eq-duration: 5.9s;
+
+// The "Who we are" illustration: 583px wide in the design. From $visual-wide
+// up its labels fit in the desktop arrangement; below that they take the phone one.
+$visual-width: 583;
+$visual-wide: 480px;
 
 // A moment of the loop, in seconds, as a keyframe percentage
 @function eq-at($seconds) {
@@ -472,10 +479,13 @@ $eq-duration: 5.9s;
       }
     }
 
+    // The labels and the lines are laid out against the width of this box, so
+    // it is a container of its own. hero-corona.js places its sparkle canvas
+    // inside it, at z-index 0.
     &-visual {
+      container-type: inline-size;
       justify-self: center;
-      max-width: 36.4375rem;
-      // hero-corona.js places its sparkle canvas inside this wrapper
+      max-width: #{$visual-width}px;
       position: relative;
       width: 100%;
     }
@@ -483,14 +493,149 @@ $eq-duration: 5.9s;
     &-image {
       display: block;
       height: auto;
-      // Above the sparkle canvas, which the script inserts at z-index 0
+      // Above the sparkle canvas
       position: relative;
-      // The drawing is off-centre inside the export: 159px of transparent
-      // padding on its left against 106px on its right. Nudge it back so the
-      // figure is centred in its column.
-      transform: translateX(-3.23%);
       width: 100%;
       z-index: 1;
+    }
+
+    &-lines {
+      height: 100%;
+      left: 0;
+      position: absolute;
+      top: 0;
+      width: 100%;
+      z-index: 2;
+
+      path {
+        opacity: 0.9;
+        stroke: var(--label-color);
+        stroke-linecap: round;
+        stroke-width: 1.5px;
+        vector-effect: non-scaling-stroke;
+      }
+
+      &.is-narrow path {
+        stroke-width: 1.2px;
+      }
+
+      &.is-wide {
+        display: none;
+        @container (min-width: #{$visual-wide}) {
+          display: block;
+        }
+      }
+
+      &.is-narrow {
+        @container (min-width: #{$visual-wide}) {
+          display: none;
+        }
+      }
+    }
+
+    // Each label is pinned by the middle of the edge its line runs under, so
+    // the two stay together at any width. Its sizes are in em: 12px text in a
+    // 28px pill in the full-size design, 10px in 23px at the smallest.
+    &-label {
+      align-items: center;
+      background-color: var(--label-color);
+      border-radius: 2em;
+      color: $white;
+      display: flex;
+      // In px, like the illustration, so that the two scale together. The first
+      // value is for browsers without container query units.
+      font-size: 10px;
+      font-size: clamp(10px, #{math.div(12, $visual-width) * 100cqw}, 12px);
+      font-weight: $font-weight-bold;
+      gap: 0.5em;
+      height: calc(28em / 12);
+      letter-spacing: 0.06em;
+      line-height: 1;
+      padding-inline: 1em;
+      position: absolute;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      z-index: 3;
+
+      img {
+        display: block;
+        flex-shrink: 0;
+        height: calc(14em / 12);
+        width: calc(14em / 12);
+      }
+
+      // On phones: at the edges of the screen, level with the head, and in the
+      // gap between the sleeves and the logo
+      &.is-product {
+        right: percentage(math.div(335 - 93.67, 335));
+        top: percentage(math.div(40, 233.87));
+      }
+
+      &.is-design {
+        left: percentage(math.div(254.33, 335));
+        top: percentage(math.div(40, 233.87));
+      }
+
+      &.is-engineering {
+        right: percentage(math.div(335 - 116.67, 335));
+        top: percentage(math.div(176, 233.87));
+      }
+
+      &.is-security {
+        left: percentage(math.div(242.33, 335));
+        top: percentage(math.div(176, 233.87));
+      }
+
+      @container (min-width: #{$visual-wide}) {
+        &.is-product,
+        &.is-engineering {
+          right: percentage(math.div(583 - 142, 583));
+        }
+
+        &.is-design,
+        &.is-security {
+          left: percentage(math.div(445, 583));
+        }
+
+        &.is-product,
+        &.is-design {
+          top: percentage(math.div(69.91, 407));
+        }
+
+        &.is-engineering,
+        &.is-security {
+          top: percentage(math.div(276, 407));
+        }
+      }
+    }
+
+    &-label,
+    &-lines path {
+      &.is-product {
+        --label-color: #ee7430;
+      }
+
+      &.is-design {
+        --label-color: #8e44d9;
+      }
+
+      &.is-engineering {
+        --label-color: #3563d9;
+      }
+
+      &.is-security {
+        --label-color: #9b87e6;
+      }
+    }
+
+    // 10px under the circle in the full-size design
+    &-logo {
+      height: auto;
+      left: percentage(math.div(141, 583));
+      position: absolute;
+      top: percentage(math.div(328, 407));
+      width: percentage(math.div(300, 583));
+      z-index: 2;
     }
 
     &-lead {

@@ -43,13 +43,47 @@
     <section class="home--who-we-are">
       <div class="container">
         <div class="home--who-we-are-row">
-          <div class="home--who-we-are-visual">
+          {{- /* Decorative: the same four skills are spelled out in the cards
+                 below. The picture fills the 583x407 zone of the design, so the
+                 lines, the labels and the logo are all placed against it. */}}
+          <div class="home--who-we-are-visual" aria-hidden="true">
             {{ partial "image.html" (dict
-                 "Img" ($.Resources.Get "img/hero-developer-flat.webp")
+                 "Img" ($.Resources.Get "img/hero-developer.png")
                  "Class" "home--who-we-are-image"
                  "LazyLoading" true
-                 "Alt" "Full-stack Developer 2.0: a developer opening his shirt to reveal product, design, engineering and security skills"
-                 "Width" 804
+                 "Alt" ""
+                 "Width" 583
+               ) }}
+            {{- /* From the icons on the chest to under the labels: one set for
+                   each arrangement of the labels, see home.scss */}}
+            <svg class="home--who-we-are-lines is-wide" viewBox="0 0 583 407" fill="none">
+              <path class="is-product" d="M256.7 163.43L136.26 65.23"/>
+              <path class="is-design" d="M325.84 163.37L450.96 65.24"/>
+              <path class="is-engineering" d="M253.5 223.84L136.43 278.61"/>
+              <path class="is-security" d="M326.79 223.33L450.91 278.63"/>
+            </svg>
+            <svg class="home--who-we-are-lines is-narrow" viewBox="0 0 335 233.87" fill="none">
+              <path class="is-product" d="M148.04 93.39L89.32 35.73"/>
+              <path class="is-design" d="M187.14 93.83L259.03 36.24"/>
+              <path class="is-engineering" d="M148.3 131.72L113.5 180.43"/>
+              <path class="is-security" d="M186.61 130.14L247.35 180.13"/>
+            </svg>
+            {{- range slice "product" "design" "engineering" "security" }}
+            <div class="home--who-we-are-label is-{{ . }}">
+              {{ partial "image.html" (dict
+                   "Img" ($.Resources.Get (printf "img/skill-%s.svg" .))
+                   "Alt" ""
+                   "Width" 14
+                 ) }}
+              {{ upper . }}
+            </div>
+            {{- end }}
+            {{ partial "image.html" (dict
+                 "Img" ($.Resources.Get "img/logo-developer-2.svg")
+                 "Class" "home--who-we-are-logo"
+                 "LazyLoading" true
+                 "Alt" ""
+                 "Width" 300
                ) }}
           </div>
           <div class="home--who-we-are-body">
