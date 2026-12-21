@@ -1,35 +1,35 @@
 {{- /* The Industries menu on desktop; see data/industries_menu.yaml for the
-       content. The look is shared with the Services menu (mega-menu.html).
+       content. The look is shared with the Services menu (services-menu.html).
        Parameters: ID, URL (of the "All industries" link), RelPermalink. */ -}}
 {{- $data := hugo.Data.industries_menu -}}
-<div class="header--submenu-panel mega-menu" id="{{ .ID }}">
-  <div class="mega-menu--list">
-    <div class="mega-menu--group-title">{{ $data.title }}</div>
+<div class="header--submenu-panel menu" id="{{ .ID }}">
+  <div class="menu--list">
+    <div class="menu--group-title">{{ $data.title }}</div>
     {{- range $data.items }}
       {{- $page := site.GetPage .page }}
       {{- if not $page }}{{ errorf "data/industries_menu.yaml: no such page: %s" .page }}{{ end }}
-      {{- $icon := resources.Get (printf "img/mega-menu/%s" .icon) }}
+      {{- $icon := resources.Get (printf "img/menu/%s" .icon) }}
       {{- if not $icon }}{{ errorf "data/industries_menu.yaml: no such icon: %s" .icon }}{{ end }}
       <a
-        class="mega-menu--item{{ if eq $.RelPermalink $page.RelPermalink }} is-active{{ end }}"
+        class="menu--item{{ if eq $.RelPermalink $page.RelPermalink }} is-active{{ end }}"
         href="{{ $page.RelPermalink }}"
       >
-        <span class="mega-menu--item-icon">
+        <span class="menu--item-icon">
           <img src="{{ $icon.RelPermalink }}" width="40" height="40" alt="" loading="lazy">
         </span>
-        <span class="mega-menu--item-title">{{ .title }}</span>
-        <span class="mega-menu--item-text">{{ .text }}</span>
+        <span class="menu--item-title">{{ .title }}</span>
+        <span class="menu--item-text">{{ .text }}</span>
       </a>
     {{- end }}
   </div>
-  <div class="mega-menu--bottom">
-    <span class="mega-menu--bottom-label">By service:</span>
+  <div class="menu--bottom">
+    <span class="menu--bottom-label">By service:</span>
     {{- range $data.services }}
       {{- $page := site.GetPage .page }}
       {{- if not $page }}{{ errorf "data/industries_menu.yaml: no such page: %s" .page }}{{ end }}
-      <a class="mega-menu--bottom-link" href="{{ $page.RelPermalink }}">{{ .title }}</a>
+      <a class="menu--bottom-link" href="{{ $page.RelPermalink }}">{{ .title }}</a>
     {{- end }}
-    <a class="mega-menu--bottom-all" href="{{ .URL }}">
+    <a class="menu--bottom-all" href="{{ .URL }}">
       {{- "All industries " -}}
       {{ (resources.Get "img/ico-arrow-right.svg").Content | strings.TrimSpace | safeHTML -}}
     </a>

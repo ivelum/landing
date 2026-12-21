@@ -1,7 +1,7 @@
-{{- /* The Services section of the burger menu; same content as mega-menu.html.
+{{- /* The Services section of the burger menu; same content as services-menu.html.
        Parameters: ID, URL (of the "All services" link), RelPermalink. */ -}}
-{{- $data := hugo.Data.mega_menu -}}
-<div class="header--submenu-panel mega-menu-mobile" id="{{ .ID }}">
+{{- $data := hugo.Data.services_menu -}}
+<div class="header--submenu-panel menu-mobile" id="{{ .ID }}">
   <div class="header--submenu-items">
     {{- range $data.groups }}
       {{- range .items }}
@@ -22,13 +22,13 @@
     </a>
   </div>
   {{- with $data.promo }}
-    {{- $icon := resources.Get (printf "img/mega-menu/%s" .mobileIcon) }}
-    <div class="mega-menu-mobile--promo">
+    {{- $icon := resources.Get (printf "img/menu/%s" .mobileIcon) }}
+    <div class="menu-mobile--promo">
       <img src="{{ $icon.RelPermalink }}" width="40" height="40" alt="" loading="lazy">
       <div>
-        <div class="mega-menu-mobile--promo-title">{{ .title }}</div>
+        <div class="menu-mobile--promo-title">{{ .title }}</div>
         <a
-          class="mega-menu-mobile--promo-link"
+          class="menu-mobile--promo-link"
           href="{{ .link }}"
           {{- with .mode }} data-contact-open="{{ . }}"{{ end }}
           {{- with .variant }} data-contact-variant="{{ . }}"{{ end }}

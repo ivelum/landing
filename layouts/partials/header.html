@@ -14,13 +14,13 @@
       <div class="header--menu-inner">
         <div class="header--menu-items">
           {{- range $index, $entry := site.Menus.main }}
-            {{- if or .Params.megaMenu .HasChildren }}
+            {{- if or .Params.menuType .HasChildren }}
               {{- /* Items that have no page of their own (Company) are a single
                      button; the others are a link with a button next to it. */}}
               {{- $id := printf "header-submenu-%d" $index }}
               {{- $chevron := (resources.Get "img/ico-chevron-down.svg").Content | strings.TrimSpace | safeHTML }}
               <div
-                class="header--submenu{{ if .Params.megaMenu }} is-mega{{ end }}"
+                class="header--submenu{{ if .Params.menuType }} is-wide{{ end }}"
                 {{- if not .Params.burgerCollapsed }} data-submenu-default{{ end }}
               >
                 <div class="header--submenu-trigger">
@@ -38,18 +38,18 @@
                     {{- if .URL }} aria-label="{{ .Name }} menu"{{ end }}
                     aria-haspopup="true"
                     aria-expanded="false"
-                    aria-controls="{{ $id }}{{ if .Params.megaMenu }} {{ $id }}-mobile{{ end }}"
+                    aria-controls="{{ $id }}{{ if .Params.menuType }} {{ $id }}-mobile{{ end }}"
                   >
                     {{- if not .URL }}<span class="header--menu-item">{{ .Name }}</span>{{ end -}}
                     {{ $chevron -}}
                   </button>
                 </div>
-                {{- if eq .Params.megaMenu "industries" }}
+                {{- if eq .Params.menuType "industries" }}
                   {{ partial "header/industries-menu.html" (dict "ID" $id "URL" .URL "RelPermalink" $.RelPermalink) }}
                   {{ partial "header/industries-menu-mobile.html" (dict "ID" (printf "%s-mobile" $id) "URL" .URL "RelPermalink" $.RelPermalink) }}
-                {{- else if .Params.megaMenu }}
-                  {{ partial "header/mega-menu.html" (dict "ID" $id "URL" .URL "RelPermalink" $.RelPermalink) }}
-                  {{ partial "header/mega-menu-mobile.html" (dict "ID" (printf "%s-mobile" $id) "URL" .URL "RelPermalink" $.RelPermalink) }}
+                {{- else if eq .Params.menuType "services" }}
+                  {{ partial "header/services-menu.html" (dict "ID" $id "URL" .URL "RelPermalink" $.RelPermalink) }}
+                  {{ partial "header/services-menu-mobile.html" (dict "ID" (printf "%s-mobile" $id) "URL" .URL "RelPermalink" $.RelPermalink) }}
                 {{- else }}
                   <div class="header--submenu-panel header--submenu-items" id="{{ $id }}">
                     {{- range .Children }}
@@ -58,7 +58,7 @@
                         href="{{ .URL }}"
                       >
                         {{- with .Params.icon }}
-                          {{- $icon := resources.Get (printf "img/mega-menu/%s" .) }}
+                          {{- $icon := resources.Get (printf "img/menu/%s" .) }}
                           {{- if not $icon }}{{ errorf "header menu: no such icon: %s" . }}{{ end -}}
                           <img src="{{ $icon.RelPermalink }}" width="32" height="32" alt="" loading="lazy">
                         {{- end -}}

@@ -2,7 +2,7 @@
 # (layouts/partials/header/industries-menu*.html).
 #
 # `page` is a page of this site; the build fails if there is no such page.
-# `icon` is a file from assets/img/mega-menu.
+# `icon` is a file from assets/img/menu.
 title: Who we build for
 items:
   - page: /industries/ai

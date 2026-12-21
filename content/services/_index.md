@@ -16,5 +16,5 @@ menus:
     name: Services
     weight: 10
     params:
-      megaMenu: true
+      menuType: services
 ---

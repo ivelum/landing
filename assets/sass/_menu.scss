@@ -1,6 +1,6 @@
-// The Services menu. Opening and closing is shared with the other dropdowns:
+// The Services and Industries menus. Opening and closing is shared with the other dropdowns:
 // see `--submenu-panel` in _header.scss.
-.mega-menu {
+.menu {
   @include media-up(lg) {
     background-color: $white;
     border: 1px solid $border-color-default;
@@ -31,7 +31,7 @@
   &--groups {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(var(--mega-menu-rows), auto);
+    grid-template-rows: repeat(var(--menu-rows), auto);
     row-gap: 2rem;
     @include media-up(xl) {
       // 2px more for the first column: its descriptions fit on two lines then
@@ -43,7 +43,7 @@
   &--group {
     align-items: start;
     display: grid;
-    grid-row: span var(--mega-menu-rows);
+    grid-row: span var(--menu-rows);
     grid-template-rows: subgrid;
     padding: 2.5rem;
 
@@ -235,7 +235,7 @@
 
 // The gap above the panel. The other menu items and the header button come
 // later or lie higher, so the strip does not take clicks away from them.
-.header--submenu.is-mega.is-open::after {
+.header--submenu.is-wide.is-open::after {
   @include media-up(lg) {
     height: 1.625rem;
     left: 1.25rem;
@@ -250,7 +250,7 @@
 }
 
 // The same content as a section of the burger menu
-.mega-menu-mobile--promo {
+.menu-mobile--promo {
   align-items: center;
   background-color: rgba($white, 0.08);
   border: 1px solid rgba($white, 0.12);
@@ -291,13 +291,13 @@
 }
 
 @include media-up(lg) {
-  .header--submenu-panel.mega-menu-mobile {
+  .header--submenu-panel.menu-mobile {
     display: none;
   }
 }
 
 @media screen and (max-width: 991.98px) {
-  .header--submenu.is-open .header--submenu-panel.mega-menu {
+  .header--submenu.is-open .header--submenu-panel.menu {
     display: none;
   }
 }

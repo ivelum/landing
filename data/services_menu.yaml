@@ -2,7 +2,7 @@
 # The "By industry" links are not here: they come from the Industries section.
 #
 # `page` is a page of this site; the build fails if there is no such page.
-# `icon` is a file from assets/img/mega-menu.
+# `icon` is a file from assets/img/menu.
 groups:
   - title: Build your product
     items:

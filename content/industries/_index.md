@@ -15,7 +15,7 @@ menus:
     identifier: industries
     weight: 30
     params:
-      megaMenu: industries
+      menuType: industries
       # Folded when the burger menu opens, unlike the other sections
       burgerCollapsed: true
 ---

@@ -1,0 +1,77 @@
+{{- /* The Services menu on desktop; see data/services_menu.yaml for the content.
+       Parameters: ID, URL (of the "All services" link), RelPermalink. */ -}}
+{{- $data := hugo.Data.services_menu -}}
+{{- $arrow := (resources.Get "img/ico-arrow-right.svg").Content | strings.TrimSpace | safeHTML -}}
+{{- /* Both columns share the same rows, so that the items line up: a heading
+       plus as many rows as the longest column has. */ -}}
+{{- $rows := 0 -}}
+{{- range $data.groups -}}
+  {{- $rows = math.Max $rows (add 1 (len .items) (cond (isset . "note") 1 0)) -}}
+{{- end -}}
+<div
+  class="header--submenu-panel menu{{ if $data.promo }} has-promo{{ end }}"
+  id="{{ .ID }}"
+  style="--menu-rows: {{ int $rows }}"
+>
+  <div class="menu--groups">
+    {{- range $data.groups }}
+      <div class="menu--group">
+        <div class="menu--group-title">{{ .title }}</div>
+        {{- range .items }}
+          {{- $page := site.GetPage .page }}
+          {{- if not $page }}{{ errorf "data/services_menu.yaml: no such page: %s" .page }}{{ end }}
+          <a
+            class="menu--item{{ if eq $.RelPermalink $page.RelPermalink }} is-active{{ end }}"
+            href="{{ $page.RelPermalink }}"
+          >
+            <span class="menu--item-icon">
+              {{- template "menu-icon" .icon -}}
+            </span>
+            <span class="menu--item-title">{{ .title }}</span>
+            <span class="menu--item-text">{{ .text }}</span>
+          </a>
+        {{- end }}
+        {{- with .note }}
+          <div class="menu--note">
+            <span class="menu--note-icon">
+              {{- template "menu-icon" .icon -}}
+            </span>
+            <span>{{ .text | markdownify }}</span>
+          </div>
+        {{- end }}
+      </div>
+    {{- end }}
+  </div>
+  {{- with $data.promo }}
+    <div class="menu--promo">
+      {{ template "menu-icon" .icon }}
+      <div class="menu--promo-content">
+        <div class="menu--promo-label">{{ .label }}</div>
+        <div class="menu--promo-title h3">{{ .title }}</div>
+        <div class="menu--promo-text">{{ .text }}</div>
+      </div>
+      <a
+        class="menu--promo-button btn btn-with-arrow"
+        href="{{ .link }}"
+        {{- with .mode }} data-contact-open="{{ . }}"{{ end }}
+        {{- with .variant }} data-contact-variant="{{ . }}"{{ end }}
+      >
+        {{- .button }}
+        {{ (resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML }}
+      </a>
+    </div>
+  {{- end }}
+  <div class="menu--bottom">
+    <span class="menu--bottom-label">By industry:</span>
+    {{- range (site.GetPage "/industries").Pages.ByParam "listOrder" }}
+      <a class="menu--bottom-link" href="{{ .RelPermalink }}">{{ .Params.caption }}</a>
+    {{- end }}
+    <a class="menu--bottom-all" href="{{ .URL }}">All services {{ $arrow }}</a>
+  </div>
+</div>
+
+{{- define "menu-icon" -}}
+  {{- $icon := resources.Get (printf "img/menu/%s" .) -}}
+  {{- if not $icon }}{{ errorf "data/services_menu.yaml: no such icon: %s" . }}{{ end -}}
+  <img src="{{ $icon.RelPermalink }}" alt="" loading="lazy">
+{{- end -}}

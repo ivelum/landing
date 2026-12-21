@@ -175,7 +175,7 @@ $header-dropdown-left: calc(-1.75rem - 1px);
       width: auto;
     }
 
-    &:not(.is-mega) {
+    &:not(.is-wide) {
       position: relative;
     }
   }
@@ -248,7 +248,7 @@ $header-dropdown-left: calc(-1.75rem - 1px);
 
   // The gap between an open menu and its item belongs to the menu: the cursor
   // can stop there for as long as it likes. As wide as the panel, which covers
-  // its lower edge; _mega-menu.scss has the sizes for the mega menus.
+  // its lower edge; _menu.scss has the sizes for the Services and Industries menus.
   &--submenu.is-open::after {
     @include media-up(lg) {
       content: '';
@@ -256,7 +256,7 @@ $header-dropdown-left: calc(-1.75rem - 1px);
     }
   }
 
-  &--submenu.is-open:not(.is-mega)::after {
+  &--submenu.is-open:not(.is-wide)::after {
     @include media-up(lg) {
       bottom: calc(50% - 2.5rem);
       left: $header-dropdown-left;
@@ -315,7 +315,7 @@ $header-dropdown-left: calc(-1.75rem - 1px);
 
   &--submenu-panel#{&}--submenu-items {
     @include media-up(lg) {
-      // The same look and the same distance from the header as the mega menus
+      // The same look and the same distance from the header as the Services and Industries menus
       background-color: $white;
       border: 1px solid $border-color-default;
       border-radius: 4px;
