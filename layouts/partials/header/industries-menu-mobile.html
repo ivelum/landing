@@ -1,0 +1,22 @@
+{{- /* The Industries section of the burger menu; same content as
+       industries-menu.html.
+       Parameters: ID, URL (of the "All industries" link), RelPermalink. */ -}}
+<div class="header--submenu-panel mega-menu-mobile" id="{{ .ID }}">
+  <div class="header--submenu-items">
+    {{- range hugo.Data.industries_menu.items }}
+      {{- $url := (site.GetPage .page).RelPermalink }}
+      <a
+        class="header--submenu-item{{ if eq $.RelPermalink $url }} is-active{{ end }}"
+        href="{{ $url }}"
+      >
+        {{- .title -}}
+      </a>
+    {{- end }}
+    <a
+      class="header--submenu-item{{ if eq .RelPermalink .URL }} is-active{{ end }}"
+      href="{{ .URL }}"
+    >
+      {{- "All industries" -}}
+    </a>
+  </div>
+</div>

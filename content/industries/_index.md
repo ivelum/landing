@@ -15,7 +15,9 @@ menus:
     identifier: industries
     weight: 30
     params:
-      dropdown: false
+      megaMenu: industries
+      # Folded when the burger menu opens, unlike the other sections
+      burgerCollapsed: true
 ---
 
 Every industry has its own constraints. We bring the engineering depth, domain

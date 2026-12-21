@@ -1,4 +1,8 @@
 $header-menu-open-duration: 0.3s;
+$header-dropdown-width: 16.25rem;
+// The icons in the dropdown stand under the first letter of the menu item:
+// minus the padding and the border of the panel
+$header-dropdown-left: calc(-1.75rem - 1px);
 
 .header {
   left: 0;
@@ -244,16 +248,20 @@ $header-menu-open-duration: 0.3s;
 
   // The gap between an open menu and its item belongs to the menu: the cursor
   // can stop there for as long as it likes. As wide as the panel, which covers
-  // its lower edge; _mega-menu.scss has the sizes for the Services menu.
+  // its lower edge; _mega-menu.scss has the sizes for the mega menus.
   &--submenu.is-open::after {
     @include media-up(lg) {
       content: '';
-      height: 0.625rem;
-      left: 50%;
-      margin-left: -6rem;
-      min-width: 12rem;
       position: absolute;
+    }
+  }
+
+  &--submenu.is-open:not(.is-mega)::after {
+    @include media-up(lg) {
+      bottom: calc(50% - 2.5rem);
+      left: $header-dropdown-left;
       top: 100%;
+      width: $header-dropdown-width;
     }
   }
 
@@ -280,6 +288,14 @@ $header-menu-open-duration: 0.3s;
     }
   }
 
+  // From one open menu straight to another: fading one white panel out while
+  // the other fades in would let the page show through both of them
+  &--menu-items.is-switching &--submenu-panel {
+    @include media-up(lg) {
+      transition: none;
+    }
+  }
+
   &--submenu.is-open &--submenu-panel {
     @media screen and (max-width: 991.98px) {
       display: block;
@@ -299,15 +315,15 @@ $header-menu-open-duration: 0.3s;
 
   &--submenu-panel#{&}--submenu-items {
     @include media-up(lg) {
+      // The same look and the same distance from the header as the mega menus
       background-color: $white;
-      border-radius: 1rem;
-      border: 1px solid transparent;
-      box-shadow: 0 1rem 2rem -0.75rem rgba($font-color-dark, 0.5);
-      left: 50%;
-      margin-left: -6rem;
-      min-width: 12rem;
-      padding: 1rem 2rem;
-      top: calc(100% + 0.5rem);
+      border: 1px solid $border-color-default;
+      border-radius: 4px;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(23, 23, 26, 0.08);
+      left: $header-dropdown-left;
+      padding: 1.75rem;
+      top: calc(50% + 2.4375rem);
+      width: $header-dropdown-width;
     }
   }
 
@@ -317,13 +333,32 @@ $header-menu-open-duration: 0.3s;
     line-height: 1.7;
     padding: 0.4375rem 0;
     @include media-up(lg) {
+      align-items: center;
       color: $font-color-dark;
-      font-size: $font-size-smaller;
-      line-height: $line-height-default;
+      display: flex;
+      font-size: $font-size-bigger;
+      gap: 0.875rem;
+      line-height: 1.6;
       padding: 0;
+
+      & + & {
+        margin-top: 1.25rem;
+      }
     }
-    @include media-up(xl) {
-      font-size: $font-size-default;
+
+    img {
+      display: none;
+      @include media-up(lg) {
+        display: block;
+        flex-shrink: 0;
+      }
+    }
+
+    &:focus-visible {
+      @include media-up(lg) {
+        outline: 2px solid $primary-violet;
+        outline-offset: 4px;
+      }
     }
 
     &::before {
@@ -519,13 +554,6 @@ $header-menu-open-duration: 0.3s;
   .header--submenu-toggle {
     @include media-up(lg) {
       color: $font-color-default;
-    }
-  }
-
-  .header--submenu-panel.header--submenu-items {
-    @include media-up(lg) {
-      border-color: rgba($border-color-default, 0.75);
-      box-shadow: 0 1rem 2rem -0.75rem rgba($font-color-dark, 0.15);
     }
   }
 

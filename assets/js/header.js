@@ -28,9 +28,10 @@ const isInTriangle = (point, a, b, c) => {
 };
 
 // The dropdowns of the header. On desktop they open on hover, on a click on
-// the chevron and from the keyboard; in the burger menu the same items work as
-// an accordion. Only one of them is open at a time in both cases.
+// the chevron and from the keyboard, one at a time; in the burger menu the same
+// items are sections that open and close independently of each other.
 const setupSubmenus = (header) => {
+  const items = header.querySelector('.header--menu-items');
   const submenus = [...header.querySelectorAll('.header--submenu')].map((root) => ({
     root,
     trigger: root.querySelector('.header--submenu-trigger'),
@@ -41,6 +42,7 @@ const setupSubmenus = (header) => {
     isDefault: root.hasAttribute('data-submenu-default'),
   }));
 
+  // The open menu on desktop. The burger menu does not use it.
   let current = null;
   let hovered = null;
   let hoverOpenedAt = -Infinity;
@@ -62,21 +64,23 @@ const setupSubmenus = (header) => {
     closeTimer = undefined;
   };
 
+  const setOpen = ({ root, toggle }, isOpen) => {
+    root.classList.toggle('is-open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    // While it fades out, a closed panel is still visible to the Tab key
+    root.querySelectorAll('.header--submenu-panel').forEach((panel) => {
+      panel.inert = !isOpen;
+    });
+  };
+
   const show = (submenu) => {
     clearTimeout(openTimer);
     cancelClose();
     leaveSafeZone();
     wasUnderCursor = false;
+    items.classList.toggle('is-switching', Boolean(current && submenu));
     current = submenu;
-    submenus.forEach(({ root, toggle }) => {
-      const isOpen = root === submenu?.root;
-      root.classList.toggle('is-open', isOpen);
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      // While it fades out, a closed panel is still visible to the Tab key
-      root.querySelectorAll('.header--submenu-panel').forEach((panel) => {
-        panel.inert = !isOpen;
-      });
-    });
+    submenus.forEach((item) => setOpen(item, item === submenu));
   };
 
   const close = () => show(null);
@@ -101,9 +105,15 @@ const setupSubmenus = (header) => {
   const scheduleClose = () => {
     cancelClose();
     closeTimer = setTimeout(() => {
-      close();
-      // The cursor has stopped on another item on its way: now it is its turn
-      if (hovered?.trigger.matches(':hover')) scheduleOpen(hovered);
+      closeTimer = undefined;
+      // The cursor has stopped on another item on its way: now it is its turn.
+      // The open menu stays until then, otherwise there would be a blink.
+      if (hovered && hovered !== current && hovered.trigger.matches(':hover')) {
+        leaveSafeZone();
+        scheduleOpen(hovered);
+      } else {
+        close();
+      }
     }, CLOSE_DELAY);
   };
 
@@ -204,7 +214,8 @@ const setupSubmenus = (header) => {
     });
 
     const toggleSubmenu = () => {
-      if (current === submenu) close();
+      if (!mediaLg.matches) setOpen(submenu, !root.classList.contains('is-open'));
+      else if (current === submenu) close();
       else show(submenu);
     };
 
@@ -251,7 +262,7 @@ const setupSubmenus = (header) => {
 
   return {
     close,
-    showDefault: () => show(submenus.find(({ isDefault }) => isDefault) ?? null),
+    showDefault: () => submenus.forEach((item) => setOpen(item, item.isDefault)),
   };
 };
 

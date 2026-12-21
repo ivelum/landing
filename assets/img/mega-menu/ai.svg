@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/industry-ai">
+<path id="Vector" d="M12 9H28C30 9 31 10 31 12V28C31 30 30 31 28 31H12C10 31 9 30 9 28V12C9 10 10 9 12 9Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#3D0F9A"/>
+<path id="Vector_2" d="M15 5V9M20 5V9M25 5V9M15 31V35M20 31V35M25 31V35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#3D0F9A"/>
+<path id="Vector_3" d="M5 15H9M5 20H9M5 25H9M31 15H35M31 20H35M31 25H35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#3D0F9A"/>
+<g id="AI">
+<path d="M13.401 23.5L16.833 15.8H18.593L22.036 23.5H20.166L17.35 16.702H18.054L15.227 23.5H13.401ZM15.117 21.85L15.59 20.497H19.55L20.034 21.85H15.117Z" fill="#FF5A00"/>
+<path d="M22.8349 23.5V15.8H24.6169V23.5H22.8349Z" fill="#FF5A00"/>
+</g>
+</g>
+</svg>

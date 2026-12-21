@@ -52,6 +52,23 @@
     }
   }
 
+  // The Industries menu: one list under a common title. The rows are as high as
+  // their highest item, so the items line up.
+  &--list {
+    align-items: start;
+    display: grid;
+    gap: 2rem 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 2.5rem;
+    @include media-up(xl) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &--list &--group-title {
+    grid-column: 1 / -1;
+  }
+
   &--group-title,
   &--bottom-label {
     color: $font-color-gray;

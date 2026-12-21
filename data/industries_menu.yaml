@@ -1,0 +1,44 @@
+# Content of the Industries menu in the header
+# (layouts/partials/header/industries-menu*.html).
+#
+# `page` is a page of this site; the build fails if there is no such page.
+# `icon` is a file from assets/img/mega-menu.
+title: Who we build for
+items:
+  - page: /industries/ai
+    title: AI
+    text: Real business impact, from prototype to production
+    icon: ai.svg
+  - page: /industries/startups
+    title: Startups
+    text: From MVP to production, with a free fractional CTO
+    icon: startups.svg
+  - page: /industries/media
+    title: Media
+    text: Faster sites, lower cloud costs, better monetization
+    icon: media.svg
+  - page: /industries/education
+    title: Education
+    text: 100+ eLearning sites built · SCORM, xAPI, cmi5
+    icon: education.svg
+  - page: /industries/healthcare
+    title: Healthcare
+    text: Secure, HIPAA-compliant software, built fast
+    icon: healthcare.svg
+  - page: /industries/security
+    title: Security
+    text: Real security, not just passing audits · faster SOC 2
+    icon: security.svg
+
+# The "By service" links at the bottom
+services:
+  - page: /services/web-and-mobile-development
+    title: Web & Mobile
+  - page: /services/mvp-development
+    title: MVP
+  - page: /services/fractional-cto
+    title: Fractional CTO
+  - page: /services/software-project-audit
+    title: Audit
+  - page: /services/cloud-cost-optimization
+    title: Cloud Cost

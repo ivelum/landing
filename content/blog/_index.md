@@ -8,4 +8,6 @@ menus:
     name: Blog & Videos
     parent: company
     weight: 20
+    params:
+      icon: blog-and-videos.svg
 ---

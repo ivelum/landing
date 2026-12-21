@@ -8,6 +8,8 @@ menus:
     name: About
     parent: company
     weight: 10
+    params:
+      icon: about.svg
 sitemap:
   disable: false
 cascade:

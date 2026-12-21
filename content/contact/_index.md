@@ -8,6 +8,8 @@ menus:
     name: Contact
     parent: company
     weight: 30
+    params:
+      icon: contact.svg
 sitemap:
   disable: false
 cascade:
