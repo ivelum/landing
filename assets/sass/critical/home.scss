@@ -484,10 +484,27 @@ $visual-wide: 480px;
     // inside it, at z-index 0.
     &-visual {
       container-type: inline-size;
+      // Keeps the margins of the figure inside
+      display: flow-root;
       justify-self: center;
       max-width: #{$visual-width}px;
       position: relative;
       width: 100%;
+    }
+
+    // The character with its lines and labels. While the block is one column,
+    // the logo stands above the head: the figure moves down to leave a 14px gap
+    // under the logo at 375. The two margins cancel out, so the box keeps its
+    // height; the figure fills the room the logo has left. No z-index here: the
+    // sparkle canvas has to stay between the background and the image.
+    &-figure {
+      $shift: percentage(math.div(86.5, $visual-width));
+      margin-bottom: -$shift;
+      margin-top: $shift;
+      position: relative;
+      @include media-up(lg) {
+        margin-block: 0;
+      }
     }
 
     &-image {
@@ -564,8 +581,8 @@ $visual-wide: 480px;
         width: calc(14em / 12);
       }
 
-      // On phones: at the edges of the screen, level with the head, and in the
-      // gap between the sleeves and the logo
+      // On phones: at the edges of the screen, level with the head, and below
+      // the sleeves
       &.is-product {
         right: percentage(math.div(335 - 93.67, 335));
         top: percentage(math.div(40, 233.87));
@@ -628,14 +645,18 @@ $visual-wide: 480px;
       }
     }
 
-    // 10px under the circle in the full-size design
+    // At the very top while the block is one column, 10px under the circle in
+    // the full-size design
     &-logo {
       height: auto;
       left: percentage(math.div(141, 583));
       position: absolute;
-      top: percentage(math.div(328, 407));
+      top: 0;
       width: percentage(math.div(300, 583));
       z-index: 2;
+      @include media-up(lg) {
+        top: percentage(math.div(328, 407));
+      }
     }
 
     &-lead {
