@@ -16,6 +16,40 @@ $visual-wide: 480px;
   @return percentage($seconds / 5.9);
 }
 
+// The orange card's way in and out: time in seconds, offset from the slot (x, y)
+// in --u, tilt in degrees, and the velocity of the three per second. The card
+// flies in, almost stops over the slot to take aim, and goes down into it; later
+// it is lifted out and speeds away, still moving when it has faded.
+$eq-card-start: (at: 0.45, pos: (260, -110, 6), speed: (-520, 110, -6));
+$eq-card-aim: (at: 1, pos: (15, -32, 2.6), speed: (-30, 22, -2));
+$eq-card-landing: (at: 1.4, pos: (0, 0, 0), speed: (0, 0, 0));
+$eq-card-pickup: (at: 4.8, pos: (0, 0, 0), speed: (0, 0, 0));
+$eq-card-lift: (at: 5, pos: (23, -34, 3), speed: (280, -230, 4));
+$eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
+
+// Where the card is at a moment between two of those points: a quintic curve
+// with no acceleration at its ends, so the speed never jumps from one leg to
+// the next.
+@function eq-card-transform($from, $to, $seconds) {
+  $time: map-get($to, at) - map-get($from, at);
+  $s: math.div($seconds - map-get($from, at), $time);
+  $s3: $s * $s * $s;
+  $s4: $s3 * $s;
+  $s5: $s4 * $s;
+  $values: ();
+  @for $i from 1 through 3 {
+    $a: nth(map-get($from, pos), $i);
+    $b: nth(map-get($to, pos), $i);
+    $va: nth(map-get($from, speed), $i) * $time;
+    $vb: nth(map-get($to, speed), $i) * $time;
+    $value: $a + ($b - $a) * (10 * $s3 - 15 * $s4 + 6 * $s5) + $va * ($s - 6 * $s3 + 8 * $s4 - 3 * $s5) + $vb *
+      (7 * $s4 - 4 * $s3 - 3 * $s5);
+    $values: append($values, math.div(round($value * 100), 100));
+  }
+  @return translate(calc(#{nth($values, 1)} * var(--u)), calc(#{nth($values, 2)} * var(--u)))
+    rotate(#{nth($values, 3)}deg);
+}
+
 .home {
   h2 {
     color: $primary-violet;
@@ -360,7 +394,11 @@ $visual-wide: 480px;
     }
 
     &-card {
-      animation: eq-card $eq-duration infinite;
+      // The shadow is apart from the movement: it cannot run on the compositor,
+      // and in one animation it would hold the movement back on the main thread.
+      animation:
+        eq-card $eq-duration infinite,
+        eq-card-shadow $eq-duration infinite;
       background-color: $primary-orange;
       border-radius: calc(2 * var(--u));
       box-shadow: 0 calc(6.48 * var(--u)) calc(16.2 * var(--u)) rgba(#140040, 0.18);
@@ -770,47 +808,69 @@ $visual-wide: 480px;
 // above are the TOP state, held from 1.8s to 4.6s.
 
 // The orange card: flies in from the top right, dragged by the cursor, lands
-// at 1.4s, is lifted out at 4.8s and fades away to the top right.
+// at 1.4s, is lifted out at 4.8s and fades away to the top right. Each way
+// is one curve cut into 25ms steps, linear in between: easing each step on its
+// own would stop the card at every keyframe.
 @keyframes eq-card {
   0%,
   #{eq-at(0.45)} {
-    box-shadow: 0 calc(18 * var(--u)) calc(28 * var(--u)) rgba(#140040, 0.35);
+    animation-timing-function: linear;
     opacity: 0;
-    transform: translate(calc(260 * var(--u)), calc(-110 * var(--u))) rotate(6deg);
+    transform: eq-card-transform($eq-card-start, $eq-card-aim, 0.45);
   }
-  #{eq-at(0.6)} {
-    opacity: 1;
-    transform: translate(calc(170 * var(--u)), calc(-64 * var(--u))) rotate(2deg);
-  }
-  #{eq-at(0.8)} {
-    transform: translate(calc(40 * var(--u)), calc(-38 * var(--u))) rotate(3deg);
-  }
-  #{eq-at(1)} {
-    transform: translate(calc(14 * var(--u)), calc(-32 * var(--u))) rotate(3deg);
-  }
-  #{eq-at(1.2)} {
-    box-shadow: 0 calc(18 * var(--u)) calc(28 * var(--u)) rgba(#140040, 0.35);
-    transform: translate(calc(5 * var(--u)), calc(-10 * var(--u))) rotate(1.5deg);
+  @for $i from 1 through 37 {
+    $seconds: 0.45 + $i * 0.025;
+    #{eq-at($seconds)} {
+      animation-timing-function: linear;
+      @if $i == 6 {
+        opacity: 1;
+      }
+      @if $seconds < map-get($eq-card-aim, at) {
+        transform: eq-card-transform($eq-card-start, $eq-card-aim, $seconds);
+      } @else {
+        transform: eq-card-transform($eq-card-aim, $eq-card-landing, $seconds);
+      }
+    }
   }
   #{eq-at(1.4)},
   #{eq-at(4.8)} {
-    box-shadow: 0 calc(6.48 * var(--u)) calc(16.2 * var(--u)) rgba(#140040, 0.18);
+    animation-timing-function: linear;
     opacity: 1;
     transform: none;
   }
-  #{eq-at(5)} {
-    box-shadow: 0 calc(18 * var(--u)) calc(28 * var(--u)) rgba(#140040, 0.35);
-    opacity: 1;
-    transform: translate(calc(23 * var(--u)), calc(-34 * var(--u))) rotate(3deg);
-  }
-  #{eq-at(5.2)} {
-    opacity: 0.2;
-    transform: translate(calc(287 * var(--u)), calc(-87 * var(--u))) rotate(2deg);
+  @for $i from 1 through 19 {
+    $seconds: 4.8 + $i * 0.025;
+    #{eq-at($seconds)} {
+      animation-timing-function: linear;
+      @if $i == 8 {
+        opacity: 1;
+      } @else if $i == 16 {
+        opacity: 0.2;
+      }
+      @if $i < 8 {
+        transform: eq-card-transform($eq-card-pickup, $eq-card-lift, $seconds);
+      } @else {
+        transform: eq-card-transform($eq-card-lift, $eq-card-gone, $seconds);
+      }
+    }
   }
   #{eq-at(5.3)},
   100% {
     opacity: 0;
-    transform: translate(calc(320 * var(--u)), calc(-97 * var(--u))) rotate(2deg);
+    transform: eq-card-transform($eq-card-lift, $eq-card-gone, 5.3);
+  }
+}
+
+// Deep while the card is in the air, shallow while it is in the slot
+@keyframes eq-card-shadow {
+  0%,
+  #{eq-at(1.2)},
+  #{eq-at(5)} {
+    box-shadow: 0 calc(18 * var(--u)) calc(28 * var(--u)) rgba(#140040, 0.35);
+  }
+  #{eq-at(1.4)},
+  #{eq-at(4.8)} {
+    box-shadow: 0 calc(6.48 * var(--u)) calc(16.2 * var(--u)) rgba(#140040, 0.18);
   }
 }
 
