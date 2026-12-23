@@ -72,10 +72,7 @@ basically perfect now… which makes them even less useful! There was not much
 signal there before, and now it approaches zero.
 
 Instead of CVs, we rely on the application form and quick screening with our
-HR, where we can ask specific questions that are important for us. Two of my
-favorite questions in the form are “What do you like to do at work?” and
-“What don’t you like?” An answer like “Frontend is not my favorite part, but I
-can do it” is a real signal when you hire for a full-stack role. It gives us
+HR, where we can ask specific questions that are important for us. It gives us
 enough information to decide whether we want to invite the candidate for an
 interview or not.
 
@@ -94,7 +91,7 @@ description page, but it turns out that some people would still try to use AI
 in our interviews. If we have a strong suspicion that that’s the case, we do
 not proceed with such a candidate any further.
 
-## How we structure technical interviews without live coding
+## Technical interviews without live coding
 
 We want our interviews to be closer to real life, which is why there’s no live
 coding, and we do not ask about algorithms. No one expects developers to write
@@ -116,13 +113,11 @@ and what didn't?
 When we talk about technology, we prefer open-ended, broad questions instead
 of narrow and specific ones. For example, we may ask which technologies the
 candidate likes most and why, or ask to share some tips and tricks based on
-their experience. Most of our projects use React, so a typical question is:
-“Tell me about state management in React. What are the options, and which do
-you prefer?” There is no single right answer here. All of that, combined with
-discussion of the candidate’s experience and the questions they’re willing to ask about our projects gives
+their experience. All of that, combined with discussion of the candidate’s
+experience and the questions they’re willing to ask about our projects gives
 us a pretty solid understanding of what the candidate is up to.
 
-## Surprisingly useful take-home assignment built with AI
+## Surprisingly useful AI-based assignment
 
 Before AI, our take-home challenge was a system design task. We asked people
 to design a system while diving into some details but not building a whole
@@ -137,8 +132,6 @@ to build a working prototype. In fact, you can one-shot it with almost any
 modern coding model. But making it actually good, understanding how it works
 internally, and being able to explain all the tradeoffs is another story. Very
 few people could do it well, and when they did, it was a strong signal for us.
-And the new process didn’t make our probation any harder to pass: the share
-of new hires who pass it is about the same as before AI.
 
 This was the first code review challenge that actually worked in our company.
 Even in the AI era, we expect developers to be fully responsible for the code
@@ -153,10 +146,10 @@ We tried code review challenges in the past, asking candidates to review the
 code we provided, but it never worked well. To do a quality code review, the
 candidate needs a lot of context: What this project is about, why this task
 exists, how it fits into the overall system, etc. If it’s our code, there’s
-simply not enough time during the interview to dive into all of the details. However,
-when we talk about the code the candidate produced themselves together with
-their AI agent, it’s precisely the right conditions that perfectly match their
-future work.
+simply not enough time during the interview to dive into all of the details.
+However, when we talk about the code the candidate produced themselves together
+with their AI agent, it’s precisely the right conditions that perfectly match
+their future work.
 
 ## New requirements: Full-stack Developer 2.0
 
@@ -191,7 +184,7 @@ fact, such people existed long before AI. Maybe you’ve heard about the
 [Indie Hackers >](https://www.indiehackers.com) community, which consists of
 people who build their product themselves, wearing all possible hats in the
 process. Some of them are very successful. Now, with the help of AI, more
-people can become “indie hackers,” and it’s not just solopreneurs. We see the
+people can become "indie hackers," and it’s not just solopreneurs. We see the
 same happening in the enterprise environment; we see it in our company.
 
 When we can write the code much faster, something else becomes a bottleneck,
@@ -226,8 +219,3 @@ AI has changed the way we hire developers. We say YES to:
   polished with AI.
 - **Live coding**: it’s not how developers work in real life.
 - **Algorithms**: maybe it makes sense for some, but not for us.
-
-If you need developers who already work this way, ivelum
-[builds web and mobile products](/services/web-and-mobile-development/) with
-full-stack teams, and every team comes with a
-[free fractional CTO](/services/fractional-cto/).
