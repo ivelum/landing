@@ -26,6 +26,8 @@
   <div class="home--hero-clutch">
     {{ partial "image.html" (dict
          "Img" ($.Resources.Get "img/logo-clutch.svg")
+         "MobileImg" ($.Resources.Get "img/logo-clutch-dimmed.svg")
+         "MobileBreakpoint" 768
          "Alt" "Clutch"
          "Width" 35
        ) }}

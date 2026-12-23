@@ -72,8 +72,9 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
       radial-gradient(circle 19rem at 50% 26.5rem, rgba(#7b4dff, 0.28), rgba(#7b4dff, 0)),
       linear-gradient(128deg, #4a1bb8 14.286%, $hero-violet 53.571%, #25096e 85.714%);
     overflow: hidden;
-    padding-bottom: 3.5rem;
-    padding-top: 7.75rem;
+    padding-bottom: 2.5rem;
+    // 64px between the navigation bar and the formula
+    padding-top: calc(#{$header-height-mobile} + 4rem);
     position: relative;
     @include media-up(md) {
       padding-bottom: 4.5rem;
@@ -107,11 +108,12 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
       flex-wrap: wrap;
       gap: 0.75rem;
       justify-content: center;
-      margin-top: 3.5rem;
+      margin-top: 4.75rem;
       // The hero centres its text; the captions stay left-aligned.
       text-align: left;
       @include media-up(md) {
         gap: 2rem;
+        margin-top: 3.5rem;
       }
       @include media-up(lg) {
         margin-top: 6.5625rem;
@@ -175,11 +177,13 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
 
       // 13/18 on phones and 14/20 from 768 up, as the design has it: at the
       // site's default 14/21 the two groups no longer fit one row at 375.
+      // Dimmed on phones, so as not to compete with the slogan and the button.
       &-text {
-        color: $white;
+        color: rgba($white, 0.7);
         font-size: 0.8125rem;
         line-height: 1.4;
         @include media-up(md) {
+          color: $white;
           font-size: $font-size-smaller;
           line-height: 1.45;
         }
@@ -194,7 +198,9 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
         gap: 0.75rem;
       }
 
-      > img {
+      // The logo, wrapped in a <picture> for its dimmed version on phones
+      > picture img {
+        display: block;
         height: auto;
         max-width: 1.75rem;
         @include media-up(md) {
@@ -204,13 +210,14 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
 
       &-text {
         align-items: flex-start;
-        color: $white;
+        color: rgba($white, 0.7);
         display: flex;
         flex-direction: column;
         font-size: 0.8125rem;
         gap: 0.125rem;
         line-height: 1.4;
         @include media-up(md) {
+          color: $white;
           font-size: $font-size-smaller;
           line-height: 1.45;
         }
@@ -442,11 +449,9 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
 
   &--slogan {
     color: $white;
-    // 38px at 375, as the design has it; on narrower phones it shrinks with
-    // the screen rather than breaking the line.
-    font-size: #{'min(2.375rem, 9.6vw)'};
+    font-size: 2.5rem;
     line-height: 1.2;
-    margin-top: 2.25rem;
+    margin-top: 2.75rem;
     @include media-up(md) {
       font-size: 2.75rem;
       margin-top: 3rem;
@@ -459,32 +464,35 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
       font-size: 3.75rem;
     }
 
+    // On a line of its own on phones
     &-accent {
       color: $primary-orange;
+      display: block;
+      @include media-up(md) {
+        display: inline;
+      }
     }
   }
 
-  // On phones the site's regular orange button, centred, as the 375 design
-  // has it. From 768 up the header's "Get in touch" colours at the size of a
-  // big button.
+  // White with violet text, the colours of the header's "Get in touch", at the
+  // size of a big button from 768 up and a little smaller on phones.
   &--cta {
+    background-color: $white;
+    color: $primary-violet;
     font-weight: $font-weight-default;
-    margin-top: 2.25rem;
-    // .btn-big's padding is for the white button only
+    margin-top: 2.75rem;
     padding: 1rem 2rem 1.125rem;
     @include media-up(md) {
-      background-color: $white;
-      color: $primary-violet;
       margin-top: 2.5rem;
       padding: 1.125rem 2.5rem 1.0625rem;
-
-      @include hover-focus {
-        background-color: lighten($primary-violet, 55%);
-        color: $primary-violet;
-      }
     }
     @include media-up(lg) {
       margin-top: 2.75rem;
+    }
+
+    @include hover-focus {
+      background-color: lighten($primary-violet, 55%);
+      color: $primary-violet;
     }
   }
 
@@ -496,7 +504,7 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
     // In one column the clear sides of the picture and the sparkle canvas are
     // wider than a phone
     overflow: hidden;
-    padding-block: 3.5rem;
+    padding-block: 2.5rem 3.5rem;
     @include media-up(md) {
       padding-block: 4.5rem;
     }
@@ -508,6 +516,20 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
     h2 {
       // The band carries the spacing from the hero
       margin-top: 0;
+      // On phones the heading goes above the illustration, centred
+      order: -1;
+      text-align: center;
+      @include media-up(md) {
+        text-align: left;
+      }
+    }
+
+    // The invisible "#" after the heading would push the text off the centre
+    .heading-link {
+      position: absolute;
+      @include media-up(md) {
+        position: static;
+      }
     }
 
     &-row {
@@ -520,6 +542,15 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
         align-items: center;
         gap: 3.5rem;
         grid-template-columns: minmax(0, 583fr) minmax(0, 481fr);
+      }
+    }
+
+    // On phones the heading and the copy are items of the row themselves, so
+    // that the illustration can go between them
+    &-body {
+      display: contents;
+      @include media-up(md) {
+        display: block;
       }
     }
 
@@ -685,13 +716,17 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
       }
     }
 
-    // On top in one column, 280px wide at 375; beside the copy, 10px under the
-    // circle in the full-size design
+    // On top in one column: 220px wide at 375, larger from 768 up; beside the
+    // copy, 10px under the circle in the full-size design
     &-logo {
       height: auto;
-      max-width: #{math.div(280, $visual-column-scale)}px;
-      width: percentage(math.div(280, $visual-column));
+      max-width: #{math.div(220, $visual-column-scale)}px;
+      width: percentage(math.div(220, $visual-column));
       z-index: 2;
+      @include media-up(md) {
+        max-width: #{math.div(280, $visual-column-scale)}px;
+        width: percentage(math.div(280, $visual-column));
+      }
       @include media-up(lg) {
         left: percentage(math.div(141, 583));
         max-width: none;
@@ -701,19 +736,20 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
       }
     }
 
+    // Not shown on phones
     &-lead {
       color: $primary-orange;
+      display: none;
       font-size: 1.375rem;
       font-weight: $font-weight-semi-bold;
       line-height: 1.5;
-      margin-top: 1.5rem;
       @include media-up(md) {
+        display: block;
         margin-top: 2.5rem;
       }
     }
 
     &-text {
-      margin-top: 1.5rem;
       @include media-up(md) {
         margin-top: 1.75rem;
       }
