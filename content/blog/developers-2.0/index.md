@@ -58,7 +58,8 @@ We’ve already seen something similar in the past. While most engineers chose
 rather narrow specializations, like backend developers, frontend developers,
 operations, quality assurance, security, and so on, there was also a movement
 in the opposite direction: full-stack development. At our company, we’ve been
-hiring almost exclusively full-stack developers for more than a decade now. It
+[hiring almost exclusively full-stack developers](/blog/hiring-developers-before-and-after-ai/)
+for more than a decade now. It
 wasn’t easy to find highly qualified full-stack developers, but we felt like
 it was worth it because the benefits were so obvious. We can work much faster
 if we eliminate that back and forth between backend developers, frontend
