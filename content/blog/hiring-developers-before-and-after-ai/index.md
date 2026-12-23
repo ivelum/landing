@@ -1,6 +1,6 @@
 ---
-title: 'Hiring developers before and after AI'
-description: 'How we redefined the developer role, dealt with the flood of AI-generated CVs and AI cheating while requiring candidates to use AI for the take-home task.'
+title: 'Hiring software developers before and after AI'
+description: 'How we hire software developers in the AI era: no CVs, no live coding, 1 in 5 candidates caught using AI, and a take-home task where AI is required.'
 author: Denis Stebunov
 thumbnail: thumbnail.png
 date: 2026-12-23T10:28:00+0200
@@ -12,13 +12,13 @@ date: 2026-12-23T10:28:00+0200
 
 This is a story of how hiring evolved in our company with the rise of AI. It
 begins in 2024. Back then, there was a pause in our hiring for several months.
-When we resumed it and opened new positions, the landscape already changed.
-AI was rapidly gaining traction, and we were wondering what it means for our
-hiring—what do we need to change?
+When we resumed it and opened new positions, the landscape had already changed.
+AI was rapidly gaining traction, and we were wondering what it means for hiring
+software developers. What do we need to change?
 
 For context, here’s how our hiring pipeline looked before AI:
 
-![Our hiring pipeline before AI](hiring-pipeline-before-AI.png)
+![Hiring software developers: our pipeline before AI](hiring-pipeline-before-AI.png)
 
 We posted a developer job, which links to the application form. The application
 form asked a few specific questions that are important for us, like how many
@@ -51,7 +51,7 @@ last couple of years. But first, let’s look at our new hiring pipeline.
 
 Here are our old and new hiring pipelines side-by-side, before and after AI:
 
-![Hiring pipeline: before and after](hiring-pipeline-before-and-after.png)
+![Hiring pipeline for software developers before and after AI](hiring-pipeline-before-and-after.png)
 
 Noticed something? Yep, they look identical, with the same steps. However, we
 made some important changes under the hood, in particular, in the technical
@@ -62,7 +62,7 @@ interviews and the take-home task.
 With this one, we were lucky, because we didn’t have to change anything. We
 stopped relying on CVs many years ago because we thought there was not much
 signal there. We’ve seen some very talented engineers whose CVs were, quite
-frankly, not impressive, and the opposite—a very nice-looking CV, but the
+frankly, not impressive, and the opposite: a very nice-looking CV, but the
 candidate was mediocre, at best.
 
 Today, the developer job market has changed. Sometimes, people spend months
@@ -72,11 +72,14 @@ basically perfect now… which makes them even less useful! There was not much
 signal there before, and now it approaches zero.
 
 Instead of CVs, we rely on the application form and quick screening with our
-HR, where we can ask specific questions that are important for us. It gives us
+HR, where we can ask specific questions that are important for us. Two of my
+favorite questions in the form are “What do you like to do at work?” and
+“What don’t you like?” An answer like “Frontend is not my favorite part, but I
+can do it” is a real signal when you hire for a full-stack role. It gives us
 enough information to decide whether we want to invite the candidate for an
 interview or not.
 
-## AI-assisted cheating
+## AI cheating in technical interviews
 
 Of course, we knew that AI-assisted cheating is a thing, but we didn’t realize
 how widespread it is. I thought that maybe one person out of a few dozen would
@@ -91,7 +94,7 @@ description page, but it turns out that some people would still try to use AI
 in our interviews. If we have a strong suspicion that that’s the case, we do
 not proceed with such a candidate any further.
 
-## How we structure the interviews
+## How we structure technical interviews without live coding
 
 We want our interviews to be closer to real life, which is why there’s no live
 coding, and we do not ask about algorithms. No one expects developers to write
@@ -113,11 +116,13 @@ and what didn't?
 When we talk about technology, we prefer open-ended, broad questions instead
 of narrow and specific ones. For example, we may ask which technologies the
 candidate likes most and why, or ask to share some tips and tricks based on
-their experience. All of that, combined with discussion of the candidate’s
-experience and the questions they’re willing to ask about our projects gives
+their experience. Most of our projects use React, so a typical question is:
+“Tell me about state management in React. What are the options, and which do
+you prefer?” There is no single right answer here. All of that, combined with
+discussion of the candidate’s experience and the questions they’re willing to ask about our projects gives
 us a pretty solid understanding of what the candidate is up to.
 
-## Surprisingly useful take-home challenge
+## Surprisingly useful take-home assignment built with AI
 
 Before AI, our take-home challenge was a system design task. We asked people
 to design a system while diving into some details but not building a whole
@@ -132,6 +137,8 @@ to build a working prototype. In fact, you can one-shot it with almost any
 modern coding model. But making it actually good, understanding how it works
 internally, and being able to explain all the tradeoffs is another story. Very
 few people could do it well, and when they did, it was a strong signal for us.
+And the new process didn’t make our probation any harder to pass: the share
+of new hires who pass it is about the same as before AI.
 
 This was the first code review challenge that actually worked in our company.
 Even in the AI era, we expect developers to be fully responsible for the code
@@ -143,17 +150,18 @@ doesn’t understand the code their AI agent produced, they’re not fit for thi
 role.
 
 We tried code review challenges in the past, asking candidates to review the
-code we provided,  but it never worked well. To do a quality code review, the
+code we provided, but it never worked well. To do a quality code review, the
 candidate needs a lot of context: What this project is about, why this task
-exists, how it fits into the overall system, etc. If it’s our code, it’s simply
-not enough time during the interview to dive into all of the details. However,
+exists, how it fits into the overall system, etc. If it’s our code, there’s
+simply not enough time during the interview to dive into all of the details. However,
 when we talk about the code the candidate produced themselves together with
 their AI agent, it’s precisely the right conditions that perfectly match their
 future work.
 
 ## New requirements: Full-stack Developer 2.0
 
-For more than a decade, we hired almost exclusively full-stack developers. It
+For more than a decade, we hired almost exclusively
+[full-stack developers](/blog/why-go-full-stack/). It
 wasn’t easy to find highly qualified full-stack developers, but we felt like
 it was worth it, because the benefits were so obvious to us. For one, they work
 significantly faster than teams consisting of narrow specialists. If you ever
@@ -173,8 +181,8 @@ full-stack development, now it’s easier to do it than ever.
 
 But what do full-stack developers do, those who were already full-stack before
 AI? Well, they have an opportunity to expand even further. This is what we call
-Full-stack Developer 2.0: One person who can work on product, design,
-engineering, and security.
+[Full-stack Developer 2.0](/blog/developers-2.0/): One person who can work on
+product, design, engineering, and security.
 
 ![Full-stack Developer 2.0](full-stack-developer-20.png)
 
@@ -183,12 +191,12 @@ fact, such people existed long before AI. Maybe you’ve heard about the
 [Indie Hackers >](https://www.indiehackers.com) community, which consists of
 people who build their product themselves, wearing all possible hats in the
 process. Some of them are very successful. Now, with the help of AI, more
-people can become “indie hackers," and it’s not just solopreneurs. We see the
+people can become “indie hackers,” and it’s not just solopreneurs. We see the
 same happening in the enterprise environment; we see it in our company.
 
 When we can write the code much faster, something else becomes a bottleneck,
 and for most teams it’s steps that humans need to take. Code reviews,
-approvals, deciding what needs to be built—it all can be significantly
+approvals, deciding what needs to be built: it all can be significantly
 optimized when one person owns a product or a feature from start to finish.
 We’re making a big bet on this, and the first results from our clients are
 overwhelmingly positive.
@@ -206,15 +214,20 @@ design skills.
 
 AI has changed the way we hire developers. We say YES to:
 
-- **New job requirements**—see the
+- **New job requirements**: see the
   [Full-stack Developer 2.0](#new-requirements-full-stack-developer-20) above.
-- **Discussing experience**—one of the best ways to learn more about the
+- **Discussing experience**: one of the best ways to learn more about the
   candidate.
-- **AI take-home challenges**—proved to be a very strong signal.
+- **AI take-home challenges**: proved to be a very strong signal.
 
 … and we say NO to:
 
-- **CVs**—there’s not much signal there, especially these days when they’re all
+- **CVs**: there’s not much signal there, especially these days when they’re all
   polished with AI.
-- **Live coding**—it’s not how developers work in real life.
-- **Algorithms**—maybe it makes sense for some, but not for us.
+- **Live coding**: it’s not how developers work in real life.
+- **Algorithms**: maybe it makes sense for some, but not for us.
+
+If you need developers who already work this way, ivelum
+[builds web and mobile products](/services/web-and-mobile-development/) with
+full-stack teams, and every team comes with a
+[free fractional CTO](/services/fractional-cto/).
