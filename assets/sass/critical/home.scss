@@ -516,10 +516,10 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
     h2 {
       // The band carries the spacing from the hero
       margin-top: 0;
-      // On phones the heading goes above the illustration, centred
+      // In one column the heading goes above the illustration, centred
       order: -1;
       text-align: center;
-      @include media-up(md) {
+      @include media-up(lg) {
         text-align: left;
       }
     }
@@ -527,7 +527,7 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
     // The invisible "#" after the heading would push the text off the centre
     .heading-link {
       position: absolute;
-      @include media-up(md) {
+      @include media-up(lg) {
         position: static;
       }
     }
@@ -545,11 +545,11 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
       }
     }
 
-    // On phones the heading and the copy are items of the row themselves, so
+    // In one column the heading and the copy are items of the row themselves, so
     // that the illustration can go between them
     &-body {
       display: contents;
-      @include media-up(md) {
+      @include media-up(lg) {
         display: block;
       }
     }
@@ -736,21 +736,21 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
       }
     }
 
-    // Not shown on phones
+    // Only beside the illustration
     &-lead {
       color: $primary-orange;
       display: none;
       font-size: 1.375rem;
       font-weight: $font-weight-semi-bold;
       line-height: 1.5;
-      @include media-up(md) {
+      @include media-up(lg) {
         display: block;
         margin-top: 2.5rem;
       }
     }
 
     &-text {
-      @include media-up(md) {
+      @include media-up(lg) {
         margin-top: 1.75rem;
       }
 
