@@ -98,22 +98,35 @@ Resources:
                 }
             }
             if (redirect) {
-                return redirectResponse(redirect.statusCode, redirect.location);
+                return redirectResponse(redirect.statusCode, absoluteLocation(request, redirect.location));
             }
 
             // One URL per page. These keep the query string (UTM tags etc.).
             // /about/index.html -> /about/ (the page is served as /about/)
             if (/\/index\.html$/.test(uri)) {
-                return redirectResponse(301, uri.replace(/index\.html$/, '') + queryString(request));
+                return redirectResponse(301, absoluteLocation(request, uri.replace(/index\.html$/, '') + queryString(request)));
             }
             // /about -> /about/ (S3 would answer with a temporary 302 instead).
             // Paths whose last segment has a dot are files and are left alone.
             var lastSegment = uri.substring(uri.lastIndexOf('/') + 1);
             if (lastSegment !== '' && lastSegment.indexOf('.') === -1) {
-                return redirectResponse(301, uri + '/' + queryString(request));
+                return redirectResponse(301, absoluteLocation(request, uri + '/' + queryString(request)));
             }
 
             return request;
+        }
+
+        // Local redirects always point at this site's own origin. A relative
+        // Location is unsafe here: for a request like //example.com/x the
+        // "add a trailing slash" rule would answer with //example.com/x/,
+        // which browsers read as another domain (an open redirect). The same
+        // goes for /\example.com/x, since browsers treat \ as /.
+        function absoluteLocation(request, location) {
+            if (/^https?:\/\//.test(location)) {
+                return location;
+            }
+            var host = request.headers.host ? request.headers.host.value : 'ivelum.com';
+            return 'https://' + host + location;
         }
 
         function redirectResponse(statusCode, location) {

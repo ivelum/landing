@@ -51,14 +51,14 @@
 
         <div class="article--follow">
           <div>Follow us:</div>
-          <a href="https://x.com/ivelum_dev" target="_blank">
+          <a href="{{ hugo.Data.company.organization.profiles.x }}" target="_blank">
             {{ partial "image.html" (dict
                  "Img" (resources.Get "img/ico-x-colored.svg")
                  "Alt" "X"
                  "Width" 17
                ) }}
           </a>
-          <a href="https://www.linkedin.com/company/ivelum/" target="_blank">
+          <a href="{{ hugo.Data.company.organization.profiles.linkedin }}" target="_blank">
             {{ partial "image.html" (dict
                  "Img" (resources.Get "img/ico-linkedin-colored.svg")
                  "Alt" "LinkedIn"

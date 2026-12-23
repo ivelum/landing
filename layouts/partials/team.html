@@ -1,0 +1,15 @@
+{{- /* The team list on the About page, from data/company.yaml. The photos
+       are resources of the About page. */ -}}
+{{- $page := . -}}
+<ul>
+{{- range hugo.Data.company.team }}
+<li>
+  {{ partial "image.html" (dict
+    "Img" ($page.Resources.Get .photo)
+    "Alt" .name
+    "Width" 698
+    "LazyLoading" true
+    ) }}
+<em><strong>{{ .name }}</strong>{{ .role }}</em></li>
+{{- end }}
+</ul>

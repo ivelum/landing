@@ -16,7 +16,7 @@
     {{ with $page.Resources.Get "img/ico-youtube.svg" }}
       <div class="youtube-latest--channel-link">
         <a
-          href="https://www.youtube.com/@ivelum"
+          href="{{ hugo.Data.company.organization.profiles.youtube }}"
           target="_blank"
           rel="noopener noreferrer"
         >
