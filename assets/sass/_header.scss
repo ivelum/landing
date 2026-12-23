@@ -164,7 +164,7 @@ $header-dropdown-left: calc(-1.75rem - 1px);
   // In the burger menu a tap anywhere on the row of a section opens it, so
   // the underline, which stands for a link, is only there on desktop.
   &--submenu &--menu-item::after {
-    @media screen and (max-width: 991.98px) {
+    @include media-down(lg) {
       content: none;
     }
   }
@@ -297,7 +297,7 @@ $header-dropdown-left: calc(-1.75rem - 1px);
   }
 
   &--submenu.is-open &--submenu-panel {
-    @media screen and (max-width: 991.98px) {
+    @include media-down(lg) {
       display: block;
     }
     @include media-up(lg) {

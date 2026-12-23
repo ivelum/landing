@@ -296,7 +296,7 @@
   }
 }
 
-@media screen and (max-width: 991.98px) {
+@include media-down(lg) {
   .header--submenu.is-open .header--submenu-panel.menu {
     display: none;
   }

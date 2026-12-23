@@ -38,6 +38,17 @@
   }
 }
 
+// The opposite of media-up: everything narrower than the breakpoint
+@mixin media-down($name, $mq-breakpoints: $grid-breakpoints) {
+  @if map-has-key($mq-breakpoints, $name) {
+    $name: map-get($mq-breakpoints, $name);
+  }
+  // 0.02px less, so that the two never apply at the same width
+  @media screen and (max-width: #{$name - 0.02px}) {
+    @content;
+  }
+}
+
 @function col($count, $gap: 0px) {
   @return calc((100% - #{$gap} * #{$count - 1}) / #{$count});
 }
