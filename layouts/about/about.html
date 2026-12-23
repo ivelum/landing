@@ -28,7 +28,7 @@
         "Text" "Meet the team"
       ) }}
       <div class="about--team">
-        {{- (.GetPage "team").Content }}
+        {{- partial "team.html" . }}
       </div>
     </div>
     <div class="about--team-slider-wrapper">
