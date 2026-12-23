@@ -14,7 +14,7 @@ This is a story of how hiring evolved in our company with the rise of AI. It
 begins in 2024. Back then, there was a pause in our hiring for several months.
 When we resumed it and opened new positions, the landscape had already changed.
 AI was rapidly gaining traction, and we were wondering what it means for hiring
-software developers—what do we need to change?
+software developers. What do we need to change?
 
 For context, here’s how our hiring pipeline looked before AI:
 
@@ -62,7 +62,7 @@ interviews and the take-home task.
 With this one, we were lucky, because we didn’t have to change anything. We
 stopped relying on CVs many years ago because we thought there was not much
 signal there. We’ve seen some very talented engineers whose CVs were, quite
-frankly, not impressive, and the opposite—a very nice-looking CV, but the
+frankly, not impressive, and the opposite: a very nice-looking CV, but the
 candidate was mediocre, at best.
 
 Today, the developer job market has changed. Sometimes, people spend months
@@ -196,7 +196,7 @@ same happening in the enterprise environment; we see it in our company.
 
 When we can write the code much faster, something else becomes a bottleneck,
 and for most teams it’s steps that humans need to take. Code reviews,
-approvals, deciding what needs to be built—it all can be significantly
+approvals, deciding what needs to be built: it all can be significantly
 optimized when one person owns a product or a feature from start to finish.
 We’re making a big bet on this, and the first results from our clients are
 overwhelmingly positive.
@@ -214,18 +214,18 @@ design skills.
 
 AI has changed the way we hire developers. We say YES to:
 
-- **New job requirements**—see the
+- **New job requirements**: see the
   [Full-stack Developer 2.0](#new-requirements-full-stack-developer-20) above.
-- **Discussing experience**—one of the best ways to learn more about the
+- **Discussing experience**: one of the best ways to learn more about the
   candidate.
-- **AI take-home challenges**—proved to be a very strong signal.
+- **AI take-home challenges**: proved to be a very strong signal.
 
 … and we say NO to:
 
-- **CVs**—there’s not much signal there, especially these days when they’re all
+- **CVs**: there’s not much signal there, especially these days when they’re all
   polished with AI.
-- **Live coding**—it’s not how developers work in real life.
-- **Algorithms**—maybe it makes sense for some, but not for us.
+- **Live coding**: it’s not how developers work in real life.
+- **Algorithms**: maybe it makes sense for some, but not for us.
 
 If you need developers who already work this way, ivelum
 [builds web and mobile products](/services/web-and-mobile-development/) with
