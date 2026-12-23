@@ -199,8 +199,9 @@ Hiring dedicated backend or frontend developers is easier, and it matters.
 However, if interactions between the backend and frontend happen regularly,
 and most tasks require working on both parts – then maybe consider hiring at
 least some full-stack developers. Hiring would be more difficult, but it's
-certainly doable. I know it first-hand since we've been hiring full-stack
-developers at ivelum for years. If you don't take it from me, take it from
+certainly doable. I know it first-hand since we've been
+[hiring full-stack developers](/blog/hiring-developers-before-and-after-ai/)
+at ivelum for years. If you don't take it from me, take it from
 Google, Meta, Netflix, and others. High-qualified full-stack developers do
 exist, and it is possible to find them.
 
