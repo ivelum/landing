@@ -133,14 +133,16 @@ modern coding model. But making it actually good, understanding how it works
 internally, and being able to explain all the tradeoffs is another story. Very
 few people could do it well, and when they did, it was a strong signal for us.
 
-This was the first code review challenge that actually worked in our company.
-Even in the AI era, we expect developers to be fully responsible for the code
-they produced and understand the internals. However, not too many developers
-can do it well. Historically, most of them were never good at code reviews,
-preferring to write the code themselves rather than looking at someone else’s
-code. But for a developer role at ivelum, it’s paramount. If the candidate
-doesn’t understand the code their AI agent produced, they’re not fit for this
-role.
+## Code review challenge that actually worked
+
+This AI-based assignment was the first code review challenge that actually
+worked in our company. Even in the AI era, we expect developers to be fully
+responsible for the code they produced and understand the internals. However,
+not too many developers can do it well. Historically, most of them were never
+good at code reviews, preferring to write the code themselves rather than
+looking at someone else’s code. But for a developer role at ivelum, it’s
+paramount. If the candidate doesn’t understand the code their AI agent produced,
+they’re not fit for this role.
 
 We tried code review challenges in the past, asking candidates to review the
 code we provided, but it never worked well. To do a quality code review, the
@@ -194,18 +196,29 @@ optimized when one person owns a product or a feature from start to finish.
 We’re making a big bet on this, and the first results from our clients are
 overwhelmingly positive.
 
-Unfortunately, we cannot rely solely on hiring to find such people, at least
-not today. Such a role is very new on the job market, and the right candidates
-are extremely rare. So we have to complement hiring with our internal training.
-We let developers work on our own startups, letting them make product decisions,
-come up with the designs, and handle everything related to building a feature.
-We provide them with coaching and feedback; for example, we have a professional
-designer who works exclusively with developers, helping them strengthen their
-design skills.
+## Hiring followed by training
+
+We cannot rely solely on hiring to find great candidates for this role, at
+least not today. Similar positions have already started to appear on the job
+market, but they are still very new, and ideal candidates who indeed check all
+the boxes are extremely rare.
+
+So we have to complement hiring with our internal training. We find people who
+are very motivated and as close to our perfect candidate as reasonably possible,
+and then help them develop the skills that need improvement. They can only
+achieve this through practice, so we let them work on our internal startups
+and own features from start to finish. They do competitor research, make
+product decisions, come up with the designs, build it, own quality and
+security, and handle user feedback. We provide them with coaching and
+constantly evaluate the quality of their work. For example, we have
+a professional designer who works exclusively with developers, helping them
+strengthen their design skills.
+
 
 ## Bottom line
 
-AI has changed the way we hire developers. We say YES to:
+While our hiring pipeline looks the same on the surface, AI has actually
+changed the way we hire developers. We say YES to:
 
 - **New job requirements**: see the
   [Full-stack Developer 2.0](#new-requirements-full-stack-developer-20) above.
@@ -219,3 +232,14 @@ AI has changed the way we hire developers. We say YES to:
   polished with AI.
 - **Live coding**: it’s not how developers work in real life.
 - **Algorithms**: maybe it makes sense for some, but not for us.
+
+It doesn't mean that everyone should do the same. Despite all the improvements
+we made and the abundance of candidates on today's job market, hiring for our
+Full-stack Developer 2.0 role remains difficult because the bar is really high.
+If you need to fill up developer positions in your company quickly, you may want
+to stick to more traditional job descriptions, like separate roles for product
+managers, designers, and developers.
+
+Alternatively, if you need such a superhero for your project who can do it
+all, and you need it today, we have some very talented folks available. Feel
+free to [reach out](/contact/) 🙂
