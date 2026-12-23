@@ -1,9 +1,13 @@
 {{- $text := .Text -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $host := lower $url.Hostname -}}
+{{- $internalHosts := slice "" "ivelum.com" "www.ivelum.com" (lower (urls.Parse site.BaseURL).Hostname) -}}
+{{- $external := and (in (slice "" "http" "https") $url.Scheme) (not (in $internalHosts $host)) -}}
 {{- $arrow := strings.HasSuffix (string $text) "&gt;" -}}
 {{- if $arrow -}}
   {{- $text = replaceRE `\s*&gt;$` "" $text | safeHTML -}}
 {{- end -}}
-<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $arrow }} target="_blank" rel="noopener" class="link-arrow"{{ end }}>
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if or $external $arrow }} target="_blank" rel="noopener"{{ end }}{{ if $arrow }} class="link-arrow"{{ end }}>
   {{- with $text }}{{ . }}{{ end -}}
   {{- if $arrow }}&#8288;{{ end -}}
 </a>
