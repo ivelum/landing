@@ -6,10 +6,12 @@
 $eq-width: 758;
 $eq-duration: 5.9s;
 
-// The "Who we are" illustration: 583px wide in the design. From $visual-wide
-// up its labels fit in the desktop arrangement; below that they take the phone one.
+// The "Who we are" illustration: 583px wide in the design. In one column it is
+// shown at 85% of that on a 375 screen, where the content is 335px wide, and
+// grows with the screen up to its full size.
 $visual-width: 583;
-$visual-wide: 480px;
+$visual-column: 335;
+$visual-column-scale: 0.85;
 
 // A moment of the loop, in seconds, as a keyframe percentage
 @function eq-at($seconds) {
@@ -491,11 +493,15 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
   // skill cards in a row below.
   &--who-we-are {
     background-color: $background-darker;
+    // In one column the clear sides of the picture and the sparkle canvas are
+    // wider than a phone
+    overflow: hidden;
     padding-block: 3.5rem;
     @include media-up(md) {
       padding-block: 4.5rem;
     }
     @include media-up(lg) {
+      overflow: visible;
       padding-block: 6.25rem;
     }
 
@@ -517,50 +523,70 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
       }
     }
 
-    // The labels and the lines are laid out against the width of this box, so
-    // it is a container of its own. hero-corona.js places its sparkle canvas
-    // inside it, at z-index 0.
+    // In one column: the logo, the character and the labels, one under the
+    // other. Beside the copy the labels, the lines and the logo are laid out
+    // against the width of this box, so it is a container of its own.
+    // hero-corona.js places its sparkle canvas inside it, at z-index 0.
     &-visual {
+      align-items: center;
       container-type: inline-size;
-      // Keeps the margins of the figure inside
-      display: flow-root;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
       justify-self: center;
       max-width: #{$visual-width}px;
       position: relative;
       width: 100%;
+      @include media-up(lg) {
+        display: block;
+      }
     }
 
-    // The character with its lines and labels. While the block is one column,
-    // the logo stands above the head: the figure moves down to leave a 14px gap
-    // under the logo at 375. The two margins cancel out, so the box keeps its
-    // height; the figure fills the room the logo has left. No z-index here: the
-    // sparkle canvas has to stay between the background and the image.
+    // The character with its lines. In one column the box is only as large as
+    // the character itself, 302x270 at 375, and the clear margins of the picture
+    // hang out of it. No z-index here: the sparkle canvas has to stay between
+    // the background and the image.
     &-figure {
-      $shift: percentage(math.div(86.5, $visual-width));
-      margin-bottom: -$shift;
-      margin-top: $shift;
+      aspect-ratio: math.div(302, 270);
+      max-width: #{math.div(302, $visual-column-scale)}px;
+      // Or the box would stretch to the height of the picture
+      min-height: 0;
       position: relative;
+      width: percentage(math.div(302, $visual-column));
       @include media-up(lg) {
-        margin-block: 0;
+        aspect-ratio: auto;
+        max-width: none;
+        width: auto;
       }
     }
 
     &-image {
       display: block;
       height: auto;
+      left: percentage(math.div(-97.75, 302));
+      max-width: none;
       // Above the sparkle canvas
       position: relative;
-      width: 100%;
+      width: percentage(math.div($visual-width * $visual-column-scale, 302));
       z-index: 1;
+      @include media-up(lg) {
+        left: 0;
+        width: 100%;
+      }
     }
 
+    // Only beside the copy, where the labels are around the character
     &-lines {
+      display: none;
       height: 100%;
       left: 0;
       position: absolute;
       top: 0;
       width: 100%;
       z-index: 2;
+      @include media-up(lg) {
+        display: block;
+      }
 
       path {
         opacity: 0.9;
@@ -569,79 +595,48 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
         stroke-width: 1.5px;
         vector-effect: non-scaling-stroke;
       }
+    }
 
-      &.is-narrow path {
-        stroke-width: 1.2px;
-      }
-
-      &.is-wide {
-        display: none;
-        @container (min-width: #{$visual-wide}) {
-          display: block;
-        }
-      }
-
-      &.is-narrow {
-        @container (min-width: #{$visual-wide}) {
-          display: none;
-        }
+    // Two rows of two in one column: three labels never fit this width.
+    &-labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      max-width: 300px;
+      @include media-up(lg) {
+        display: contents;
       }
     }
 
-    // Each label is pinned by the middle of the edge its line runs under, so
-    // the two stay together at any width. Its sizes are in em: 12px text in a
-    // 28px pill in the full-size design, 10px in 23px at the smallest.
+    // Beside the copy each label is pinned by the middle of the edge its line
+    // runs under, so the two stay together at any width. Its sizes are in em:
+    // 12px text in a 28px pill in the full-size design and in one column, 10px
+    // in 23px at the smallest.
     &-label {
       align-items: center;
       background-color: var(--label-color);
       border-radius: 2em;
       color: $white;
       display: flex;
-      // In px, like the illustration, so that the two scale together. The first
-      // value is for browsers without container query units.
-      font-size: 10px;
-      font-size: clamp(10px, #{math.div(12, $visual-width) * 100cqw}, 12px);
+      font-size: 12px;
       font-weight: $font-weight-bold;
       gap: 0.5em;
       height: calc(28em / 12);
       letter-spacing: 0.06em;
       line-height: 1;
       padding-inline: 1em;
-      position: absolute;
-      transform: translateY(-50%);
+      position: relative;
       white-space: nowrap;
       z-index: 3;
+      @include media-up(lg) {
+        // In px, like the illustration, so that the two scale together. The
+        // first value is for browsers without container query units.
+        font-size: 10px;
+        font-size: clamp(10px, #{math.div(12, $visual-width) * 100cqw}, 12px);
+        position: absolute;
+        transform: translateY(-50%);
 
-      img {
-        display: block;
-        flex-shrink: 0;
-        height: calc(14em / 12);
-        width: calc(14em / 12);
-      }
-
-      // On phones: at the edges of the screen, level with the head, and below
-      // the sleeves
-      &.is-product {
-        right: percentage(math.div(335 - 93.67, 335));
-        top: percentage(math.div(40, 233.87));
-      }
-
-      &.is-design {
-        left: percentage(math.div(254.33, 335));
-        top: percentage(math.div(40, 233.87));
-      }
-
-      &.is-engineering {
-        right: percentage(math.div(335 - 116.67, 335));
-        top: percentage(math.div(176, 233.87));
-      }
-
-      &.is-security {
-        left: percentage(math.div(242.33, 335));
-        top: percentage(math.div(176, 233.87));
-      }
-
-      @container (min-width: #{$visual-wide}) {
         &.is-product,
         &.is-engineering {
           right: percentage(math.div(583 - 142, 583));
@@ -661,6 +656,13 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
         &.is-security {
           top: percentage(math.div(276, 407));
         }
+      }
+
+      img {
+        display: block;
+        flex-shrink: 0;
+        height: calc(14em / 12);
+        width: calc(14em / 12);
       }
     }
 
@@ -683,17 +685,19 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
       }
     }
 
-    // At the very top while the block is one column, 10px under the circle in
-    // the full-size design
+    // On top in one column, 280px wide at 375; beside the copy, 10px under the
+    // circle in the full-size design
     &-logo {
       height: auto;
-      left: percentage(math.div(141, 583));
-      position: absolute;
-      top: 0;
-      width: percentage(math.div(300, 583));
+      max-width: #{math.div(280, $visual-column-scale)}px;
+      width: percentage(math.div(280, $visual-column));
       z-index: 2;
       @include media-up(lg) {
+        left: percentage(math.div(141, 583));
+        max-width: none;
+        position: absolute;
         top: percentage(math.div(328, 407));
+        width: percentage(math.div(300, 583));
       }
     }
 
