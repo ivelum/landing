@@ -1,3 +1,5 @@
+{{- $org := hugo.Data.company.organization -}}
+{{- $cto := index (where hugo.Data.company.team "role" "CTO") 0 -}}
 <div class="footer footer--default{{ if .Hug }} footer--hug{{ end }}">
   <div class="container">
     <h2 id="talk">
@@ -6,9 +8,9 @@
     <div class="footer--grid">
       <div class="footer--contact">
         {{ partial "author-card.html" (dict
-          "Avatar" (resources.Get "img/avatars/denis-stebunov.png")
-          "Name" "Denis Stebunov"
-          "Position" "CTO at ivelum"
+          "Avatar" (resources.Get (printf "img/avatars/%s.png" (urlize $cto.name)))
+          "Name" $cto.name
+          "Position" (printf "%s at %s" $cto.role site.Title)
           "Class" "footer--contact-cto"
         ) }}
         <p>
@@ -17,7 +19,7 @@
         </p>
         <div class="footer--contact-form">
           <a
-            href="https://calendly.com/ivelum/consultation"
+            href="{{ $org.bookingURL }}"
             data-contact-open="book"
             class="btn"
           >
@@ -28,29 +30,29 @@
             Book a call
           </a>
           <span class="footer--contact-or">or</span>
-          <a href="mailto:info@ivelum.com" class="footer--contact-mail">
+          <a href="mailto:{{ $org.email }}" class="footer--contact-mail">
             {{
               (resources.Get "img/ico-mail.svg").Content
               | strings.TrimSpace | safeHTML
             }}
-            info@ivelum.com
+            {{ $org.email }}
           </a>
         </div>
       </div>
       <div class="footer--offices">
+        {{- /* Offices come from the contact page, like the schema.org addresses. */}}
+        {{- with site.GetPage "/contact" }}
+          {{- range sort (where .Pages "Params.category" "address") "File.Path" }}
         <div class="footer--offices-item">
-          <div class="footer--offices-title">San Francisco Bay Area</div>
-          <a href="tel:+19548429121" class="link-white">+1 954 842 9121</a><br/>
-          624 Canoe Court, Redwood City, CA 94065, United States
+          <div class="footer--offices-title">{{ .Params.footerTitle | default .Title }}</div>
+          <a {{ printf "href=%q" (printf "tel:%s" (replace .Params.phone " " "")) | safeHTMLAttr }} class="link-white">{{ .Params.phone | safeHTML }}</a><br/>
+          {{ .Params.address }}
         </div>
-        <div class="footer--offices-item">
-          <div class="footer--offices-title">Lithuania</div>
-          <a href="tel:+37067527718" class="link-white">+370 675 27718</a><br/>
-          21 Upės g., Vilnius LT-08128, Lithuania
-        </div>
+          {{- end }}
+        {{- end }}
         <div class="footer--copyright">
-          © ivelum 2003 – {{ dateFormat "2006" now }}
-          <a href="/privacy/" class="link-light">Privacy policy</a>
+          © {{ site.Title }} {{ $org.foundingDate }} – {{ dateFormat "2006" now }}
+          <a href="{{ (site.GetPage "/privacy").RelPermalink }}" class="link-light">Privacy policy</a>
         </div>
       </div>
     </div>

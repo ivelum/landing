@@ -19,10 +19,10 @@
 
     document.addEventListener('click', (event) => {
       const link = event.target.closest?.('a');
-      if (link?.href === 'https://calendly.com/ivelum/consultation') {
+      if (link?.href === {{ hugo.Data.company.organization.bookingURL }}) {
         posthog.capture('consultation_booking_started');
       }
-      if (link?.href === 'mailto:info@ivelum.com') {
+      if (link?.href === {{ printf "mailto:%s" hugo.Data.company.organization.email }}) {
         posthog.capture('sales_email_started');
       }
     });

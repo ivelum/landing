@@ -31,5 +31,11 @@
         {{- end }}
       </div>
     </div>
+    {{- $org := hugo.Data.company.organization }}
+    <div class="footer--bottom">
+      <a class="footer--menu-item" href="{{ $org.bookingURL }}" target="_blank" rel="noopener">Book a call</a>
+      <span>© {{ site.Title }} {{ $org.foundingDate }} – {{ dateFormat "2006" now }}</span>
+      <a class="footer--menu-item" href="{{ (site.GetPage "/privacy").RelPermalink }}">Privacy policy</a>
+    </div>
   </nav>
 </div>
