@@ -96,7 +96,7 @@
     display: block;
     margin: 0 auto;
 
-    @media (max-width: map-get($grid-breakpoints, md)) {
+    @include media-down(md) {
       max-width: 100%;
       height: auto;
     }

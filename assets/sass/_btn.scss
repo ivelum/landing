@@ -33,6 +33,9 @@
 
   &-small {
     padding: 0.875rem 2.25rem 0.875rem;
+    // Not a breakpoint: only on the narrowest phones a long label, which never
+    // wraps, does not fit with the regular padding. At `sm` the button would
+    // stretch to full width on every phone.
     @media (max-width: 370px) {
       padding-inline: 1rem;
       min-width: 100%;
