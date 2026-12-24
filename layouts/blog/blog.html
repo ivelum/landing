@@ -48,26 +48,12 @@
                   {{ .Description }}
                 </div>
                 <div class="blog--item-footer">
-                  <div class="blog--item-meta">
-                    <div class="blog--item-author">
-                      {{- $avatar := resources.Get (printf "img/avatars/%s.png" (urlize .Params.author)) }}
-                      {{ partial "image.html" (dict
-                        "Img" $avatar
-                        "Class" "blog--item-userpic"
-                        "Alt" .Params.author
-                        "Width" 24
-                      ) }}
-                      {{ .Params.author }}
-                    </div>
-                    <div class="blog--item-date">
-                      {{ time.Format ":date_long" .Date }}
-                    </div>
+                  <div class="blog--item-date">
+                    {{ time.Format ":date_long" .Date }}
                   </div>
-                  <div class="blog--item-link">
-                    <a href="{{ .RelPermalink }}">
-                      Read full article
-                    </a>
-                  </div>
+                  <a href="{{ .RelPermalink }}" aria-label="{{ .Title }} · {{ .ReadingTime }} min read">
+                    Read the post
+                  </a>
                 </div>
               </div>
             </div>

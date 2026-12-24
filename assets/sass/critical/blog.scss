@@ -135,63 +135,16 @@
   }
 
   &--item-footer {
-    align-items: flex-start;
-    margin-top: 1rem;
     display: flex;
-    flex-direction: column;
-    gap: .5rem;
-    white-space: nowrap;
-    @include media-up(sm) {
-      align-items: center;
-      flex-direction: row;
-      justify-content: space-between;
-    }
-    // Two narrow columns: the link goes below the author and the date
-    @include media-up(md) {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-    @include media-up(lg) {
-      align-items: center;
-      flex-direction: row;
-    }
-  }
-
-  &--item-meta {
-    display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     font-size: .875em;
-    @include media-up(sm) {
-      flex-direction: row;
-      gap: 1rem;
-    }
-    @include media-up(xl) {
-      gap: 1.5rem;
-    }
-  }
-
-  &--item-author {
-    display: flex;
-    font-weight: $font-weight-semi-bold;
-    align-items: center;
     gap: .5rem;
-  }
-
-  &--item-userpic {
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 1rem;
+    justify-content: space-between;
+    margin-top: 1rem;
+    white-space: nowrap;
   }
 
   &--item-date {
     color: $font-color-gray;
-  }
-
-  &--item-link {
-    @include media-up(xl) {
-      // Keeps the text shorter than the 283.5px cover, so that no white strip
-      // shows below it
-      line-height: 1.75;
-    }
   }
 }
