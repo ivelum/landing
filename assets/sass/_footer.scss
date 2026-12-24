@@ -131,59 +131,41 @@
   }
 
   &--menu {
-    align-items: flex-start;
-    display: flex;
-    flex-direction: column;
-    font-size: $font-size-smaller;
+    display: grid;
+    gap: 1.5rem 1.25rem;
+    // The second column never gets narrower than its longest item
+    grid-template-columns: minmax(0, 2fr) minmax(max-content, 1fr);
+    width: 100%;
     @include media-up(md) {
-      flex-direction: row;
-      gap: 1rem;
+      display: flex;
+      gap: 2rem;
+      white-space: nowrap;
+      width: auto;
     }
     @include media-up(lg) {
-      font-size: $font-size-default;
-      gap: 2rem;
-    }
-  }
-
-  &--menu-item {
-    padding: 0.125rem 0;
-    position: relative;
-    @include media-up(md) {
-      padding: 0;
-    }
-
-    &::after {
-      @include transition(transform 0.4s cubic-bezier(0, 0.5, 0.5, 1));
-      background-color: $font-color-dark;
-      bottom: 0.5rem;
-      content: '';
-      height: 1px;
-      left: 0;
-      position: absolute;
-      right: 0;
-      transform-origin: left center;
-      transform: scaleX(0);
-      @include media-up(md) {
-        bottom: 0.25rem;
-      }
-    }
-
-    &:hover,
-    &.is-active {
-      color: $font-color-dark;
-
-      &::after {
-        transform: none;
-      }
+      gap: 4rem;
     }
   }
 
   &--submenu {
-    display: flex;
-    flex-direction: column;
-
     &-title {
       color: $font-color-dark;
+      display: block;
+      font-size: $font-size-smaller;
+      font-weight: $font-weight-semi-bold;
+      line-height: 2rem;
+      @include media-up(lg) {
+        font-size: $font-size-default;
+      }
+
+      // Company has no page of its own, so its title is not a link
+      &[href] {
+        color: $primary-violet;
+
+        &:hover {
+          color: $font-color-dark;
+        }
+      }
     }
 
     &-items {
@@ -193,13 +175,6 @@
 
     &-item {
       font-size: $font-size-smaller;
-      &:before {
-        content: '–';
-        margin: 0 0.5rem 0 0;
-        @include media-up(md) {
-          content: unset;
-        }
-      }
 
       &:hover,
       &.is-active {

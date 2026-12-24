@@ -27,7 +27,13 @@
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    @include media-up(md) {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     @include media-up(lg) {
+      display: flex;
       gap: 3rem;
     }
     @include media-up(xl) {
@@ -37,13 +43,11 @@
 
   &--item {
     border: 1px solid $border-color-default;
-    border-bottom: 0;
-    border-left: 0;
     border-radius: $border-radius-default;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    @include media-up(md) {
+    @include media-up(lg) {
       flex-direction: row;
     }
   }
@@ -53,14 +57,11 @@
     flex-shrink: 0;
     height: auto;
     width: 100%;
-    @include media-up(md) {
-      width: 320px;
-    }
     @include media-up(lg) {
       width: 450px;
     }
     @include media-up(xl) {
-      width: 515px;
+      width: 540px;
     }
 
     &:hover {
@@ -72,13 +73,11 @@
     display: flex;
     font-size: $font-size-default;
     flex-direction: column;
+    flex-grow: 1;
     padding: 1.25rem;
     width: 100%;
-    @include media-up(lg) {
-      padding: 2rem;
-    }
     @include media-up(xl) {
-      padding: 2.5rem;
+      padding: 2rem;
     }
   }
 
@@ -87,7 +86,7 @@
     font-size: 1.125rem;
     font-weight: $font-weight-semi-bold;
     line-height: 1.6;
-    @include media-up(lg) {
+    @include media-up(xl) {
       font-size: 1.5rem;
       line-height: 1.5;
     }
@@ -97,10 +96,12 @@
     font-size: .875em;
     line-height: 1.75;
     margin-top: 0.5rem;
-    @include media-up(lg) {
+    @include media-up(md) {
+      margin-bottom: auto;
+    }
+    @include media-up(xl) {
       font-size: $font-size-default;
       margin-top: 1rem;
-      margin-bottom: auto;
     }
   }
 
@@ -110,13 +111,20 @@
     display: flex;
     flex-direction: column;
     gap: .5rem;
+    white-space: nowrap;
     @include media-up(sm) {
       align-items: center;
       flex-direction: row;
       justify-content: space-between;
     }
+    // Two narrow columns: the link goes below the author and the date
+    @include media-up(md) {
+      align-items: flex-start;
+      flex-direction: column;
+    }
     @include media-up(lg) {
-      margin-top: 1.5rem;
+      align-items: center;
+      flex-direction: row;
     }
   }
 
@@ -148,5 +156,13 @@
 
   &--item-date {
     color: $font-color-gray;
+  }
+
+  &--item-link {
+    @include media-up(xl) {
+      // Keeps the text shorter than the 283.5px cover, so that no white strip
+      // shows below it
+      line-height: 1.75;
+    }
   }
 }
