@@ -27,12 +27,7 @@
       <img src="{{ $icon.RelPermalink }}" width="40" height="40" alt="" loading="lazy">
       <div>
         <div class="menu-mobile--promo-title">{{ .title }}</div>
-        <a
-          class="menu-mobile--promo-link"
-          href="{{ .link }}"
-          {{- with .mode }} data-contact-open="{{ . }}"{{ end }}
-          {{- with .variant }} data-contact-variant="{{ . }}"{{ end }}
-        >
+        <a class="menu-mobile--promo-link" href="{{ .link }}">
           {{- .button }}
           {{ (resources.Get "img/ico-arrow-right.svg").Content | strings.TrimSpace | safeHTML }}
         </a>

@@ -34,10 +34,7 @@ groups:
         text: Cut your cloud bill by 50%+ without hurting uptime
         icon: cloud-cost.svg
 
-# The advertising slot. Remove the whole block to hide it. The button opens the
-# same popup as the buttons on the pages: see `mode` and `variant` in
-# layouts/shortcodes/contact-button.html. `link` is the fallback without
-# JavaScript; leave only `link` to make it an ordinary link.
+# The advertising slot. Remove the whole block to hide it.
 promo:
   label: Special offer
   title: 'Startup discount: 20% off your MVP'
@@ -45,6 +42,4 @@ promo:
   icon: gift.svg
   mobileIcon: gift-small.svg
   button: Claim your discount
-  link: /contact/
-  mode: form
-  variant: startup-discount
+  link: /services/mvp-development/
