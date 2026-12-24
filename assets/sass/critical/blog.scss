@@ -1,4 +1,5 @@
 @import './base';
+@import '../tooltip';
 @import '../youtube';
 
 .blog {
@@ -20,6 +21,34 @@
     }
     @include media-up(xl) {
       margin-top: 6rem;
+    }
+  }
+
+  &--heading {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    @include media-up(lg) {
+      margin-bottom: 3rem;
+    }
+    @include media-up(xl) {
+      margin-bottom: 3.75rem;
+    }
+
+    h1 {
+      margin-bottom: 0;
+    }
+
+    .tooltip {
+      margin-left: auto;
+    }
+
+    .tooltip--card {
+      left: auto;
+      right: 0;
     }
   }
 

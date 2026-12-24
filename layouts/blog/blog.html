@@ -21,7 +21,10 @@
         "Title" "The latest videos"
       ) }}
       <div class="blog--wrapper">
-        <h1>Blog</h1>
+        <div class="blog--heading">
+          <h1>Blog</h1>
+          {{ partial "ai-free-badge.html" . }}
+        </div>
         <div class="blog--list">
           {{- range $posts }}
             <div class="blog--item">

@@ -1,6 +1,3 @@
-// Tooltips (see tooltip.html): on hover with a mouse, on focus from the
-// keyboard, on tap where there is no hover.
-
 const mediaHover = window.matchMedia('(hover: hover)');
 
 document.querySelectorAll('.tooltip').forEach((root) => {

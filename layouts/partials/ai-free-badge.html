@@ -1,12 +1,10 @@
-{{- /* A pill button that explains itself in a tooltip.
-       Parameters: ID (unique on the page), Label, Text. */ -}}
 <div class="tooltip">
-  <button class="tooltip--trigger" type="button" aria-describedby="{{ .ID }}">
-    {{ .Label }}
+  <button class="tooltip--trigger" type="button" aria-describedby="ai-free-tooltip">
+    100% AI free
     {{ (resources.Get "img/ico-info.svg").Content | strings.TrimSpace | safeHTML }}
   </button>
   <div class="tooltip--popup">
-    <div class="tooltip--card" id="{{ .ID }}" role="tooltip">{{ .Text }}</div>
+    <div class="tooltip--card" id="ai-free-tooltip" role="tooltip">We're huge fans of AI, with one notable exception: posts written for humans. All writing here is 100% human.</div>
     <div class="tooltip--arrow">
       {{- (resources.Get "img/tooltip-arrow.svg").Content | strings.TrimSpace | safeHTML -}}
     </div>
