@@ -1,80 +1,69 @@
 .blog-navigation {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid $border-color-default;
   margin-top: 3rem;
   @include media-up(md) {
-    flex-direction: row;
     margin-top: 4rem;
   }
   @include media-up(xl) {
     margin-top: 5rem;
   }
 
-  &--item {
-    align-items: flex-start;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 1rem;
-    padding: 1.5rem;
+  h2 {
+    color: $primary-violet;
+    margin-bottom: 2rem;
+  }
+
+  &--list {
+    display: grid;
+    gap: 1.5rem;
     @include media-up(md) {
-      padding: 2rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    @include media-up(xl) {
-      padding: 3rem;
+  }
+
+  &--item {
+    color: $font-color-dark;
+    display: grid;
+    gap: 0.5rem 1rem;
+    grid-template-columns: 32% 1fr;
+    grid-template-rows: auto 1fr;
+    @include media-up(md) {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr auto;
     }
 
-    &:nth-child(2) {
-      border-top: 1px solid $border-color-default;
+    picture {
+      grid-row: span 2;
       @include media-up(md) {
-        border-top: unset;
-        border-left: 1px solid $border-color-default;
+        grid-row: auto;
+        margin-bottom: 0.5rem;
       }
     }
-  }
 
-  &--link-prev,
-  &--link-next {
-    svg {
-      @include transition(transform 0.25s);
-      margin-top: -3px; // fix position
+    img {
+      border-radius: $border-radius-default;
+      display: block;
+      height: auto;
+      width: 100%;
     }
-  }
-
-  &--item:nth-child(2) &--link-next {
-    @include media-up(md) {
-      margin-left: auto;
-    }
-  }
-
-  &--link-prev:hover svg {
-    transform: translateX(-4px);
-  }
-
-  &--link-next:hover svg {
-    transform: translateX(4px);
-  }
-
-  &--content {
-    align-items: flex-start;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  &--title {
-    color: $font-color-dark;
-    font-size: 1.25rem;
-    line-height: 1.5;
 
     &:hover {
       color: $primary-violet;
     }
   }
 
-  &--description {
-    font-size: .875rem;
+  &--title {
+    font-weight: $font-weight-semi-bold;
+    line-height: 1.5;
+    @include media-up(md) {
+      font-size: 1.125rem;
+    }
+    @include media-up(xl) {
+      font-size: 1.25rem;
+    }
+  }
+
+  &--time {
     color: $font-color-default;
+    font-size: .875rem;
   }
 }

@@ -1,42 +1,26 @@
-{{- $pages := .CurrentSection.Pages }}
+{{- $pages := .CurrentSection.RegularPages }}
 {{- if hugo.IsProduction }}
   {{- $pages = where $pages "Params.sitemap.disable" "ne" true }}
 {{- end }}
-{{- $prev := index (where $pages.ByDate.Reverse "Date" "lt" .Date) 0 }}
-{{- $next := index (where $pages.ByDate "Date" "gt" .Date) 0 }}
-<div class="container">
-  <div class="blog-navigation">
-    {{ with $prev }}
-      <div class="blog-navigation--item">
-        <a href="{{ .RelPermalink }}" class="blog-navigation--link-prev">
-          {{(resources.Get "img/ico-arrow-left.svg").Content | strings.TrimSpace | safeHTML}}
-          Read previous
+{{- with first 3 (where $pages.ByDate.Reverse "RelPermalink" "ne" .RelPermalink) }}
+  <section class="container blog-navigation" aria-labelledby="keep-reading">
+    <h2 id="keep-reading">Keep reading</h2>
+    <div class="blog-navigation--list">
+      {{- range . }}
+        <a href="{{ .RelPermalink }}" class="blog-navigation--item">
+          {{- $page := . }}
+          {{- with .Params.thumbnail }}
+            {{ partial "image.html" (dict
+              "Img" ($page.Resources.Get .)
+              "Alt" ""
+              "Width" 420
+              "LazyLoading" true
+            ) }}
+          {{- end }}
+          <span class="blog-navigation--title">{{ .Title }}</span>
+          <span class="blog-navigation--time">{{ .ReadingTime }} min read</span>
         </a>
-        <div class="blog-navigation--content">
-          <a href="{{ .RelPermalink }}" class="blog-navigation--title">
-            {{ .Title }}
-          </a>
-          <div class="blog-navigation--description">
-            {{ .Description }}
-          </div>
-        </div>
-      </div>
-    {{ end }}
-    {{ with $next }}
-      <div class="blog-navigation--item">
-        <a href="{{ .RelPermalink }}" class="blog-navigation--link-next">
-          Read next
-          {{(resources.Get "img/ico-arrow-right.svg").Content | strings.TrimSpace | safeHTML}}
-        </a>
-        <div class="blog-navigation--content">
-          <a href="{{ .RelPermalink }}" class="blog-navigation--title">
-            {{ .Title }}
-          </a>
-          <div class="blog-navigation--description">
-            {{ .Description }}
-          </div>
-        </div>
-      </div>
-    {{ end }}
-  </div>
-</div>
+      {{- end }}
+    </div>
+  </section>
+{{- end }}
