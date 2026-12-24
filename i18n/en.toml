@@ -1,3 +1,6 @@
-[minute_with_count]
-one = '{{ . }} minute'
-other = '{{ . }} minutes'
+# The pill in the header of every blog post and its tooltip
+[ai_free_label]
+other = '100% AI free'
+
+[ai_free_text]
+other = 'Our posts are written by people, from the first word to the last. We use AI every day in development, and sometimes for illustrations. But if you take the time to read, we should take the time to write.'

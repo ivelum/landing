@@ -1,0 +1,94 @@
+// A pill button with a tooltip under it. Opening and closing: see tooltip.js.
+$tooltip-width: 320px;
+$tooltip-gap: 0.5rem;
+$tooltip-trigger-padding: 0.75rem;
+
+.tooltip {
+  position: relative;
+
+  &--trigger {
+    @include transition(background-color);
+    align-items: center;
+    appearance: none;
+    background-color: $violet-light-background;
+    border: 0;
+    border-radius: 2rem;
+    color: $primary-violet;
+    cursor: pointer;
+    display: flex;
+    font-size: $font-size-smaller;
+    font-weight: $font-weight-semi-bold;
+    gap: 0.5rem;
+    line-height: 1.25rem;
+    padding: 0.5rem $tooltip-trigger-padding;
+    white-space: nowrap;
+
+    @include hover-focus {
+      background-color: lighten($primary-violet, 55%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-violet;
+      outline-offset: 2px;
+    }
+  }
+
+  &.is-open &--trigger {
+    background-color: lighten($primary-violet, 55%);
+  }
+
+  // The gap under the pill, as wide as the pill itself: this way the arrow
+  // points at the icon whichever edge the card is aligned to
+  &--popup {
+    height: $tooltip-gap;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    visibility: hidden;
+    // Above the play button of a video, below the header
+    z-index: 2;
+  }
+
+  &.is-open &--popup {
+    visibility: visible;
+  }
+
+  &--card {
+    background-color: $white;
+    border: 1px solid $border-color-default;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(23, 23, 26, 0.08);
+    color: $font-color-default;
+    font-size: $font-size-smaller;
+    left: 0;
+    line-height: 1.5;
+    max-width: calc(100vw - 2.5rem);
+    padding: 1rem 1.25rem;
+    position: absolute;
+    top: 100%;
+    width: $tooltip-width;
+    @include media-up(md) {
+      left: auto;
+      right: 0;
+    }
+
+    // The cursor can take any way from the pill to the card
+    &::before {
+      bottom: 100%;
+      content: '';
+      height: calc(#{$tooltip-gap} + 1px);
+      left: 0;
+      position: absolute;
+      right: 0;
+    }
+  }
+
+  // 1px taller than the gap, to cover the border of the card
+  &--arrow {
+    line-height: 0;
+    position: absolute;
+    right: $tooltip-trigger-padding;
+    top: 0;
+  }
+}

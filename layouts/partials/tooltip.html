@@ -1,0 +1,16 @@
+{{- /* A pill button that explains itself in a tooltip.
+       Parameters: ID (unique on the page), Label, Text. */ -}}
+<div class="tooltip">
+  <button class="tooltip--trigger" type="button" aria-describedby="{{ .ID }}">
+    {{ .Label }}
+    {{ (resources.Get "img/ico-info.svg").Content | strings.TrimSpace | safeHTML }}
+  </button>
+  <div class="tooltip--popup">
+    <div class="tooltip--card" id="{{ .ID }}" role="tooltip">{{ .Text }}</div>
+    <div class="tooltip--arrow">
+      {{- (resources.Get "img/tooltip-arrow.svg").Content | strings.TrimSpace | safeHTML -}}
+    </div>
+  </div>
+</div>
+{{- $script := resources.Get "js/tooltip.js" | js.Build (dict "minify" true "format" "esm") | fingerprint }}
+<script src="{{ $script.RelPermalink }}" type="module"></script>

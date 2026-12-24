@@ -1,0 +1,43 @@
+.breadcrumbs {
+  font-size: $font-size-smaller;
+  margin-bottom: 1rem;
+
+  // The parent class outweighs the list styles of an article
+  & &--list {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  & &--item {
+    display: flex;
+    flex-shrink: 0;
+    font-size: inherit;
+    gap: 0.5rem;
+    padding: 0;
+
+    // Only the current page gives way when the line is too long
+    &:last-child {
+      flex-shrink: 1;
+      min-width: 0;
+    }
+
+    &:not(:first-child)::before {
+      color: $font-color-gray;
+      content: '/';
+    }
+  }
+
+  &--link {
+    color: $font-color-default;
+  }
+
+  &--current {
+    color: $font-color-gray;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

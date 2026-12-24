@@ -12,70 +12,63 @@
 
 {{- define "main" }}
   <main class="page article">
-    <div class="article--back">
-      <a class="article--back-link" href="/blog/">
-        {{ (resources.Get "img/ico-arrow-left.svg").Content | strings.TrimSpace | safeHTML }}
-        Back
-      </a>
-    </div>
     <article class="narrow-container">
+      {{ partial "breadcrumbs.html" . }}
       <h1>{{ .Title }}</h1>
 
       <div class="article--subtitle">
         <div class="article--meta">
-          <div>
-            {{- $avatar := resources.Get (printf "img/avatars/%s.png" (urlize .Params.author)) }}
-            {{ partial "image.html" (dict
-              "Img" $avatar
-              "Class" "article--userpic"
-              "Alt" .Params.author
-              "Width" 24
-            ) }}
-          </div>
-
-          <div class="article--author">{{ .Params.author }}</div>
-
-          <time datetime="{{ .Date | time.Format "2006-01-02" }}">
-            {{ .Date | time.Format ":date_long" }}
-          </time>
-
-          <div>|</div>
-
-          <div>
-            {{
-              T "minute_with_count" .ReadingTime
-              | printf "Estimated %s read"
-            }}
+          {{- $avatar := resources.Get (printf "img/avatars/%s.png" (urlize .Params.author)) }}
+          {{ partial "image.html" (dict
+            "Img" $avatar
+            "Class" "article--userpic"
+            "Alt" .Params.author
+            "Width" 44
+          ) }}
+          <div class="article--meta-body">
+            <div class="article--author">{{ .Params.author }}</div>
+            <div class="article--date">
+              <time datetime="{{ .Date | time.Format "2006-01-02" }}">
+                {{- .Date | time.Format ":date_long" -}}
+              </time>
+              · {{ .ReadingTime }} min read
+            </div>
           </div>
         </div>
 
-        <div class="article--follow">
-          <div>Follow us:</div>
-          <a href="https://x.com/ivelum_dev" target="_blank">
-            {{ partial "image.html" (dict
-                 "Img" (resources.Get "img/ico-x-colored.svg")
-                 "Alt" "X"
-                 "Width" 17
-               ) }}
-          </a>
-          <a href="https://www.linkedin.com/company/ivelum/" target="_blank">
-            {{ partial "image.html" (dict
-                 "Img" (resources.Get "img/ico-linkedin-colored.svg")
-                 "Alt" "LinkedIn"
-                 "Width" 24
-               ) }}
-          </a>
-          <a href="{{ .CurrentSection.RelPermalink }}index.xml">
-            {{ partial "image.html" (dict
-                 "Img" (resources.Get "img/ico-rss-colored.svg")
-                 "Alt" "RSS"
-                 "Width" 20
-               ) }}
-          </a>
-        </div>
+        {{ partial "tooltip.html" (dict
+          "ID" "ai-free-tooltip"
+          "Label" (T "ai_free_label")
+          "Text" (T "ai_free_text")
+        ) }}
       </div>
       <div class="article--content">
         {{ .Content }}
+      </div>
+
+      <div class="article--follow">
+        <div>Follow us:</div>
+        <a href="https://x.com/ivelum_dev" target="_blank">
+          {{ partial "image.html" (dict
+               "Img" (resources.Get "img/ico-x-colored.svg")
+               "Alt" "X"
+               "Width" 17
+             ) }}
+        </a>
+        <a href="https://www.linkedin.com/company/ivelum/" target="_blank">
+          {{ partial "image.html" (dict
+               "Img" (resources.Get "img/ico-linkedin-colored.svg")
+               "Alt" "LinkedIn"
+               "Width" 24
+             ) }}
+        </a>
+        <a href="{{ .CurrentSection.RelPermalink }}index.xml">
+          {{ partial "image.html" (dict
+               "Img" (resources.Get "img/ico-rss-colored.svg")
+               "Alt" "RSS"
+               "Width" 20
+             ) }}
+        </a>
       </div>
     </article>
     {{ partial "blog-navigation.html" . }}
