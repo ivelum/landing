@@ -3,18 +3,47 @@ $header-dropdown-width: 16.25rem;
 // The icons in the dropdown stand under the first letter of the menu item:
 // minus the padding and the border of the panel
 $header-dropdown-left: calc(-1.75rem - 1px);
+// What the desktop header has above and below the wrapper
+$header-padding: ($header-height-desktop - $header-height-mobile) * 0.5;
+$header-slide-duration: 250ms;
 
 .header {
   left: 0;
   position: absolute;
   right: 0;
   top: 0;
+  // Above the page. The popups are modal dialogs, always on top of everything.
   z-index: 100;
+  // The colour of the fixed bar fades out when the header is back in its place
+  transition: background-color $header-slide-duration ease-out, border-color $header-slide-duration ease-out;
   @include media-up(lg) {
-    top: 1rem;
+    padding: $header-padding 0;
+    top: calc(1rem - #{$header-padding});
   }
   @include media-up(xl) {
-    top: 2rem;
+    top: calc(2rem - #{$header-padding});
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  // The states of the header on scroll, see sticky-header.js
+  &.is-fixed {
+    background-color: $primary-violet;
+    position: fixed;
+    top: 0;
+    transition: none;
+  }
+
+  &.is-fixed.is-animated {
+    transition: transform $header-slide-duration ease-out;
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &.is-hidden {
+    transform: translateY(-100%);
   }
 
   &--wrapper {
@@ -496,6 +525,15 @@ $header-dropdown-left: calc(-1.75rem - 1px);
 }
 
 .is-light {
+  &.header {
+    border-bottom: 1px solid transparent;
+  }
+
+  &.header.is-fixed {
+    background-color: $white;
+    border-color: $border-color-default;
+  }
+
   .header--logo .logo-g-text path {
     fill: $primary-violet;
     transition-delay: 0.15s;
