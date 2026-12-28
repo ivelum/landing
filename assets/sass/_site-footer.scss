@@ -326,7 +326,7 @@
 
   // Nested to outweigh the global `a:hover`
   & &--link {
-    color: rgba($white, 0.8);
+    color: rgba($white, 0.7);
 
     &.is-title,
     &.is-email,
@@ -342,7 +342,8 @@
       color: inherit;
     }
 
-    // Only the color changes, and only on hover: the focus has its outline
+    // Only the color changes, and only on hover: the focus has its outline.
+    // The items of the menu also turn white on focus, see below.
     @media (hover: hover) {
       &:not([aria-current]):hover {
         color: $white;
@@ -359,6 +360,10 @@
   &--menu &--link:not(.is-title) {
     font-size: $font-size-smaller;
     line-height: 1.75rem;
+
+    &:focus-visible {
+      color: $white;
+    }
   }
 
   a:focus-visible {
