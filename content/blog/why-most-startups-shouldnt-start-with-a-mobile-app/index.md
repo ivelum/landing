@@ -1,5 +1,5 @@
 ---
-title: 'Web app or mobile app: what should your startup build first?'
+title: 'Web app or mobile app first? What your startup should build'
 description: 'Planning to launch your MVP as a mobile app? See why most startups are better off starting with a web app: faster iteration, easier debugging, and lower costs.'
 thumbnail: thumbnail.png
 author: Denis Stebunov
@@ -197,7 +197,7 @@ screen. They can work offline, store data on the user's device, access the
 camera and microphone, geolocation, respond to touch and multi-touch gestures,
 use biometric authentication, and send push notifications.
 
-## Use cases
+## When to build a mobile app first, and when a web app {#use-cases}
 
 To use a mobile app, people first need to install it from the app store, and
 then it remains on their phone. Depending on the use case, this could be
