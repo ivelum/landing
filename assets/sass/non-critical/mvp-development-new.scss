@@ -676,3 +676,596 @@ $mvp-lavender: #cdbbfa;
     }
   }
 }
+
+// The same background as in the hero, whose variable is in critical
+$mvp-process-gradient: linear-gradient(127deg, #f5f1ff, #e2d6ff);
+$mvp-process-line: nth($skill-colors, 4);
+
+// The steps and the return line share one grid, so the line always runs from
+// step 5 to step 3, whatever the height of the texts.
+.mvp-process {
+  background: $mvp-process-gradient;
+  padding: 3.5rem 0;
+
+  @include media-up(sm) {
+    padding: 5rem 0;
+  }
+
+  @include media-up(xl) {
+    padding: 6.25rem 0;
+  }
+
+  // Two classes: the site resets the top margin with p:first-of-type
+  & &__lead {
+    margin-top: 1.25rem;
+  }
+
+  &__lead-br {
+    @include media-down(sm) {
+      display: none;
+    }
+  }
+
+  &__br {
+    @include media-down(lg) {
+      display: none;
+    }
+  }
+
+  // Below `lg`: --num is the left edge of the numbers, --text of the texts,
+  // --tile the width of the drawings.
+  // From `lg` up: --g is the gap between the steps, --out how far the return
+  // line goes to the left of step 3.
+  // In the markup: --i is the number of the step, --h and --hd the height of
+  // its drawing below and from `lg`.
+  &__flow {
+    --num: 12px;
+    --text: 60px;
+    --tile: 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2rem;
+    row-gap: 20px;
+
+    @include media-up(sm) {
+      --num: 24px;
+      --text: 76px;
+      --tile: 224px;
+      margin-top: 2.5rem;
+      row-gap: 24px;
+    }
+
+    @include media-up(md) {
+      --text: 80px;
+      --tile: 264px;
+    }
+
+    @include media-up(lg) {
+      --g: 22px;
+      --out: 18px;
+      gap: 0 var(--g);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin-top: 2.25rem;
+      padding-right: 24px;
+    }
+
+    @include media-up(xl) {
+      --g: 24px;
+      --out: 20px;
+      margin-top: 2.5rem;
+    }
+  }
+
+  &__steps {
+    display: contents;
+    list-style: none;
+  }
+
+  &__step {
+    grid-area: var(--i) / 1;
+    min-height: 72px;
+    padding: 2px calc(var(--tile) + 8px) 0 var(--text);
+    position: relative;
+
+    @include media-up(sm) {
+      min-height: var(--h);
+      padding-right: calc(var(--tile) + 16px);
+    }
+
+    @include media-up(lg) {
+      grid-area: 1 / var(--i);
+      min-height: 0;
+      padding: 290px 0 0;
+    }
+
+    @include media-up(xl) {
+      padding-top: 294px;
+    }
+
+    // The main line from this step to the next one
+    &:not(:last-child)::before {
+      background: $primary-violet;
+      content: '';
+      height: calc(100% + 20px);
+      left: calc(var(--num) + 16px - 0.75px);
+      position: absolute;
+      top: 16px;
+      width: 1.5px;
+      z-index: 1;
+
+      @include media-up(sm) {
+        height: calc(100% + 24px);
+      }
+
+      @include media-up(lg) {
+        height: 1.5px;
+        left: 16px;
+        top: 247.25px;
+        width: calc(100% + var(--g));
+      }
+    }
+
+    h3 {
+      color: $font-color-dark;
+      font-size: $font-size-bigger;
+      font-weight: $font-weight-default;
+      line-height: 1.75rem;
+      margin-bottom: 0.25rem;
+
+      @include media-up(lg) {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+      }
+
+      @include media-up(xl) {
+        font-size: 1.375rem;
+        line-height: 1.875rem;
+      }
+    }
+
+    p {
+      font-size: $font-size-default;
+      line-height: 1.5rem;
+      max-width: 185px;
+      text-wrap: pretty;
+
+      @include media-up(md) {
+        max-width: 320px;
+      }
+
+      @include media-up(lg) {
+        font-size: $font-size-smaller;
+        line-height: 1.25rem;
+        max-width: 166px;
+      }
+
+      @include media-up(xl) {
+        font-size: $font-size-default;
+        line-height: 1.5rem;
+        max-width: 185px;
+      }
+    }
+
+    &:nth-child(2) p {
+      max-width: 175px;
+
+      @include media-up(md) {
+        max-width: 320px;
+      }
+
+      @include media-up(lg) {
+        max-width: 150px;
+      }
+
+      @include media-up(xl) {
+        max-width: 175px;
+      }
+    }
+  }
+
+  &__num {
+    background: $primary-violet;
+    border-radius: 50%;
+    color: $white;
+    font-size: $font-size-default;
+    font-weight: $font-weight-semi-bold;
+    height: 32px;
+    left: var(--num);
+    line-height: 32px;
+    position: absolute;
+    text-align: center;
+    top: 0;
+    width: 32px;
+    z-index: 2;
+
+    @include media-up(lg) {
+      left: 0;
+      top: 232px;
+    }
+  }
+
+  &__step--launch &__num {
+    background: $primary-orange;
+  }
+
+  // Phones have a small simple drawing instead of the big one
+  &__mini {
+    background: $white;
+    border-radius: 4px;
+    height: 72px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 72px;
+
+    @include media-up(sm) {
+      display: none;
+    }
+  }
+
+  &__tile {
+    background: $white;
+    border-radius: 4px;
+    color: $font-color-default;
+    display: none;
+    font-size: $font-size-smaller;
+    font-weight: $font-weight-default;
+    line-height: 1.25rem;
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: var(--tile);
+
+    @include media-up(sm) {
+      display: block;
+      height: var(--h);
+    }
+
+    // The drawings stand on the line
+    @include media-up(lg) {
+      border-radius: 4px 4px 0 0;
+      bottom: calc(100% - 248px);
+      height: var(--hd);
+      left: 0;
+      right: auto;
+      top: auto;
+      width: 100%;
+    }
+  }
+
+  // The return line. It takes the rows (from `lg` up the columns) of steps 3–5
+  // and the row of the caption.
+  &__loop {
+    grid-area: 3 / 1 / 7 / 2;
+    margin: 16px 0 16px -0.75px;
+    position: relative;
+    width: calc(var(--num) + 16.75px);
+
+    @include media-up(sm) {
+      margin-bottom: 4px;
+    }
+
+    @include media-up(lg) {
+      grid-area: 1 / 3 / 3 / 6;
+      // The lower side is at the middle of the caption's only line
+      margin: 247.25px -24px calc(0.75rem - 0.75px) calc(var(--out) * -1);
+      width: auto;
+    }
+
+    i {
+      border: 1.5px solid $mvp-process-line;
+      border-radius: 12px 0 14px 14px;
+      inset: 0;
+      position: absolute;
+
+      @include media-up(sm) {
+        border-radius: 20px 0 20px 20px;
+      }
+
+      // The mask leaves a gap for the caption in the lower side. The gap is in
+      // rem to grow with the text when the browser font size is larger.
+      @include media-up(lg) {
+        --gap: 12.125rem;
+        --mask:
+          linear-gradient(#000, #000) top / 100% calc(100% - 4px) no-repeat,
+          linear-gradient(90deg, #000 calc(50% - var(--gap)), transparent 0 calc(50% + var(--gap)), #000 0) bottom / 100% 4px no-repeat;
+        border-radius: var(--out) 24px 24px 24px;
+        -webkit-mask: var(--mask);
+        mask: var(--mask);
+      }
+
+      @include media-up(xl) {
+        --gap: 12.375rem;
+      }
+    }
+
+    // Arrows: up on the left, down on the right
+    &::before,
+    &::after {
+      border: solid $mvp-process-line;
+      border-width: 1.5px 0 0 1.5px;
+      content: '';
+      height: 7px;
+      left: -2.75px;
+      position: absolute;
+      top: 50%;
+      transform: rotate(45deg);
+      width: 7px;
+    }
+
+    &::after {
+      display: none;
+
+      @include media-up(lg) {
+        display: block;
+        left: auto;
+        right: -2.75px;
+        transform: rotate(225deg);
+      }
+    }
+  }
+
+  & &__next {
+    font-size: $font-size-default;
+    grid-area: 6 / 1;
+    line-height: 1.5rem;
+    margin: 12px 0 0 var(--text);
+    max-width: 220px;
+
+    @include media-up(sm) {
+      margin-top: 4px;
+      max-width: none;
+    }
+
+    @include media-up(lg) {
+      grid-area: 2 / 3 / 3 / 6;
+      margin: 28px -24px 0 calc(var(--out) * -1);
+      text-align: center;
+    }
+  }
+
+  // Drawing 1: the chat
+  &__chat {
+    b,
+    i {
+      border-radius: 12px;
+      position: absolute;
+    }
+
+    b {
+      background: $primary-violet;
+      border-bottom-right-radius: 2px;
+      color: $white;
+      font-weight: $font-weight-default;
+      padding: 8px 14px;
+      right: 16px;
+      top: 16px;
+    }
+
+    i {
+      background: $violet-light-background;
+      border-bottom-left-radius: 2px;
+      display: flex;
+      gap: 5px;
+      left: 16px;
+      padding: 11px 14px;
+      top: 66px;
+    }
+
+    u {
+      background: $mvp-process-line;
+      border-radius: 50%;
+      height: 6px;
+      width: 6px;
+    }
+  }
+
+  &__cost,
+  &__users {
+    color: $font-color-gray;
+    padding: 14px 16px;
+  }
+
+  // Drawing 2: the estimate
+  &__cost {
+    b {
+      color: $primary-violet;
+      display: block;
+      font-size: 1.75rem;
+      font-weight: $font-weight-bold;
+      line-height: 2.25rem;
+      margin-top: 2px;
+    }
+
+    i {
+      display: flex;
+      height: 8px;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    b + i {
+      margin-top: 16px;
+    }
+
+    u {
+      background: $mvp-lavender;
+      border-radius: 4px;
+      width: calc((100% - 28px) * var(--w));
+    }
+
+    u + u {
+      background: $mvp-process-line;
+      width: 16px;
+    }
+  }
+
+  // Drawing 3: the weeks
+  &__weeks {
+    padding: 16px;
+
+    span {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 13px;
+      white-space: nowrap;
+    }
+
+    i {
+      background: $violet-light-background;
+      border-radius: 6px;
+      height: 12px;
+      overflow: hidden;
+      width: calc(100% - 64px);
+    }
+
+    u {
+      background: $mvp-process-line;
+      border-radius: 6px;
+      display: block;
+      height: 100%;
+      width: var(--w);
+    }
+
+    .is-now {
+      background: $primary-violet;
+    }
+  }
+
+  // Drawing 4: the product
+  &__app {
+    b {
+      background: $primary-orange;
+      border-radius: 12px;
+      color: $white;
+      font-weight: $font-weight-semi-bold;
+      padding: 2px 10px;
+      position: absolute;
+      right: 16px;
+      top: 11px;
+    }
+
+    i {
+      background: radial-gradient(circle, $mvp-lavender 2.7px, transparent 3.2px) 0 0 / 10px 6px;
+      height: 6px;
+      left: 16px;
+      margin-left: -2px;
+      position: absolute;
+      top: 20px;
+      width: 30px;
+    }
+
+    s {
+      background: $primary-violet;
+      border-radius: 4px;
+      height: 64px;
+      left: 16px;
+      position: absolute;
+      right: 16px;
+      top: 48px;
+
+      &::before,
+      &::after {
+        border-radius: 5px;
+        content: '';
+        left: 12px;
+        position: absolute;
+      }
+
+      &::before {
+        background: $white;
+        height: 8px;
+        top: 14px;
+        width: 72px;
+      }
+
+      &::after {
+        background: $mvp-lavender;
+        height: 10px;
+        top: 44px;
+        width: 34px;
+      }
+
+      u {
+        background: $mvp-process-line;
+        border-radius: 3px;
+        height: 6px;
+        left: 12px;
+        position: absolute;
+        top: 30px;
+        width: 48px;
+      }
+    }
+
+    span {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      left: 16px;
+      position: absolute;
+      right: 16px;
+      top: 122px;
+
+      u {
+        background: $violet-light-background;
+        border-radius: 4px;
+        height: 40px;
+
+        &:nth-child(2) {
+          background: $mvp-lavender;
+        }
+      }
+    }
+
+    em {
+      background: $violet-light-background;
+      border-radius: 4px;
+      display: none;
+      height: 8px;
+      left: 16px;
+      position: absolute;
+      top: 180px;
+      width: 57%;
+
+      @include media-up(lg) {
+        display: block;
+      }
+    }
+  }
+
+  // Drawing 5: the users
+  &__users {
+    i {
+      align-items: flex-end;
+      bottom: 16px;
+      display: flex;
+      gap: 6px;
+      height: 134px;
+      left: 16px;
+      position: absolute;
+      right: 16px;
+
+      @include media-up(lg) {
+        bottom: 42px;
+        height: 146px;
+      }
+    }
+
+    u {
+      background: $mvp-lavender;
+      border-radius: 3px;
+      flex: 1;
+      height: var(--h);
+
+      &:nth-child(n + 4) {
+        background: $mvp-process-line;
+      }
+
+      &:last-child {
+        background: $primary-orange;
+      }
+    }
+  }
+}

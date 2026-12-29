@@ -356,5 +356,51 @@
     <p>Built it with AI or no-code? Great. We review it, keep what can be reused, build what’s missing and take care of quality and security.</p></li>
     </ul></div></div>
     </section>
+
+    {{- /* Our MVP development process. The drawings are HTML and CSS on
+           purpose: they will be animated later. */}}
+    <section class="mvp-process">
+    <div class="mvp-container">
+    <h2 class="mvp-h2">Our MVP development process</h2>
+    <p class="mvp-process__lead">A weekly check-in is usually all the time we need from you. <br class="mvp-process__lead-br">We post daily updates in the chat, so you always know where things stand.</p>
+    <div class="mvp-process__flow">
+    {{- /* The role keeps it a list for VoiceOver, which skips lists without
+           markers; the numbers themselves are hidden from screen readers. */}}
+    <ol class="mvp-process__steps" role="list">
+    <li class="mvp-process__step" style="--i:1;--h:110px;--hd:120px">
+    <div class="mvp-process__tile mvp-process__chat" aria-hidden="true"><b>I have an idea</b><i><u></u><u></u><u></u></i></div>
+    <svg class="mvp-process__mini" viewBox="0 0 72 72" aria-hidden="true"><path d="M28 14h24a8 8 0 0 1 8 8v14a2 2 0 0 1-2 2H28a8 8 0 0 1-8-8v-8a8 8 0 0 1 8-8Z" fill="#3d0f9a"/><circle cx="32" cy="26" r="2" fill="#fff"/><circle cx="40" cy="26" r="2" fill="#fff"/><circle cx="48" cy="26" r="2" fill="#fff"/><path d="M18 44h16a6 6 0 0 1 6 6v4a6 6 0 0 1-6 6H14a2 2 0 0 1-2-2v-8a6 6 0 0 1 6-6Z" fill="#cdbbfa"/></svg>
+    <span class="mvp-process__num" aria-hidden="true">1</span>
+    <h3>Free <br class="mvp-process__br">consultation</h3>
+    <p>Tell us the idea. A rough one is enough.</p></li>
+    <li class="mvp-process__step" style="--i:2;--h:148px;--hd:152px">
+    <div class="mvp-process__tile mvp-process__cost" aria-hidden="true">Estimate<b>48h</b><i style="--w:.85"><u></u><u></u></i><i style="--w:1"><u></u><u></u></i><i style="--w:.7"><u></u><u></u></i></div>
+    <svg class="mvp-process__mini" viewBox="0 0 72 72" aria-hidden="true"><text x="36" y="34" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="22" fill="#3d0f9a">48h</text><rect x="14" y="46" width="44" height="5" rx="2.5" fill="#cdbbfa"/><rect x="14" y="55" width="30" height="5" rx="2.5" fill="#cdbbfa"/></svg>
+    <span class="mvp-process__num" aria-hidden="true">2</span>
+    <h3>Estimate <br class="mvp-process__br">within 48h</h3>
+    <p>We suggest the scope of version one and what it costs.</p></li>
+    <li class="mvp-process__step" style="--i:3;--h:151px;--hd:184px">
+    <div class="mvp-process__tile mvp-process__weeks" aria-hidden="true"><span>Week 1<i><u style="--w:100%"></u></i></span><span>Week 2<i><u style="--w:100%"></u></i></span><span>Week 3<i><u style="--w:60%" class="is-now"></u></i></span><span>Week 4<i><u style="--w:0%"></u></i></span></div>
+    <svg class="mvp-process__mini" viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="18" width="48" height="8" rx="4" fill="#9980e5"/><rect x="12" y="32" width="48" height="8" rx="4" fill="#9980e5"/><rect x="12" y="46" width="48" height="8" rx="4" fill="#f0ebfa"/><rect x="12" y="46" width="28" height="8" rx="4" fill="#3d0f9a"/></svg>
+    <span class="mvp-process__num" aria-hidden="true">3</span>
+    <h3>Design <br class="mvp-process__br">and build</h3>
+    <p>You see working software every week, not at the end.</p></li>
+    <li class="mvp-process__step mvp-process__step--launch" style="--i:4;--h:178px;--hd:216px">
+    <div class="mvp-process__tile mvp-process__app" aria-hidden="true"><i></i><b>Live</b><s><u></u></s><span><u></u><u></u><u></u></span><em></em></div>
+    <svg class="mvp-process__mini" viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="12" width="48" height="20" rx="3" fill="#3d0f9a"/><rect x="17" y="18" width="18" height="4" rx="2" fill="#fff"/><rect x="13" y="40" width="46" height="20" rx="10" fill="#ff5a00"/><text x="36" y="54.3" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="12" fill="#fff">Live</text></svg>
+    <span class="mvp-process__num" aria-hidden="true">4</span>
+    <h3>Launch <br class="mvp-process__br">the MVP</h3>
+    <p>Your first users get a product that works, in weeks.</p></li>
+    <li class="mvp-process__step" style="--i:5;--h:200px;--hd:248px">
+    <div class="mvp-process__tile mvp-process__users" aria-hidden="true">Active users<i><u style="--h:23.3%"></u><u style="--h:35.6%"></u><u style="--h:32.9%"></u><u style="--h:53.4%"></u><u style="--h:71.2%"></u><u style="--h:100.0%"></u></i></div>
+    <svg class="mvp-process__mini" viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="48" width="8" height="12" rx="2" fill="#cdbbfa"/><rect x="22" y="42" width="8" height="18" rx="2" fill="#cdbbfa"/><rect x="32" y="44" width="8" height="16" rx="2" fill="#cdbbfa"/><rect x="42" y="30" width="8" height="30" rx="2" fill="#9980e5"/><rect x="52" y="14" width="8" height="46" rx="2" fill="#ff5a00"/></svg>
+    <span class="mvp-process__num" aria-hidden="true">5</span>
+    <h3>Measure <br class="mvp-process__br">and iterate</h3>
+    <p>We watch how people use it and improve what matters.</p></li>
+    </ol>
+    <div class="mvp-process__loop" aria-hidden="true"><i></i></div>
+    <p class="mvp-process__next">What we learn goes into the next version</p>
+    </div></div>
+    </section>
   </main>
 {{- end }}
