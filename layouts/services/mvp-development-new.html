@@ -403,13 +403,21 @@
     </div></div>
     </section>
 
-    {{- /* Pricing. The empty box is the place for the price slider, the button
-           is the same as in the hero. */}}
+    {{- /* Pricing. The numbers for the starting price are in the markup, so the
+           block is right without the script too. In the bars --v is the price
+           in thousands and --cut the share of the discount in it, in percent. */}}
     <section class="mvp-pricing">
     <div class="mvp-container mvp-pricing__row">
-    <div><h2 class="mvp-h2">Startups get <br class="mvp-pricing__br"><b>20% off</b> <br class="mvp-pricing__br-lg">MVP development</h2>
+    <div class="mvp-pricing__top"><h2 class="mvp-h2">Startups get <br class="mvp-pricing__br"><b>20% off</b> <br class="mvp-pricing__br-lg">MVP development</h2>
     <p class="mvp-pricing__lead">A first version is likely to stay under $10k. Move the slider to see your price with the startup discount.</p></div>
-    <div class="mvp-pricing__visual" aria-hidden="true"></div>
+    <div class="mvp-calc" data-calc>
+    <label class="mvp-calc__label" for="mvp-calc-price">You pay</label>
+    <output class="mvp-calc__pay" for="mvp-calc-price" data-pay>$6,400</output>
+    <div class="mvp-calc__bars" aria-hidden="true" data-bars><i style="--v:4;--cut:20" class="is-past"></i><i style="--v:6;--cut:20" class="is-past"></i><i style="--v:8;--cut:20" class="is-on"></i><i style="--v:10;--cut:20"></i><i style="--v:12;--cut:16.67"></i><i style="--v:14;--cut:14.29"></i><i style="--v:16;--cut:12.5"></i><i style="--v:18;--cut:11.11"></i><i style="--v:20;--cut:10"></i></div>
+    <input class="mvp-calc__range" id="mvp-calc-price" type="range" min="4000" max="20000" step="500" value="8000" aria-label="Project price" aria-valuetext="$8,000">
+    <div class="mvp-calc__scale" aria-hidden="true"><span>$4,000</span><span>Project price</span><span>$20,000</span></div>
+    <div class="mvp-calc__sum"><p>Regular price<s data-price>$8,000</s></p><p class="is-save">You save<b data-save>$1,600</b></p></div>
+    </div>
     <div class="mvp-pricing__who"><h3>Who gets 20% off</h3>
     <p>Bootstrapped startups under five years old, and VC-backed startups at Series B or earlier. The maximum discount is $2,000.</p>
     <a href="https://calendly.com/ivelum/consultation" data-contact-open="book" class="btn btn-big btn-with-arrow">
@@ -419,4 +427,7 @@
     </div>
     </section>
   </main>
+
+  {{- $calc := resources.Get "js/mvp-calc.js" | js.Build (dict "minify" true) | fingerprint }}
+  <script src="{{ $calc.RelPermalink }}" defer></script>
 {{- end }}

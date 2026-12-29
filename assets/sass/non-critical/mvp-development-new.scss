@@ -1282,8 +1282,11 @@ $mvp-process-line: nth($skill-colors, 4);
     padding: 6.25rem 0;
   }
 
-  // Below `lg` the place for the slider is between the two texts. From `lg` up
-  // it takes both rows of the second column, so it is as tall as the texts.
+  // Below `md` everything is in one column, with the calculator between the
+  // two texts. From `md` to `lg` the calculator is to the right of the second
+  // text. From `lg` up it takes both rows of the second column, so it is as
+  // tall as the texts. Its width is in rem: it has to grow with the browser's
+  // font size, or the sums do not fit.
   &__row {
     display: grid;
     gap: 1.5rem;
@@ -1293,27 +1296,37 @@ $mvp-process-line: nth($skill-colors, 4);
       gap: 1.75rem;
     }
 
+    @include media-up(md) {
+      column-gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr) min(22rem, 50%);
+    }
+
     @include media-up(lg) {
-      gap: 1.5rem 2.5rem;
-      grid-template-columns: 430px minmax(0, 1fr);
+      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr) 19rem;
       grid-template-rows: auto 1fr;
     }
 
     @include media-up(xl) {
-      column-gap: 3.5rem;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr) 21.5rem;
     }
   }
 
-  // The heading takes three lines below `sm` and from `lg` up, two from `sm`
-  // to `md` and one from `md` to `lg`
-  &__br {
-    @include media-up(sm) {
-      display: none;
+  &__top {
+    @include media-up(md) {
+      grid-column: 1 / -1;
     }
 
     @include media-up(lg) {
-      display: inline;
+      grid-column: 1;
+    }
+  }
+
+  // The heading takes three lines below `sm`, one from `md` to `lg` and two on
+  // the other screens
+  &__br {
+    @include media-up(sm) {
+      display: none;
     }
   }
 
@@ -1333,22 +1346,16 @@ $mvp-process-line: nth($skill-colors, 4);
 
     @include media-up(sm) {
       margin-top: 1.75rem;
+      max-width: 520px;
     }
 
     @include media-up(lg) {
       margin-top: 1.5rem;
+      max-width: 500px;
     }
-  }
 
-  // The place for the price slider
-  &__visual {
-    background: nth($skill-colors, 4);
-    border-radius: 4px;
-    height: 320px;
-
-    @include media-up(lg) {
-      grid-area: 1 / 2 / 3 / 3;
-      height: auto;
+    @include media-up(xl) {
+      max-width: 560px;
     }
   }
 
@@ -1378,26 +1385,31 @@ $mvp-process-line: nth($skill-colors, 4);
         max-width: none;
       }
 
+      @include media-up(md) {
+        max-width: 300px;
+      }
+
       @include media-up(lg) {
-        max-width: 408px;
+        max-width: 535px;
       }
 
       @include media-up(xl) {
-        max-width: 462px;
+        max-width: 600px;
       }
     }
   }
 
-  // On phones the button is the same as in the hero
+  // On phones the button is the same as in the hero. The label wraps only if
+  // the browser's font is so large that it does not fit.
   .btn {
     margin-top: 1.5rem;
+    white-space: normal;
 
     @include media-down(sm) {
       display: flex;
       gap: 0.5rem;
       line-height: 2.25rem;
       padding: 0.5rem 1rem;
-      white-space: normal;
     }
 
     @include media-up(sm) {
@@ -1406,6 +1418,214 @@ $mvp-process-line: nth($skill-colors, 4);
 
     @include media-up(lg) {
       margin-top: 1.5rem;
+    }
+  }
+}
+
+$mvp-calc-track: nth($skill-colors, 4);
+// The pale tops of the bars that are not chosen: a tint of the site's orange
+$mvp-calc-pale-orange: mix($primary-orange, $white, 32%);
+$mvp-calc-thumb: 24px;
+
+// --bar is the width of a bar. In the markup --v is its price in thousands, so
+// 20 is the full height, and --cut the share of the discount.
+.mvp-calc {
+  --bar: 22px;
+  background: $white;
+  border: 1px solid $mvp-lavender;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+
+  @include media-up(sm) {
+    --bar: 24px;
+  }
+
+  @include media-up(md) {
+    order: 1;
+  }
+
+  @include media-up(lg) {
+    --bar: 20px;
+    grid-area: 1 / 2 / 3 / 3;
+    order: 0;
+  }
+
+  @include media-up(xl) {
+    --bar: 22px;
+    padding: 2rem;
+  }
+
+  &__label {
+    color: $font-color-dark;
+    font-size: $font-size-bigger;
+    line-height: 1.75rem;
+  }
+
+  &__pay {
+    color: $primary-violet;
+    display: block;
+    font-size: 2.625rem;
+    font-weight: $font-weight-bold;
+    line-height: 3.375rem;
+    margin-top: 0.25rem;
+
+    @include media-up(xl) {
+      font-size: 3.25rem;
+      line-height: 3.875rem;
+    }
+  }
+
+  // The bars take the height that is left. The side margins put the centre of
+  // each bar right above the thumb: the thumb stops half its width from the
+  // ends of the track.
+  &__bars {
+    align-items: flex-end;
+    cursor: pointer;
+    display: flex;
+    flex: 1 0 96px;
+    height: 96px;
+    justify-content: space-between;
+    margin: 1.25rem calc(#{$mvp-calc-thumb * 0.5} - var(--bar) / 2) 0;
+
+    // The least height, a bit lower here so that the text next to it decides
+    @include media-up(lg) {
+      flex-basis: 88px;
+    }
+
+    i {
+      --c: #{$violet-light-background};
+      --s: #{$mvp-calc-pale-orange};
+      background: linear-gradient(var(--s) calc(var(--cut) * 1%), var(--c) 0);
+      border-radius: 3px;
+      height: calc(var(--v) * 5%);
+      width: var(--bar);
+    }
+
+    .is-past {
+      --c: #{$mvp-lavender};
+    }
+
+    .is-on {
+      --c: #{$primary-violet};
+      --s: #{$primary-orange};
+    }
+  }
+
+  // --share is the position of the thumb from 0 to 1, set by the script. The
+  // track and the thumb need a rule of their own for each engine: a browser
+  // drops the whole rule if it does not know one of the selectors.
+  &__range {
+    --share: 0.25;
+    --p: calc(#{$mvp-calc-thumb * 0.5} + (100% - #{$mvp-calc-thumb}) * var(--share));
+    appearance: none;
+    background: none;
+    cursor: pointer;
+    flex: none;
+    height: $mvp-calc-thumb;
+    margin: 0.5rem 0 0;
+    width: 100%;
+
+    &::-webkit-slider-runnable-track {
+      background: linear-gradient(90deg, $mvp-calc-track var(--p), $violet-light-background 0);
+      border-radius: 3px;
+      height: 6px;
+    }
+
+    &::-moz-range-track {
+      background: $violet-light-background;
+      border-radius: 3px;
+      height: 6px;
+    }
+
+    &::-moz-range-progress {
+      background: $mvp-calc-track;
+      border-radius: 3px;
+      height: 6px;
+    }
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      background: $white;
+      border: 5px solid $primary-orange;
+      border-radius: 50%;
+      box-sizing: border-box;
+      height: $mvp-calc-thumb;
+      margin-top: -9px;
+      width: $mvp-calc-thumb;
+    }
+
+    &::-moz-range-thumb {
+      background: $white;
+      border: 5px solid $primary-orange;
+      border-radius: 50%;
+      box-sizing: border-box;
+      height: $mvp-calc-thumb;
+      width: $mvp-calc-thumb;
+    }
+
+    // The outline is on the thumb instead
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible::-webkit-slider-thumb {
+      outline: 2px solid $primary-violet;
+      outline-offset: 2px;
+    }
+
+    &:focus-visible::-moz-range-thumb {
+      outline: 2px solid $primary-violet;
+      outline-offset: 2px;
+    }
+  }
+
+  &__scale {
+    color: $font-color-gray;
+    display: flex;
+    font-size: $font-size-smaller;
+    justify-content: space-between;
+    line-height: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  &__sum {
+    display: grid;
+    gap: 0.75rem;
+    // One under the other where two do not fit: the narrowest phones, a large
+    // font in the browser
+    grid-template-columns: repeat(auto-fit, minmax(7.25rem, 1fr));
+    margin-top: 1.5rem;
+
+    p {
+      background: $violet-light-background;
+      border-radius: 4px;
+      font-size: $font-size-smaller;
+      line-height: 1.25rem;
+      padding: 0.75rem;
+    }
+
+    s,
+    b {
+      display: block;
+      font-size: 1.375rem;
+      line-height: 1.875rem;
+    }
+
+    s {
+      color: $font-color-gray;
+    }
+
+    b {
+      font-weight: $font-weight-bold;
+    }
+
+    .is-save {
+      background: $primary-orange;
+      color: $white;
+      font-weight: $font-weight-semi-bold;
     }
   }
 }
