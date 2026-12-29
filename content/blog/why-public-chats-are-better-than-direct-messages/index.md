@@ -69,7 +69,7 @@ directly? Well, in practice this information is actually very useful:
 
 1. **Easy way to keep the team updated.** When people communicate openly,
    others can see what they're working on. It significantly reduces the need
-   for status updates – meetings or written reports. When almost all
+   for [status updates](/blog/better-than-estimates/#regular-check-ins) – meetings or written reports. When almost all
    communication is public, everyone knows what their teammates are working on
    and their progress.
 2. **Faster problem-solving and learning.** Some information can't be learned

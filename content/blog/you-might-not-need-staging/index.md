@@ -12,7 +12,8 @@ date: 2025-01-29T10:30:00+0200
 ---
 
 Many engineering teams test new features on staging before pushing them to
-production. There's no doubt that testing is crucial, but is staging really the
+production. There's no doubt that
+[testing is crucial](/blog/the-best-testing-strategy/), but is staging really the
 best place to test? Let's dive in.
 
 ## What we call a "staging environment"
@@ -40,7 +41,8 @@ our definition. Bear with me; you'll see why we use these two criteria soon.
 Since staging is a separate environment, it makes sense to have a separate code
 branch for it. So we'll have at least two long-living branches, probably called
 "main" for production and "stage" for staging. Ideally, they both should have
-a CI pipeline configured for automated deployments to production and staging.
+a CI pipeline configured for
+[automated deployments](/blog/zero-downtime-deployment/) to production and staging.
 Developers would start working on new features in separate branches and then
 merge them to staging for review:
 
@@ -70,10 +72,10 @@ production—not exactly what we've tested on staging. It does not sound very
 reliable, and with active development, we will run into a problem sooner or
 later. Could we do a better job?
 
-## What about dedicated feature environments?
+## What about preview environments vs. staging? {#what-about-dedicated-feature-environments}
 
-Some teams use so-called "feature environments" that usually come with
-automation. A special script creates a new clean staging environment for every
+Some teams use so-called "feature environments" (or preview environments) that
+usually come with automation. A special script creates a new clean staging environment for every
 pull request so that we can test it separately. The script automatically
 deploys all pull request updates to its dedicated environment and cleans up the
 environment after the pull request is closed.
@@ -122,7 +124,7 @@ But how do we ensure that?
 While restoring a production DB backup on staging may sound straightforward,
 it represents some challenges in practice:
 
-1. **Taking care of DB migrations.** Some of the features currently deployed
+1. **Taking care of [DB migrations](/blog/zero-downtime-db-migrations/).** Some of the features currently deployed
    on staging may require changes in the database. They'll become broken if we
    simply overwrite the previous DB state with a new backup, so after restoring
    the backup, we need to apply the migrations again.
@@ -152,7 +154,7 @@ Staging forces developers to wait and not merge their work until it's "fully
 tested." The thing is, it's impossible to "fully test" it in isolation when
 multiple developers are working on the same codebase.
 
-## There must be a better way
+## How to test without a staging environment {#there-must-be-a-better-way}
 
 While we can work around some of the staging problems using better workflows,
 clever automation, and (maybe) a lot of computing resources, the main issue

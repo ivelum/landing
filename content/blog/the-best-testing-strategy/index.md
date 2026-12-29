@@ -1,5 +1,5 @@
 ---
-title: 'Test pyramid or testing trophy? Choosing a testing strategy'
+title: 'Testing pyramid vs. testing trophy: which one to choose'
 description: 'How should you balance unit, integration, and end-to-end tests? We compare them on confidence, speed, ease of use, and coverage to find the right mix.'
 thumbnail: thumbnail.png
 author: Denis Stebunov
@@ -182,7 +182,7 @@ end user's perspective.
 
 ![Test types comparison](unit-integration-e2e-comparison.png)
 
-## So what should we use?
+## Testing trophy vs. testing pyramid: what should we use? {#so-what-should-we-use}
 
 Looking at the table above, we see no clear winner. Integration tests may look
 more balanced (and I like them), but they're not a silver bullet and aren't the
