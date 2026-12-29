@@ -550,3 +550,129 @@ $mvp-lavender: #cdbbfa;
     }
   }
 }
+
+.mvp-idea {
+  background: $background-darker;
+  padding: 3.5rem 0;
+
+  @include media-up(sm) {
+    padding: 5rem 0;
+  }
+
+  @include media-up(xl) {
+    padding: 6.25rem 0;
+  }
+
+  // Two classes: the site resets the top margin with p:first-of-type
+  & &__lead {
+    margin-top: 1.25rem;
+
+    @include media-up(md) {
+      max-width: 728px;
+    }
+
+    @include media-up(xl) {
+      max-width: 800px;
+    }
+  }
+
+  &__row {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+
+    @include media-up(sm) {
+      margin-top: 2.5rem;
+    }
+
+    @include media-up(lg) {
+      gap: 2.5rem;
+      grid-template-columns: 1fr 340px;
+      margin-top: 3rem;
+    }
+
+    @include media-up(xl) {
+      gap: 3.5rem;
+      grid-template-columns: 1fr 384px;
+      margin-top: 4rem;
+    }
+  }
+
+  // The place for the "before / after" slider. From `lg` up it is as tall as
+  // the texts next to it.
+  &__visual {
+    background: $violet-light-background;
+    border-radius: 4px;
+    height: 300px;
+
+    @include media-up(sm) {
+      height: 400px;
+    }
+
+    @include media-up(md) {
+      height: 440px;
+    }
+
+    @include media-up(lg) {
+      height: auto;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: 2rem;
+
+    @include media-up(sm) {
+      gap: 1.5rem;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include media-up(md) {
+      gap: 3rem;
+    }
+
+    @include media-up(lg) {
+      gap: 2.25rem;
+      grid-template-columns: 1fr;
+    }
+
+    @include media-up(xl) {
+      gap: 2.5rem;
+    }
+  }
+
+  &__item {
+    svg {
+      display: block;
+      height: 3rem;
+      margin-bottom: 0.75rem;
+      width: 3rem;
+    }
+
+    h3 {
+      color: $font-color-dark;
+      font-size: $font-size-bigger;
+      font-weight: $font-weight-default;
+      line-height: 1.75rem;
+      margin-bottom: 0.75rem;
+
+      @include media-up(lg) {
+        font-size: 1.25rem;
+        line-height: 1.875rem;
+      }
+
+      @include media-up(xl) {
+        font-size: 1.375rem;
+        line-height: 2.1875rem;
+      }
+    }
+
+    // With the site's text-rendering the first line is 0.1px wider than the
+    // column and breaks one word earlier than in the design
+    p {
+      @include media-up(xl) {
+        margin-right: -1px;
+      }
+    }
+  }
+}
