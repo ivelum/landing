@@ -1,23 +1,53 @@
-{{- $org := hugo.Data.company.organization -}}
-{{- $cto := index (where hugo.Data.company.team "role" "CTO") 0 -}}
-<div class="footer footer--default{{ if .Hug }} footer--hug{{ end }}">
+{{- /* The footer of every page except the blog, which has blog-footer.html.
+       Expects the page as its context. */}}
+{{- $offices := slice
+     (dict
+       "Country" "United States"
+       "Address" (slice "624 Canoe Court," "Redwood City, CA 94065")
+       "Phone" "+1 954 842 9121"
+       "City" "San Francisco Bay Area"
+       "TimeZone" "America/Los_Angeles"
+       "Offset" "GMT-8"
+     )
+     (dict
+       "Country" "Lithuania"
+       "Address" (slice "21 Upės g., Vilnius" "LT-08128")
+       "Phone" "+370 675 27718"
+       "City" "Vilnius"
+       "TimeZone" "Europe/Vilnius"
+       "Offset" "GMT+2"
+     )
+}}
+{{- $social := slice
+     (dict "Name" "X" "Icon" "ico-x.svg" "URL" "https://x.com/ivelum_dev")
+     (dict "Name" "LinkedIn" "Icon" "ico-linkedin.svg" "URL" "https://www.linkedin.com/company/ivelum/")
+     (dict "Name" "YouTube" "Icon" "ico-youtube.svg" "URL" "https://www.youtube.com/@ivelum")
+     (dict "Name" "RSS" "Icon" "ico-rss.svg" "URL" "https://ivelum.com/blog/index.xml")
+}}
+<footer class="site-footer">
   <div class="container">
-    <h2 id="talk">
-      Let's talk
-    </h2>
-    <div class="footer--grid">
-      <div class="footer--contact">
-        {{ partial "author-card.html" (dict
-          "Avatar" (resources.Get (printf "img/avatars/%s.png" (urlize $cto.name)))
-          "Name" $cto.name
-          "Position" (printf "%s at %s" $cto.role site.Title)
-          "Class" "footer--contact-cto"
-        ) }}
-        <p>
-          Tell us about your project! Together, we'll brainstorm
-          the optimal approach and how we can help.
-        </p>
-        <div class="footer--contact-form">
+    <div class="site-footer--top">
+      {{- /* Links from the content lead to #talk */}}
+      <h2 class="site-footer--slogan" id="talk">
+        Let’s build<br>
+        <span class="site-footer--slogan-accent"><em>great</em> products</span><br>
+        together
+      </h2>
+      <div class="site-footer--contact">
+        <div class="site-footer--person">
+          {{ partial "image.html" (dict
+            "Img" (resources.Get "img/avatars/denis-stebunov.png")
+            "Alt" ""
+            "Class" "site-footer--person-photo"
+            "Width" 50
+            "LazyLoading" true
+          ) }}
+          <div>
+            <div class="site-footer--person-name">Denis Stebunov</div>
+            <div class="site-footer--person-position">CTO at ivelum</div>
+          </div>
+        </div>
+        <div class="site-footer--actions">
           <a
             href="{{ $org.bookingURL }}"
             data-contact-open="book"
@@ -29,35 +59,118 @@
             }}
             Book a call
           </a>
-          <span class="footer--contact-or">or</span>
-          <a href="mailto:{{ $org.email }}" class="footer--contact-mail">
-            {{
-              (resources.Get "img/ico-mail.svg").Content
-              | strings.TrimSpace | safeHTML
-            }}
-            {{ $org.email }}
-          </a>
+          <div class="site-footer--email">
+            <span>or</span>
+            <a href="mailto:info@ivelum.com" class="site-footer--link is-email">info@ivelum.com</a>
+          </div>
         </div>
       </div>
-      <div class="footer--offices">
-        {{- /* Offices come from the contact page, like the schema.org addresses. */}}
-        {{- with site.GetPage "/contact" }}
-          {{- range sort (where .Pages "Params.category" "address") "File.Path" }}
-        <div class="footer--offices-item">
-          <div class="footer--offices-title">{{ .Params.footerTitle | default .Title }}</div>
-          <a {{ printf "href=%q" (printf "tel:%s" (replace .Params.phone " " "")) | safeHTMLAttr }} class="link-white">{{ .Params.phone | safeHTML }}</a><br/>
-          {{ .Params.address }}
+      {{- range $offices }}
+        <div class="site-footer--office" data-tz="{{ .TimeZone }}" data-city="{{ .City }}">
+          {{- /* The hands stay hidden until office-clock.js has set the time */}}
+          <svg
+            class="site-footer--clock"
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            role="img"
+            aria-label="Local time"
+          >
+            <circle cx="20" cy="20" r="19.5" stroke-opacity=".6"/>
+            <g data-clock-hands visibility="hidden" stroke-linecap="round">
+              <line data-clock-hour x1="20" y1="20" x2="20" y2="11" stroke-width="1.75"/>
+              <line data-clock-minute x1="20" y1="20" x2="20" y2="6.5" stroke-width="1.25"/>
+              <circle cx="20" cy="20" r="1.75" fill="currentColor" stroke="none"/>
+            </g>
+          </svg>
+          <div class="site-footer--office-country">{{ .Country }}</div>
+          <div class="site-footer--office-address">{{ delimit .Address "<br>" | safeHTML }}</div>
+          <a
+            class="site-footer--link is-phone"
+            href="tel:{{ replace .Phone " " "" }}"
+          >
+            {{- .Phone -}}
+          </a>
+          <div class="site-footer--office-time" data-clock-label>{{ .City }} · {{ .Offset }}</div>
         </div>
+      {{- end }}
+      <div class="site-footer--social">
+        <span>Follow us</span>
+        {{- range $social }}
+          <a
+            class="site-footer--social-link"
+            href="{{ .URL }}"
+            target="_blank"
+            rel="noopener"
+            aria-label="{{ .Name }}"
+          >
+            {{- (resources.Get (printf "img/%s" .Icon)).Content | strings.TrimSpace | safeHTML -}}
+          </a>
+        {{- end }}
+      </div>
+    </div>
+    <nav class="site-footer--menu" aria-label="Footer">
+      {{- range site.Menus.main }}
+        {{- /* Subsections come from the same data as the header menus */}}
+        {{- $items := slice }}
+        {{- if eq .Params.menuType "services" }}
+          {{- range hugo.Data.services_menu.groups }}
+            {{- range .items }}
+              {{- $items = $items | append (dict "Name" .title "URL" (site.GetPage .page).RelPermalink) }}
+            {{- end }}
+          {{- end }}
+        {{- else if eq .Params.menuType "industries" }}
+          {{- range hugo.Data.industries_menu.items }}
+            {{- $items = $items | append (dict "Name" .title "URL" (site.GetPage .page).RelPermalink) }}
+          {{- end }}
+        {{- else }}
+          {{- range .Children }}
+            {{- $items = $items | append (dict "Name" .Name "URL" .URL) }}
           {{- end }}
         {{- end }}
-        <div class="footer--copyright">
-          © {{ site.Title }} {{ $org.foundingDate }} – {{ dateFormat "2006" now }}
-          <a href="{{ (site.GetPage "/privacy").RelPermalink }}" class="link-light">Privacy policy</a>
+        <div class="site-footer--column">
+          {{- if .URL }}
+            <a
+              class="site-footer--link is-title"
+              href="{{ .URL }}"
+              {{- if eq $.RelPermalink .URL }} aria-current="page"{{ end }}
+            >
+              {{- .Name -}}
+            </a>
+          {{- else }}
+            <div class="site-footer--column-title">{{ .Name }}</div>
+          {{- end }}
+          {{- range $items }}
+            <a
+              class="site-footer--link"
+              href="{{ .URL }}"
+              {{- if eq $.RelPermalink .URL }} aria-current="page"{{ end }}
+            >
+              {{- .Name -}}
+            </a>
+          {{- end }}
         </div>
+      {{- end }}
+    </nav>
+    <div class="site-footer--legal">
+      <div class="site-footer--column">© ivelum 2003–{{ dateFormat "2006" now }}</div>
+      <div class="site-footer--column">
+        <a
+          class="site-footer--link is-legal"
+          href="/privacy/"
+          {{- if eq .RelPermalink "/privacy/" }} aria-current="page"{{ end }}
+        >
+          {{- "Privacy policy" -}}
+        </a>
       </div>
     </div>
   </div>
-</div>
+</footer>
+
+{{- $clock := resources.Get "js/office-clock.js" | js.Build (dict "minify" true "format" "esm") | fingerprint }}
+<script src="{{ $clock.RelPermalink }}" type="module"></script>
 
 {{ partial "calendly.html" }}
 {{ partial "contact-form.html" }}

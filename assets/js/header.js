@@ -1,4 +1,5 @@
 import { isPlainClick } from './modal.js';
+import { setupStickyHeader } from './sticky-header.js';
 
 const OPEN_DELAY = 150;
 const CLOSE_DELAY = 300;
@@ -262,6 +263,7 @@ const setupSubmenus = (header) => {
 
   return {
     close,
+    isOpen: () => Boolean(current),
     showDefault: () => submenus.forEach((item) => setOpen(item, item.isDefault)),
   };
 };
@@ -273,6 +275,9 @@ document.querySelectorAll('.header').forEach((header) => {
   const submenus = setupSubmenus(header);
   let isMenuOpen = false;
   let wasMenuOpened = false;
+  const stickyHeader = setupStickyHeader(header, {
+    isMenuOpen: () => isMenuOpen || submenus.isOpen(),
+  });
 
   const renderMenu = () => {
     logo.classList.toggle('is-open', isMenuOpen);
@@ -293,6 +298,7 @@ document.querySelectorAll('.header').forEach((header) => {
     isMenuOpen = true;
     if (!wasMenuOpened) submenus.showDefault();
     wasMenuOpened = true;
+    stickyHeader.showAtOnce();
     renderMenu();
     const scrollLock = await getScrollLock();
     if (isMenuOpen) scrollLock.disablePageScroll();

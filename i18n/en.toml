@@ -1,3 +1,0 @@
-[minute_with_count]
-one = '{{ . }} minute'
-other = '{{ . }} minutes'

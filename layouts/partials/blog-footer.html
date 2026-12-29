@@ -4,30 +4,42 @@
       <a class="footer--logo" href="/" aria-label="ivelum">{{ (resources.Get "img/logo.svg").Content | strings.TrimSpace | safeHTML }}</a>
       <div class="footer--menu">
         {{- range site.Menus.main }}
-          {{- if .HasChildren }}
-            <div class="footer--submenu">
-              <div class="footer--submenu-title">
-                {{ .Name }}:
-              </div>
+          {{- /* Subsections come from the same data as the header menus */}}
+          {{- $items := slice }}
+          {{- if eq .Params.menuType "services" }}
+            {{- range hugo.Data.services_menu.groups }}
+              {{- range .items }}
+                {{- $items = $items | append (dict "Name" .title "URL" (site.GetPage .page).RelPermalink) }}
+              {{- end }}
+            {{- end }}
+          {{- else if eq .Params.menuType "industries" }}
+            {{- range hugo.Data.industries_menu.items }}
+              {{- $items = $items | append (dict "Name" .title "URL" (site.GetPage .page).RelPermalink) }}
+            {{- end }}
+          {{- else }}
+            {{- range .Children }}
+              {{- $items = $items | append (dict "Name" .Name "URL" .URL) }}
+            {{- end }}
+          {{- end }}
+          <div class="footer--submenu">
+            {{- if .URL }}
+              <a class="footer--submenu-title" href="{{ .URL }}">{{ .Name }}</a>
+            {{- else }}
+              <div class="footer--submenu-title">{{ .Name }}</div>
+            {{- end }}
+            {{- with $items }}
               <div class="footer--submenu-items">
-                {{- range .Children }}
+                {{- range . }}
                   <a
-                    class="footer--submenu-item{{- if eq $.RelPermalink .URL }} is-active{{ end -}}"
+                    class="footer--submenu-item{{ if eq $.RelPermalink .URL }} is-active{{ end }}"
                     href="{{ .URL }}"
                   >
                     {{- .Name -}}
                   </a>
                 {{- end }}
               </div>
-            </div>
-          {{- else }}
-            <a
-              href="{{ .URL }}"
-              class="footer--menu-item {{- if eq $.RelPermalink .URL }} is-active{{ end -}}"
-            >
-              {{ .Name }}
-            </a>
-          {{- end }}
+            {{- end }}
+          </div>
         {{- end }}
       </div>
     </div>

@@ -72,10 +72,7 @@ basically perfect now… which makes them even less useful! There was not much
 signal there before, and now it approaches zero.
 
 Instead of CVs, we rely on the application form and quick screening with our
-HR, where we can ask specific questions that are important for us. Two of my
-favorite questions in the form are “What do you like to do at work?” and
-“What don’t you like?” An answer like “Frontend is not my favorite part, but I
-can do it” is a real signal when you hire for a full-stack role. It gives us
+HR, where we can ask specific questions that are important for us. It gives us
 enough information to decide whether we want to invite the candidate for an
 interview or not.
 
@@ -94,7 +91,7 @@ description page, but it turns out that some people would still try to use AI
 in our interviews. If we have a strong suspicion that that’s the case, we do
 not proceed with such a candidate any further.
 
-## How we structure technical interviews without live coding
+## Technical interviews without live coding
 
 We want our interviews to be closer to real life, which is why there’s no live
 coding, and we do not ask about algorithms. No one expects developers to write
@@ -116,13 +113,11 @@ and what didn't?
 When we talk about technology, we prefer open-ended, broad questions instead
 of narrow and specific ones. For example, we may ask which technologies the
 candidate likes most and why, or ask to share some tips and tricks based on
-their experience. Most of our projects use React, so a typical question is:
-“Tell me about state management in React. What are the options, and which do
-you prefer?” There is no single right answer here. All of that, combined with
-discussion of the candidate’s experience and the questions they’re willing to ask about our projects gives
+their experience. All of that, combined with discussion of the candidate’s
+experience and the questions they’re willing to ask about our projects gives
 us a pretty solid understanding of what the candidate is up to.
 
-## Surprisingly useful take-home assignment built with AI
+## Surprisingly useful AI-based assignment
 
 Before AI, our take-home challenge was a system design task. We asked people
 to design a system while diving into some details but not building a whole
@@ -137,26 +132,26 @@ to build a working prototype. In fact, you can one-shot it with almost any
 modern coding model. But making it actually good, understanding how it works
 internally, and being able to explain all the tradeoffs is another story. Very
 few people could do it well, and when they did, it was a strong signal for us.
-And the new process didn’t make our probation any harder to pass: the share
-of new hires who pass it is about the same as before AI.
 
-This was the first code review challenge that actually worked in our company.
-Even in the AI era, we expect developers to be fully responsible for the code
-they produced and understand the internals. However, not too many developers
-can do it well. Historically, most of them were never good at code reviews,
-preferring to write the code themselves rather than looking at someone else’s
-code. But for a developer role at ivelum, it’s paramount. If the candidate
-doesn’t understand the code their AI agent produced, they’re not fit for this
-role.
+## Code review challenge that actually worked
+
+This AI-based assignment was the first code review challenge that actually
+worked in our company. Even in the AI era, we expect developers to be fully
+responsible for the code they produced and understand the internals. However,
+not too many developers can do it well. Historically, most of them were never
+good at code reviews, preferring to write the code themselves rather than
+looking at someone else’s code. But for a developer role at ivelum, it’s
+paramount. If the candidate doesn’t understand the code their AI agent produced,
+they’re not fit for this role.
 
 We tried code review challenges in the past, asking candidates to review the
 code we provided, but it never worked well. To do a quality code review, the
 candidate needs a lot of context: What this project is about, why this task
 exists, how it fits into the overall system, etc. If it’s our code, there’s
-simply not enough time during the interview to dive into all of the details. However,
-when we talk about the code the candidate produced themselves together with
-their AI agent, it’s precisely the right conditions that perfectly match their
-future work.
+simply not enough time during the interview to dive into all of the details.
+However, when we talk about the code the candidate produced themselves together
+with their AI agent, it’s precisely the right conditions that perfectly match
+their future work.
 
 ## New requirements: Full-stack Developer 2.0
 
@@ -191,7 +186,7 @@ fact, such people existed long before AI. Maybe you’ve heard about the
 [Indie Hackers >](https://www.indiehackers.com) community, which consists of
 people who build their product themselves, wearing all possible hats in the
 process. Some of them are very successful. Now, with the help of AI, more
-people can become “indie hackers,” and it’s not just solopreneurs. We see the
+people can become "indie hackers," and it’s not just solopreneurs. We see the
 same happening in the enterprise environment; we see it in our company.
 
 When we can write the code much faster, something else becomes a bottleneck,
@@ -201,18 +196,29 @@ optimized when one person owns a product or a feature from start to finish.
 We’re making a big bet on this, and the first results from our clients are
 overwhelmingly positive.
 
-Unfortunately, we cannot rely solely on hiring to find such people, at least
-not today. Such a role is very new on the job market, and the right candidates
-are extremely rare. So we have to complement hiring with our internal training.
-We let developers work on our own startups, letting them make product decisions,
-come up with the designs, and handle everything related to building a feature.
-We provide them with coaching and feedback; for example, we have a professional
-designer who works exclusively with developers, helping them strengthen their
-design skills.
+## Hiring followed by training
+
+We cannot rely solely on hiring to find great candidates for this role, at
+least not today. Similar positions have already started to appear on the job
+market, but they are still very new, and ideal candidates who indeed check all
+the boxes are extremely rare.
+
+So we have to complement hiring with our internal training. We find people who
+are very motivated and as close to our perfect candidate as reasonably possible,
+and then help them develop the skills that need improvement. They can only
+achieve this through practice, so we let them work on our internal startups
+and own features from start to finish. They do competitor research, make
+product decisions, come up with the designs, build it, own quality and
+security, and handle user feedback. We provide them with coaching and
+constantly evaluate the quality of their work. For example, we have
+a professional designer who works exclusively with developers, helping them
+strengthen their design skills.
+
 
 ## Bottom line
 
-AI has changed the way we hire developers. We say YES to:
+While our hiring pipeline looks the same on the surface, AI has actually
+changed the way we hire developers. We say YES to:
 
 - **New job requirements**: see the
   [Full-stack Developer 2.0](#new-requirements-full-stack-developer-20) above.
@@ -227,7 +233,13 @@ AI has changed the way we hire developers. We say YES to:
 - **Live coding**: it’s not how developers work in real life.
 - **Algorithms**: maybe it makes sense for some, but not for us.
 
-If you need developers who already work this way, ivelum
-[builds web and mobile products](/services/web-and-mobile-development/) with
-full-stack teams, and every team comes with a
-[free fractional CTO](/services/fractional-cto/).
+It doesn't mean that everyone should do the same. Despite all the improvements
+we made and the abundance of candidates on today's job market, hiring for our
+Full-stack Developer 2.0 role remains difficult because the bar is really high.
+If you need to fill up developer positions in your company quickly, you may want
+to stick to more traditional job descriptions, like separate roles for product
+managers, designers, and developers.
+
+Alternatively, if you need such a superhero for your project who can do it
+all, and you need it today, we have some very talented folks available. Feel
+free to [reach out](/contact/) 🙂

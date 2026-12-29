@@ -50,12 +50,7 @@
         <div class="menu--promo-title h3">{{ .title }}</div>
         <div class="menu--promo-text">{{ .text }}</div>
       </div>
-      <a
-        class="menu--promo-button btn btn-with-arrow"
-        href="{{ .link }}"
-        {{- with .mode }} data-contact-open="{{ . }}"{{ end }}
-        {{- with .variant }} data-contact-variant="{{ . }}"{{ end }}
-      >
+      <a class="menu--promo-button btn btn-with-arrow" href="{{ .link }}">
         {{- .button }}
         {{ (resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML }}
       </a>

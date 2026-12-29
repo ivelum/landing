@@ -32,6 +32,11 @@
 html {
   scroll-behavior: smooth;
   box-sizing: border-box;
+  // Anchors stop below the fixed header
+  scroll-padding-top: $header-height-mobile;
+  @include media-up(lg) {
+    scroll-padding-top: $header-height-desktop;
+  }
 }
 
 body {

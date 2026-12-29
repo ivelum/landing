@@ -113,6 +113,6 @@ import * as params from '@params';
       observer.disconnect();
       preload();
     }, { rootMargin: '600px 0px' });
-    observer.observe(document.querySelector('.footer--default'));
+    observer.observe(document.querySelector('.site-footer'));
   }
 })();

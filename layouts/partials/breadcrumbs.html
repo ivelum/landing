@@ -1,0 +1,20 @@
+{{- /* The visible breadcrumbs. Names and links come from the BreadcrumbList
+       node, so the page and its structured data cannot disagree. */ -}}
+{{- with partial "structured-data/breadcrumbs.html" . }}
+  {{- $last := sub (len .itemListElement) 1 }}
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol class="breadcrumbs--list">
+      {{- range $i, $item := .itemListElement }}
+        {{- if lt $i $last }}
+          <li class="breadcrumbs--item">
+            <a class="breadcrumbs--link" href="{{ (urls.Parse $item.item).Path }}">{{ $item.name }}</a>
+          </li>
+        {{- else }}
+          <li class="breadcrumbs--item">
+            <span class="breadcrumbs--current" aria-current="page">{{ $item.name }}</span>
+          </li>
+        {{- end }}
+      {{- end }}
+    </ol>
+  </nav>
+{{- end }}

@@ -233,6 +233,16 @@
   }
 }
 
+// The fixed header does not scroll with the page, so on a low screen the end of
+// the menu would be out of reach
+.header.is-fixed .header--submenu-panel {
+  @include media-up(lg) {
+    max-height: calc(100vh - #{$header-height-desktop});
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 // The gap above the panel. The other menu items and the header button come
 // later or lie higher, so the strip does not take clicks away from them.
 .header--submenu.is-wide.is-open::after {

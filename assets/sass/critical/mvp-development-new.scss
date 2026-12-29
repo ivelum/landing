@@ -1,0 +1,225 @@
+@import './base';
+
+// The hero is here, the blocks below it are in non-critical. Class names and
+// the ids inside the drawings are kept as in the design: the animation will be
+// attached to them.
+
+// Not in _vars.scss: only the hero has this background
+$mvp-hero-gradient: linear-gradient(127deg, #f5f1ff, #e2d6ff);
+// What is left inside .container without its side padding: the blocks line up
+// with the header and the footer
+$mvp-content-width: $container-default-max-width - 40px;
+
+.mvp-new {
+  line-height: 2rem;
+
+  @include media-up(xl) {
+    font-size: $font-size-bigger;
+    line-height: 2.25rem;
+  }
+
+  :where(h1, h2, h3, p, ul, li) {
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(ul) {
+    list-style: none;
+  }
+}
+
+.mvp-container {
+  margin: 0 auto;
+  max-width: $mvp-content-width;
+  width: calc(100% - 2.5rem);
+}
+
+// The header lies over the hero, so the hero starts at the top of the page.
+// --fw is the width of the group of figures. Every size of the drawing is
+// derived from it, so that the figures always stay on the grid of the floor.
+// --m is the distance from the group to the right edge of the hero: the figures
+// end where the container does.
+.mvp-hero {
+  --fw: calc(100vw - 40px);
+  --m: max(20px, calc((100% - #{$mvp-content-width}) / 2));
+  background: $mvp-hero-gradient;
+  overflow: hidden;
+  position: relative;
+
+  @include media-up(sm) {
+    --fw: 422px;
+  }
+
+  @include media-up(md) {
+    --fw: clamp(349px, 45.45vw, 450px);
+    min-height: calc(var(--fw) * 1.38565 + 46px);
+  }
+
+  @include media-up(lg) {
+    --fw: 450px;
+    min-height: 624px;
+  }
+
+  @include media-up(xl) {
+    --fw: 562.9px;
+    min-height: 780px;
+  }
+
+  &__copy {
+    padding-bottom: calc(var(--fw) * 1.137 + 53px);
+    padding-top: calc(#{$header-height-mobile} + 1.25rem);
+    position: relative;
+    z-index: 1;
+
+    @include media-up(sm) {
+      padding-bottom: 466px;
+      padding-top: calc(#{$header-height-mobile} + 1.625rem);
+    }
+
+    @include media-up(md) {
+      padding-bottom: 3rem;
+    }
+
+    @include media-up(lg) {
+      padding-top: calc(#{$header-height-desktop} + 4.375rem);
+    }
+
+    @include media-up(xl) {
+      padding-top: calc(#{$header-height-desktop} + 6.625rem);
+    }
+  }
+
+  &__crumbs {
+    color: $font-color-gray;
+    font-size: $font-size-smaller;
+    line-height: 1.5rem;
+
+    @include media-up(sm) {
+      font-size: $font-size-default;
+    }
+  }
+
+  h1 {
+    font-size: min(2.125rem, 9.2vw);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-top: 1rem;
+
+    @include media-up(sm) {
+      font-size: 2.625rem;
+      margin-top: 1.125rem;
+    }
+
+    @include media-up(lg) {
+      font-size: 3.25rem;
+      margin-top: 1.25rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 4.5rem;
+      margin-top: 1.5rem;
+    }
+
+    span {
+      color: $primary-orange;
+      display: block;
+    }
+
+    em {
+      // The bold italic is a family of its own, see _site-footer.scss
+      font-family: 'Montserrat Bold Italic', 'Montserrat', sans-serif;
+    }
+  }
+
+  &__lead {
+    margin-top: 1rem;
+    max-width: 312px;
+
+    @include media-up(sm) {
+      margin-top: 1.125rem;
+      max-width: 530px;
+    }
+
+    @include media-up(md) {
+      max-width: 350px;
+    }
+
+    @include media-up(lg) {
+      margin-top: 1.25rem;
+      max-width: 460px;
+    }
+
+    @include media-up(xl) {
+      margin-top: 1.5rem;
+      max-width: 590px;
+    }
+  }
+
+  // The site's button. On phones it takes the full width and is as tall as the
+  // plain .btn. The label fits on one line from 360px up; on narrower screens
+  // it wraps.
+  .btn {
+    margin-top: 1.375rem;
+
+    @include media-down(sm) {
+      display: flex;
+      gap: 0.5rem;
+      line-height: 2.25rem;
+      padding: 0.5rem 1rem;
+      white-space: normal;
+    }
+
+    @include media-up(sm) {
+      margin-top: 1.5rem;
+    }
+
+    @include media-up(lg) {
+      margin-top: 2.25rem;
+    }
+
+    @include media-up(xl) {
+      margin-top: 2.5rem;
+    }
+  }
+
+  &__floor {
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to top, black calc(var(--fw) * 0.83), transparent calc(var(--fw) * 1.137 + 120px));
+    mask-image: linear-gradient(to top, black calc(var(--fw) * 0.83), transparent calc(var(--fw) * 1.137 + 120px));
+    overflow: hidden;
+    position: absolute;
+
+    @include media-up(sm) {
+      -webkit-mask-image: linear-gradient(to top, black 370px, transparent 590px);
+      mask-image: linear-gradient(to top, black 370px, transparent 590px);
+    }
+
+    @include media-up(md) {
+      -webkit-mask-image: linear-gradient(130deg, transparent 43%, black 77%);
+      mask-image: linear-gradient(130deg, transparent 43%, black 77%);
+    }
+  }
+
+  &__floor svg,
+  &__figures {
+    bottom: 14px;
+    height: calc(var(--fw) * 1.38565);
+    overflow: visible;
+    position: absolute;
+    right: calc(var(--m) - var(--fw) * 0.28246);
+    width: calc(var(--fw) * 2.5581);
+
+    @include media-up(sm) {
+      bottom: 19px;
+    }
+
+    @include media-up(md) {
+      bottom: auto;
+      top: 34px;
+    }
+
+    @include media-up(lg) {
+      top: 0;
+    }
+  }
+}
