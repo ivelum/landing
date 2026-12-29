@@ -1,0 +1,552 @@
+@import './base';
+
+// Not in _vars.scss: the thin lines between the numbers, the same colour as in
+// the drawings
+$mvp-lavender: #cdbbfa;
+
+// The last block has its own padding, the gap above the footer is not needed
+.mvp-new ~ .site-footer {
+  margin-top: 0;
+}
+
+// The sizes of h2 are the site's own
+.mvp-h2 {
+  color: $primary-violet;
+
+  b {
+    color: $primary-orange;
+    font-weight: inherit;
+  }
+}
+
+.mvp-weeks {
+  background: $background-darker;
+  padding: 3.5rem 0;
+
+  @include media-up(sm) {
+    padding: 5rem 0;
+  }
+
+  @include media-up(xl) {
+    padding: 6.25rem 0;
+  }
+
+  &__head {
+    display: grid;
+    gap: 1.25rem;
+
+    @include media-up(lg) {
+      gap: 1.5rem;
+      grid-template-columns: 1fr 440px;
+    }
+
+    @include media-up(xl) {
+      grid-template-columns: 1fr 466px;
+    }
+
+    a {
+      background-image: none;
+      color: $primary-violet;
+      text-decoration: underline;
+    }
+  }
+
+  // The break before "not months": the heading takes two lines from `sm` to
+  // `lg` and three on the other screens
+  &__br {
+    @include media-up(sm) {
+      display: none;
+    }
+
+    @include media-up(lg) {
+      display: inline;
+    }
+  }
+
+  // --plot is the height of the plot, --x0 and --top the start of the curve,
+  // --d its depth, --spot the position of its lowest point.
+  &__chart {
+    --d: 104px;
+    --plot: 226px;
+    --spot: 49.7%;
+    --top: 102px;
+    --x0: 20px;
+    background: $white;
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 104fr 125fr 106fr;
+    margin-top: 2rem;
+    overflow: hidden;
+    position: relative;
+
+    @include media-up(sm) {
+      --d: 115px;
+      --plot: 220px;
+      --spot: 49.44%;
+      --top: 88px;
+      --x0: 28px;
+      grid-template-columns: 174fr 182fr 180fr;
+      margin-top: 2.5rem;
+    }
+
+    @include media-up(md) {
+      --d: 125px;
+      --plot: 232px;
+      --spot: 37.5%;
+      --top: 90px;
+      grid-template-columns: 1fr 1fr 2fr;
+    }
+
+    @include media-up(lg) {
+      --d: 135px;
+      --plot: 242px;
+      --spot: 44.12%;
+      --x0: 32px;
+      grid-template-columns: 280fr 280fr 392fr;
+      margin-top: 3rem;
+    }
+
+    @include media-up(xl) {
+      --d: 143.57px;
+      --plot: 250px;
+      --spot: 43.85%;
+      --x0: 40px;
+      grid-template-columns: 328fr 328fr 466fr;
+      margin-top: 3.5rem;
+    }
+  }
+
+  &__col {
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+    padding: calc(var(--plot) + 1rem) 0 1.25rem 0.75rem;
+
+    @include media-up(sm) {
+      font-size: $font-size-smaller;
+      line-height: 1.25rem;
+      padding-left: 1.25rem;
+      padding-right: 0.5rem;
+    }
+
+    @include media-up(md) {
+      padding-bottom: 1.75rem;
+      padding-top: calc(var(--plot) + 1.5rem);
+    }
+
+    @include media-up(lg) {
+      font-size: $font-size-default;
+      line-height: 1.5rem;
+      padding-left: 1.5rem;
+    }
+
+    @include media-up(xl) {
+      padding-left: 2rem;
+      padding-right: 1rem;
+    }
+
+    // The site makes paragraphs bigger from `xl` up, these stay the same
+    p {
+      font-size: inherit;
+    }
+
+    h3 {
+      color: $font-color-dark;
+      font-size: $font-size-default;
+      font-weight: $font-weight-default;
+      line-height: 1.5rem;
+      margin-bottom: 0.25rem;
+
+      @include media-up(sm) {
+        font-size: $font-size-bigger;
+        line-height: 1.75rem;
+      }
+
+      @include media-up(lg) {
+        font-size: 1.25rem;
+        line-height: 1.875rem;
+      }
+
+      @include media-up(xl) {
+        font-size: 1.375rem;
+        line-height: 2.1875rem;
+      }
+    }
+
+    &--spot {
+      background: $violet-light-background;
+
+      h3 {
+        color: $primary-violet;
+        font-weight: $font-weight-semi-bold;
+      }
+    }
+  }
+
+  &__plot {
+    height: var(--plot);
+    inset: 0 0 auto;
+    position: absolute;
+  }
+
+  &__label {
+    color: $font-color-dark;
+    font-size: $font-size-smaller;
+    left: 0.75rem;
+    line-height: 1.25rem;
+    max-width: 4rem;
+    position: absolute;
+    top: 1.25rem;
+
+    @include media-up(sm) {
+      font-size: $font-size-default;
+      left: 1.25rem;
+      line-height: 1.5rem;
+      max-width: none;
+    }
+
+    @include media-up(md) {
+      top: 1.5rem;
+    }
+
+    @include media-up(lg) {
+      left: 1.5rem;
+    }
+
+    @include media-up(xl) {
+      left: 2rem;
+    }
+
+    small {
+      color: $font-color-gray;
+      display: block;
+      font-size: 0.75rem;
+      line-height: 1.125rem;
+      margin-bottom: 2px;
+      white-space: nowrap;
+
+      @include media-up(sm) {
+        font-size: $font-size-smaller;
+        line-height: 1.25rem;
+      }
+    }
+
+    &--end {
+      left: auto;
+      right: 0.75rem;
+      text-align: right;
+
+      @include media-up(sm) {
+        left: auto;
+        right: 1.25rem;
+      }
+
+      @include media-up(lg) {
+        left: auto;
+        right: 1.5rem;
+      }
+
+      @include media-up(xl) {
+        left: auto;
+        right: 2rem;
+      }
+    }
+  }
+
+  // Three drawings of the same curve, one at a time
+  &__curve {
+    display: none;
+    height: var(--d);
+    left: var(--x0);
+    overflow: visible;
+    position: absolute;
+    top: var(--top);
+    width: calc(100% - var(--x0) * 2);
+
+    &--mobile {
+      @include media-down(md) {
+        display: block;
+      }
+    }
+
+    &--tablet {
+      @include media-up(md) {
+        display: block;
+      }
+
+      @include media-up(lg) {
+        display: none;
+      }
+    }
+
+    &--wide {
+      @include media-up(lg) {
+        display: block;
+      }
+    }
+  }
+
+  &__end {
+    background: $primary-violet;
+    border-radius: 50%;
+    height: 6px;
+    left: calc(var(--x0) - 3px);
+    position: absolute;
+    top: calc(var(--top) - 3px);
+    width: 6px;
+
+    &--right {
+      left: auto;
+      right: calc(var(--x0) - 3px);
+    }
+  }
+
+  &__spot {
+    left: var(--spot);
+    position: absolute;
+    top: calc(var(--top) + var(--d));
+
+    svg {
+      display: block;
+      left: -12.5px;
+      position: absolute;
+      top: -12.5px;
+    }
+  }
+
+  &__pill {
+    background: $primary-orange;
+    border-radius: 15px;
+    bottom: 1.75rem;
+    color: $white;
+    font-size: $font-size-smaller;
+    font-weight: $font-weight-semi-bold;
+    left: 0;
+    line-height: 1.25rem;
+    padding: 0.3125rem 0.875rem;
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+
+    @include media-up(sm) {
+      bottom: 2rem;
+    }
+  }
+
+  &__stats {
+    background: $white;
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 1.5rem;
+    overflow: hidden;
+
+    @include media-up(md) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: 280fr 280fr 196fr 196fr;
+    }
+
+    @include media-up(xl) {
+      grid-template-columns: 328fr 328fr 233fr 233fr;
+    }
+  }
+}
+
+.mvp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-content: space-between;
+  min-height: 12rem;
+  padding: 1.25rem 0.5rem 1.25rem 1rem;
+
+  @include media-up(sm) {
+    padding-left: 1.25rem;
+  }
+
+  @include media-up(md) {
+    min-height: 12.5rem;
+    padding-bottom: 1.5rem;
+    padding-right: 0.25rem;
+    padding-top: 1.5rem;
+  }
+
+  @include media-up(lg) {
+    min-height: 13rem;
+    padding-left: 1.5rem;
+    padding-right: 0.5rem;
+  }
+
+  @include media-up(xl) {
+    min-height: 13.25rem;
+    padding-left: 2rem;
+    padding-right: 1rem;
+  }
+
+  svg {
+    display: block;
+    flex: none;
+    height: auto;
+    max-width: 100%;
+  }
+
+  &__text {
+    b {
+      color: $primary-violet;
+      display: block;
+      font-size: 1.5rem;
+      font-weight: $font-weight-bold;
+      line-height: 2rem;
+      margin-bottom: 0.25rem;
+
+      @include media-up(lg) {
+        font-size: 1.75rem;
+        line-height: 2.25rem;
+      }
+
+      @include media-up(xl) {
+        font-size: 2rem;
+        line-height: 2.5rem;
+      }
+    }
+
+    // The same number of lines in a row keeps the figures above them level
+    span {
+      display: block;
+      font-size: $font-size-smaller;
+      line-height: 1.25rem;
+      min-height: 2.5rem;
+    }
+  }
+
+  &:nth-child(1) {
+    background: $violet-light-background;
+
+    b {
+      color: $primary-orange;
+    }
+  }
+
+  &:nth-child(n + 3) {
+    span {
+      min-height: 3.75rem;
+
+      @include media-up(sm) {
+        min-height: 2.5rem;
+      }
+    }
+
+    @include media-up(md) {
+      box-shadow: inset 1px 0 0 $mvp-lavender;
+    }
+  }
+
+  &:nth-child(4) {
+    @include media-down(md) {
+      box-shadow: inset 1px 1px 0 $mvp-lavender;
+    }
+  }
+}
+
+.mvp-services {
+  background: $white;
+  padding: 3.5rem 0;
+
+  @include media-up(sm) {
+    padding: 5rem 0;
+  }
+
+  @include media-up(xl) {
+    padding: 6.25rem 0;
+  }
+
+  &__head {
+    display: grid;
+    gap: 1.25rem;
+
+    @include media-up(lg) {
+      align-items: end;
+      column-gap: 1.5rem;
+      // The text stands above the last of the three cards
+      grid-template-columns: calc((100% - 3rem) / 3 * 2 + 1.5rem) 1fr;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+
+    @include media-up(sm) {
+      gap: 1rem;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 2.5rem;
+    }
+
+    @include media-up(md) {
+      gap: 1.5rem;
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 3rem;
+    }
+
+    @include media-up(xl) {
+      margin-top: 4rem;
+    }
+  }
+
+  &__card {
+    background: $background-darker;
+    border-radius: 4px;
+    padding: 1.5rem;
+
+    @include media-up(sm) {
+      padding: 1.5rem 1.25rem;
+    }
+
+    @include media-up(md) {
+      padding: 1.75rem;
+    }
+
+    @include media-up(lg) {
+      padding: 1.75rem 1.5rem;
+    }
+
+    @include media-up(xl) {
+      padding: 2rem;
+    }
+
+    svg {
+      display: block;
+      height: 3rem;
+      margin-bottom: 1.25rem;
+      width: 3rem;
+
+      @include media-up(md) {
+        margin-bottom: 1.75rem;
+      }
+    }
+
+    h3 {
+      color: $font-color-dark;
+      font-size: $font-size-bigger;
+      font-weight: $font-weight-default;
+      line-height: 1.75rem;
+      margin-bottom: 0.5rem;
+
+      @include media-up(lg) {
+        font-size: 1.25rem;
+        line-height: 1.875rem;
+      }
+
+      @include media-up(xl) {
+        font-size: 1.375rem;
+        line-height: 2.1875rem;
+      }
+    }
+  }
+}
