@@ -402,5 +402,21 @@
     <p class="mvp-process__next">What we learn goes into the next version</p>
     </div></div>
     </section>
+
+    {{- /* Pricing. The empty box is the place for the price slider, the button
+           is the same as in the hero. */}}
+    <section class="mvp-pricing">
+    <div class="mvp-container mvp-pricing__row">
+    <div><h2 class="mvp-h2">Startups get <br class="mvp-pricing__br"><b>20% off</b> <br class="mvp-pricing__br-lg">MVP development</h2>
+    <p class="mvp-pricing__lead">A first version is likely to stay under $10k. Move the slider to see your price with the startup discount.</p></div>
+    <div class="mvp-pricing__visual" aria-hidden="true"></div>
+    <div class="mvp-pricing__who"><h3>Who gets 20% off</h3>
+    <p>Bootstrapped startups under five years old, and VC-backed startups at Series B or earlier. The maximum discount is $2,000.</p>
+    <a href="https://calendly.com/ivelum/consultation" data-contact-open="book" class="btn btn-big btn-with-arrow">
+    Claim your discount
+    {{ (resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML }}
+    </a></div>
+    </div>
+    </section>
   </main>
 {{- end }}
