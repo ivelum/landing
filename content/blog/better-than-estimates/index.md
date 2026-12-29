@@ -251,7 +251,8 @@ they're working, so why not check back when they're supposed to finish? The
 problem is that it could be too late. There are many unknowns that developers
 unpack one by one as they progress through the task.
 
-Frequent discussions of progress help identify bottlenecks and allow us to
+[Frequent discussions of progress](/blog/why-public-chats-are-better-than-direct-messages/)
+help identify bottlenecks and allow us to
 adjust requirements on the fly if it turns out that the original task is more
 complicated than we initially thought. The optimal check-in schedule may vary
 from one team to another. Some use daily standups, while others prefer weekly
