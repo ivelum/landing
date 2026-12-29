@@ -1,0 +1,29 @@
+# Company facts, in one place. The page templates show them and the schema.org
+# markup (layouts/partials/structured-data/) describes the same values, so a
+# change here updates both. Read them with hugo.Data.company.
+
+organization:
+  legalName: ivelum
+  foundingDate: '2003'
+  email: info@ivelum.com
+  bookingURL: https://calendly.com/ivelum/consultation
+  # Profiles on other sites, also the "sameAs" list of the organization.
+  profiles:
+    linkedin: https://www.linkedin.com/company/ivelum/
+    youtube: https://www.youtube.com/@ivelum
+    x: https://x.com/ivelum_dev
+    clutch: https://clutch.co/profile/ivelum
+
+# The team on the About page, in the order it is shown. Photos are resources of
+# content/about/ (content/about/img/). Blog authors are matched by name.
+team:
+  - name: Denis Stebunov
+    role: CTO
+    photo: img/denis-stebunov.jpg
+    linkedin: https://www.linkedin.com/in/denis-stebunov/
+  - name: Polina Lapina
+    role: CEO
+    photo: img/polina-lapina.jpg
+  - name: Olga Lebedeva
+    role: HR
+    photo: img/olga-lebedeva.jpg

@@ -1,3 +1,4 @@
+{{- $org := hugo.Data.company.organization -}}
 {{- $contact := site.GetPage "/contact" }}
 {{- $offices := sort (where $contact.Pages "Params.category" "address") "File.Path" }}
 {{- $icon := dict
@@ -30,7 +31,7 @@
       <p class="booking-modal--card-text">
         Write to us about your project or any question.
       </p>
-      <a href="mailto:info@ivelum.com">info@ivelum.com</a>
+      <a href="mailto:{{ $org.email }}">{{ $org.email }}</a>
     </div>
 
     <div class="booking-modal--card booking-modal--card-offices">
@@ -128,7 +129,7 @@
     {{/* Narrow screens get the contacts as a single row of chips instead of
          the stacked block below. */}}
     <div class="booking-modal--chips">
-      <a class="booking-modal--chip" href="mailto:info@ivelum.com">
+      <a class="booking-modal--chip" href="mailto:{{ $org.email }}">
         {{ index $icon "mail" | strings.TrimSpace | safeHTML }}<span
           class="booking-modal--chip-label">Email</span>
       </a>
@@ -168,7 +169,7 @@
 
     <div class="booking-modal--contacts">
       <div class="h3" role="heading" aria-level="3">Contact us</div>
-      <a href="mailto:info@ivelum.com">info@ivelum.com</a>
+      <a href="mailto:{{ $org.email }}">{{ $org.email }}</a>
 
       {{- range $offices }}
       <div class="booking-modal--office">
@@ -198,7 +199,7 @@
     <div class="booking-modal--body">
       <div class="booking-modal--status" role="status">
         <p data-calendly-status>Loading available times…</p>
-        <a href="https://calendly.com/ivelum/consultation" target="_blank" rel="noopener">Open Calendly in a new tab</a>
+        <a href="{{ $org.bookingURL }}" target="_blank" rel="noopener">Open Calendly in a new tab</a>
       </div>
       <div class="booking-modal--widget" inert></div>
     </div>
@@ -225,7 +226,7 @@
     {{ index $icon "chevronRight" | strings.TrimSpace | safeHTML }}
   </button>
 </dialog>
-{{- $script := resources.Get "js/calendly.js" | js.Build (dict "minify" true) | fingerprint }}
+{{- $script := resources.Get "js/calendly.js" | js.Build (dict "minify" true "params" (dict "bookingURL" $org.bookingURL)) | fingerprint }}
 <script src="{{ $script.RelPermalink }}" defer></script>
 {{- $chat := resources.Get "js/chat.js" | minify | fingerprint }}
 <script src="{{ $chat.RelPermalink }}" type="module"></script>

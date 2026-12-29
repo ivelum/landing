@@ -1,0 +1,37 @@
+{{- /*
+  Hugo's built-in details shortcode, unchanged in what it renders. It also
+  keeps every question and answer in the page store ("faq"), so the schema.org
+  FAQPage (layouts/partials/structured-data/faq.html) is built from the same
+  shortcode calls and not by parsing the page source.
+*/ -}}
+
+{{- /* Get arguments. */}}
+{{- $class := or (.Get "class") "" }}
+{{- $name := or (.Get "name") "" }}
+{{- $summary := or (.Get "summary") "Details" }}
+{{- $title := or (.Get "title") "" }}
+{{- $open := false }}
+{{- if in (slice "false" false 0) (.Get "open") }}
+	{{- $open = false }}
+{{- else if in (slice "true" true 1) (.Get "open") }}
+	{{- $open = true }}
+{{- end }}
+
+{{- /* Remember the question and its answer, in the order they appear. */}}
+{{- with .Get "summary" }}
+	{{- $answer := $.Inner | $.Page.RenderString (dict "display" "block") | plainify | htmlUnescape }}
+	{{- $.Page.Store.SetInMap "faq" (printf "%04d" $.Ordinal) (dict
+		"question" (. | $.Page.RenderString | plainify | htmlUnescape)
+		"answer" (replaceRE `\s+` " " $answer | strings.TrimSpace)
+	) }}
+{{- end }}
+
+{{- /* Render. */}}
+<details
+	{{- with $class }} class="{{ . }}" {{- end }}
+	{{- with $name }} name="{{ . }}" {{- end }}
+	{{- with $open }} open {{- end }}
+	{{- with $title }} title="{{ . }}" {{- end -}}>
+	<summary>{{ $summary | .Page.RenderString }}</summary>
+	{{ .Inner | .Page.RenderString (dict "display" "block") -}}
+</details>

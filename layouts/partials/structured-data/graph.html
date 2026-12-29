@@ -2,12 +2,12 @@
   One JSON-LD @graph per page. Every page gets the organization, the website,
   the header with its navigation, the footer, the page itself and its
   breadcrumbs; then whatever the page is about: a blog post with its author,
-  tables and videos, a service, an FAQ, a list of pages, the team.
+  videos, a service, an FAQ, a list of pages, the team.
   Nodes refer to each other by @id, so each fact is stated once.
 */ -}}
 {{- $page := . -}}
 {{- $base := site.BaseURL -}}
-{{- $data := hugo.Data.structured_data -}}
+{{- $data := hugo.Data.company -}}
 {{- $orgID := printf "%s#organization" $base -}}
 {{- $websiteID := printf "%s#website" $base -}}
 {{- $logoID := printf "%s#logo" $base -}}
@@ -49,6 +49,8 @@
     ) -}}
   {{- end -}}
 {{- end -}}
+{{- $sameAs := slice -}}
+{{- range $data.organization.profiles }}{{ $sameAs = $sameAs | append . }}{{ end -}}
 {{- $logoURL := absURL "img/favicon/android-chrome-512x512.png" -}}
 {{- $organization := dict
   "@type" "Organization"
@@ -71,17 +73,17 @@
   "email" $data.organization.email
   "address" $addresses
   "contactPoint" $contactPoints
-  "sameAs" $data.organization.sameAs
+  "sameAs" $sameAs
 -}}
 {{- with index $contactPoints 0 -}}
   {{- $organization = merge $organization (dict "telephone" .telephone) -}}
 {{- end -}}
-{{- /* Employees: the CTO is in every page's footer, the rest of the team is
-       shown on the About page. */ -}}
+{{- /* Employees: the CTO is in the footer and on the home page, the rest of
+       the team is shown on the About page. */ -}}
 {{- $employeeRefs := slice -}}
 {{- $personNodes := slice -}}
 {{- range $name, $person := $people -}}
-  {{- if or (eq $page.RelPermalink "/about/") (eq $name "Denis Stebunov") (eq $name $page.Params.author) -}}
+  {{- if or (eq $page.RelPermalink "/about/") (eq (index $person "jobTitle") "CTO") (eq $name $page.Params.author) -}}
     {{- $employeeRefs = $employeeRefs | append (dict "@id" (index $person "@id")) -}}
     {{- $personNodes = $personNodes | append $person -}}
   {{- end -}}
@@ -139,7 +141,8 @@
   "hasPart" $navItems
 ) -}}
 
-{{- /* Footer: contacts, offices and the privacy policy link. */ -}}
+{{- /* Footer: contacts, offices and the privacy policy link. Both footers
+       (footer.html and blog-footer.html) show these two links. */ -}}
 {{- $graph = $graph | append (dict
   "@type" "WPFooter"
   "@id" $footerID
@@ -148,7 +151,7 @@
   "copyrightHolder" (dict "@id" $orgID)
   "copyrightYear" (now.Format "2006")
   "hasPart" (slice
-    (dict "@type" "SiteNavigationElement" "name" "Book a call" "url" "https://calendly.com/ivelum/consultation")
+    (dict "@type" "SiteNavigationElement" "name" "Book a call" "url" $data.organization.bookingURL)
     (dict "@type" "SiteNavigationElement" "name" "Privacy policy" "url" (absURL "privacy/"))
   )
 ) -}}
@@ -249,9 +252,6 @@
   {{- with partial "structured-data/videos.html" . -}}
     {{- $article = merge $article (dict "video" .) -}}
   {{- end -}}
-  {{- with partial "structured-data/tables.html" (dict "Html" (string .Content) "ID" .Permalink) -}}
-    {{- $article = merge $article (dict "hasPart" .) -}}
-  {{- end -}}
   {{- $extra = $extra | append $article -}}
   {{- $extra = $extra | append (dict
     "@type" "Blog"
@@ -321,22 +321,9 @@
   ) -}}
 {{- end -}}
 
-{{- /* Tables outside blog posts, e.g. in service page blocks. */ -}}
-{{- $pageTables := slice -}}
-{{- if not $isPost -}}
-  {{- $html := string .Content -}}
-  {{- if .IsSection -}}
-    {{- range where .Pages "Params.category" "page-block" -}}
-      {{- $html = printf "%s%s" $html (string .Content) -}}
-    {{- end -}}
-  {{- end -}}
-  {{- $pageTables = partial "structured-data/tables.html" (dict "Html" $html "ID" .Permalink) -}}
-{{- end -}}
-
 {{- /* The page. */ -}}
 {{- $breadcrumb := partial "structured-data/breadcrumbs.html" . -}}
 {{- $hasPart := slice (dict "@id" $headerID) (dict "@id" $footerID) -}}
-{{- range $pageTables }}{{ $hasPart = $hasPart | append . }}{{ end -}}
 {{- $webPage := dict
   "@type" (default $pageType .Params.schemaType)
   "@id" $pageID

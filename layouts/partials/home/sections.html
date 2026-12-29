@@ -32,13 +32,14 @@
       <div class="home--hire-us-book">
         {{- (.GetPage "hire-us-book").Content }}
         <div class="home--hire-us-book-footer">
+          {{- $cto := index (where hugo.Data.company.team "role" "CTO") 0 }}
           {{ partial "author-card.html" (dict
-            "Avatar" (resources.Get "img/avatars/denis-stebunov.png")
-            "Name" "Denis Stebunov"
-            "Position" "CTO at ivelum"
+            "Avatar" (resources.Get (printf "img/avatars/%s.png" (urlize $cto.name)))
+            "Name" $cto.name
+            "Position" (printf "%s at %s" $cto.role site.Title)
             "Class" "home--hire-us-author"
           ) }}
-          <a href="https://calendly.com/ivelum/consultation" data-contact-open="book" class="btn btn-small btn-with-arrow">
+          <a href="{{ hugo.Data.company.organization.bookingURL }}" data-contact-open="book" class="btn btn-small btn-with-arrow">
             Book a free consultation
             {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
           </a>

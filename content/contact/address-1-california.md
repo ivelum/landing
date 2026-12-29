@@ -9,4 +9,11 @@ addressLocality: "Redwood City"
 addressRegion: "CA"
 postalCode: "94065"
 addressCountry: "US"
+# How the office is shown in the site footer
+footer:
+  country: United States
+  address: ["624 Canoe Court,", "Redwood City, CA 94065"]
+  city: San Francisco Bay Area
+  timeZone: America/Los_Angeles
+  offset: GMT-8
 ---

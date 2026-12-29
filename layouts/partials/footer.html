@@ -1,27 +1,15 @@
 {{- /* The footer of every page except the blog, which has blog-footer.html.
        Expects the page as its context. */}}
-{{- $offices := slice
-     (dict
-       "Country" "United States"
-       "Address" (slice "624 Canoe Court," "Redwood City, CA 94065")
-       "Phone" "+1 954 842 9121"
-       "City" "San Francisco Bay Area"
-       "TimeZone" "America/Los_Angeles"
-       "Offset" "GMT-8"
-     )
-     (dict
-       "Country" "Lithuania"
-       "Address" (slice "21 Upės g., Vilnius" "LT-08128")
-       "Phone" "+370 675 27718"
-       "City" "Vilnius"
-       "TimeZone" "Europe/Vilnius"
-       "Offset" "GMT+2"
-     )
-}}
+{{- /* Company facts come from data/company.yaml and offices from the contact
+       page: the schema.org markup describes the same values. */}}
+{{- $org := hugo.Data.company.organization }}
+{{- $cto := index (where hugo.Data.company.team "role" "CTO") 0 }}
+{{- $contact := site.GetPage "/contact" }}
+{{- $offices := sort (where $contact.Pages "Params.category" "address") "File.Path" }}
 {{- $social := slice
-     (dict "Name" "X" "Icon" "ico-x.svg" "URL" "https://x.com/ivelum_dev")
-     (dict "Name" "LinkedIn" "Icon" "ico-linkedin.svg" "URL" "https://www.linkedin.com/company/ivelum/")
-     (dict "Name" "YouTube" "Icon" "ico-youtube.svg" "URL" "https://www.youtube.com/@ivelum")
+     (dict "Name" "X" "Icon" "ico-x.svg" "URL" $org.profiles.x)
+     (dict "Name" "LinkedIn" "Icon" "ico-linkedin.svg" "URL" $org.profiles.linkedin)
+     (dict "Name" "YouTube" "Icon" "ico-youtube.svg" "URL" $org.profiles.youtube)
      (dict "Name" "RSS" "Icon" "ico-rss.svg" "URL" "https://ivelum.com/blog/index.xml")
 }}
 <footer class="site-footer">
@@ -36,20 +24,20 @@
       <div class="site-footer--contact">
         <div class="site-footer--person">
           {{ partial "image.html" (dict
-            "Img" (resources.Get "img/avatars/denis-stebunov.png")
+            "Img" (resources.Get (printf "img/avatars/%s.png" (urlize $cto.name)))
             "Alt" ""
             "Class" "site-footer--person-photo"
             "Width" 50
             "LazyLoading" true
           ) }}
           <div>
-            <div class="site-footer--person-name">Denis Stebunov</div>
-            <div class="site-footer--person-position">CTO at ivelum</div>
+            <div class="site-footer--person-name">{{ $cto.name }}</div>
+            <div class="site-footer--person-position">{{ $cto.role }} at {{ site.Title }}</div>
           </div>
         </div>
         <div class="site-footer--actions">
           <a
-            href="https://calendly.com/ivelum/consultation"
+            href="{{ $org.bookingURL }}"
             data-contact-open="book"
             class="btn"
           >
@@ -61,12 +49,12 @@
           </a>
           <div class="site-footer--email">
             <span>or</span>
-            <a href="mailto:info@ivelum.com" class="site-footer--link is-email">info@ivelum.com</a>
+            <a href="mailto:{{ $org.email }}" class="site-footer--link is-email">{{ $org.email }}</a>
           </div>
         </div>
       </div>
       {{- range $offices }}
-        <div class="site-footer--office" data-tz="{{ .TimeZone }}" data-city="{{ .City }}">
+        <div class="site-footer--office" data-tz="{{ .Params.footer.timeZone }}" data-city="{{ .Params.footer.city }}">
           {{- /* The hands stay hidden until office-clock.js has set the time */}}
           <svg
             class="site-footer--clock"
@@ -85,15 +73,15 @@
               <circle cx="20" cy="20" r="1.75" fill="currentColor" stroke="none"/>
             </g>
           </svg>
-          <div class="site-footer--office-country">{{ .Country }}</div>
-          <div class="site-footer--office-address">{{ delimit .Address "<br>" | safeHTML }}</div>
+          <div class="site-footer--office-country">{{ .Params.footer.country }}</div>
+          <div class="site-footer--office-address">{{ delimit .Params.footer.address "<br>" | safeHTML }}</div>
           <a
             class="site-footer--link is-phone"
-            href="tel:{{ replace .Phone " " "" }}"
+            href="tel:{{ replace .Params.phone " " "" }}"
           >
-            {{- .Phone -}}
+            {{- .Params.phone -}}
           </a>
-          <div class="site-footer--office-time" data-clock-label>{{ .City }} · {{ .Offset }}</div>
+          <div class="site-footer--office-time" data-clock-label>{{ .Params.footer.city }} · {{ .Params.footer.offset }}</div>
         </div>
       {{- end }}
       <div class="site-footer--social">
@@ -155,11 +143,11 @@
       {{- end }}
     </nav>
     <div class="site-footer--legal">
-      <div class="site-footer--column">© ivelum 2003–{{ dateFormat "2006" now }}</div>
+      <div class="site-footer--column">© {{ site.Title }} {{ $org.foundingDate }}–{{ dateFormat "2006" now }}</div>
       <div class="site-footer--column">
         <a
           class="site-footer--link is-legal"
-          href="/privacy/"
+          href="{{ (site.GetPage "/privacy").RelPermalink }}"
           {{- if eq .RelPermalink "/privacy/" }} aria-current="page"{{ end }}
         >
           {{- "Privacy policy" -}}

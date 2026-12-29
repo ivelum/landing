@@ -1,16 +1,18 @@
 {{- /* Returns Question nodes for every {{< details summary="..." >}} block in
-       the given pages: that is how the site renders FAQ sections. */ -}}
+       the given pages: that is how the site renders FAQ sections. The details
+       shortcode keeps each question and answer in the page store. */ -}}
 {{- $questions := slice -}}
 {{- range . -}}
   {{- $page := . -}}
-  {{- range findRESubmatch `(?s)\{\{<\s*details\s+summary="([^"]+)"\s*>\}\}(.*?)\{\{<\s*/details\s*>\}\}` .RawContent -}}
-    {{- $answer := $page.RenderString (index . 2) | plainify | htmlUnescape -}}
-    {{- $answer = replaceRE `\s+` " " $answer | strings.TrimSpace -}}
-    {{- $questions = $questions | append (dict
-      "@type" "Question"
-      "name" (index . 1 | htmlUnescape)
-      "acceptedAnswer" (dict "@type" "Answer" "text" $answer)
-    ) -}}
+  {{- $_ := $page.Content -}}
+  {{- with $page.Store.Get "faq" -}}
+    {{- range $key, $item := . -}}
+      {{- $questions = $questions | append (dict
+        "@type" "Question"
+        "name" $item.question
+        "acceptedAnswer" (dict "@type" "Answer" "text" $item.answer)
+      ) -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- return $questions -}}
