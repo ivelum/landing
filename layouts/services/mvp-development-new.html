@@ -454,6 +454,165 @@
     </table>
     </div>
     </section>
+
+    {{- /* The cards are in the front matter of the page: `cases`. `stub: true`
+           marks a temporary one. The picture is an empty place for now. */}}
+    <section class="mvp-cases">
+    <div class="mvp-container">
+    <h2 class="mvp-h2">MVPs we’ve built</h2>
+    <p class="mvp-cases__lead">All four come from public client reviews on Clutch, so you can check them&nbsp;yourself.</p>
+    <ul class="mvp-cases__grid">
+    {{- range .Params.cases }}
+    <li class="mvp-cases__card{{ if .stub }} mvp-cases__card--stub{{ end }}"><div class="mvp-cases__pic"></div>
+    <div class="mvp-cases__body"><p class="mvp-cases__industry">{{ .industry }}</p>
+    <h3>{{ .title }}</h3>
+    <p class="mvp-cases__desc">{{ .text | safeHTML }}</p></div>
+    <p class="mvp-cases__result">{{ .result | safeHTML }}</p></li>
+    {{- end }}
+    </ul></div>
+    </section>
+
+    {{- /* Technologies. Each row holds its list four times and moves by exactly
+           one list, so the seam is not visible. The logos are the files of the
+           Technology page. */}}
+    {{- $stack := site.GetPage "/_shared/technology-stack" }}
+    {{- $rows := slice
+      (dict "label" "Languages and frameworks" "items" (slice
+        (slice "python" "Python")
+        (slice "django" "Django")
+        (slice "react" "React")
+        (slice "ts" "TypeScript")
+        (slice "node" "Node.js")
+        (slice "nextjs" "Next.js")
+        (slice "react-native" "React Native")
+        (slice "js" "JavaScript")
+        (slice "php" "PHP")
+        (slice "mui" "MUI")
+        (slice "wordpress" "WordPress")))
+      (dict "label" "Data and cloud" "items" (slice
+        (slice "aws" "Amazon Web Services")
+        (slice "postgres" "PostgreSQL")
+        (slice "gcp" "Google Cloud")
+        (slice "kubernetes" "Kubernetes")
+        (slice "mysql" "MySQL")
+        (slice "terraform" "Terraform")
+        (slice "clickhouse" "ClickHouse")
+        (slice "microsoft" "Microsoft Azure")))
+    }}
+    <section class="mvp-tech">
+    <div class="mvp-container"><h2 class="mvp-h2">Technologies we <br class="mvp-tech__br">build MVPs with</h2>
+    <p class="mvp-tech__lead">They are proven and widely used, so an MVP doesn’t have to be thrown away when the product takes off.</p></div>
+    <div class="mvp-tech__band">
+    {{- range $i, $row := $rows }}
+    <div class="mvp-tech__row mvp-tech__row--{{ add $i 1 }}">
+    {{- range $copy := seq 4 }}
+    <ul {{ if eq $copy 1 }}role="list" aria-label="{{ $row.label }}"{{ else }}aria-hidden="true"{{ end }}>
+    {{- range $row.items }}
+    <li><img src="{{ ($stack.Resources.Get (printf "img/%s.svg" (index . 0))).RelPermalink }}" alt="" width="40" height="40">{{ index . 1 }}</li>
+    {{- end }}
+    </ul>
+    {{- end }}
+    </div>
+    {{- end }}
+    </div>
+    <div class="mvp-container">
+    <ul class="mvp-tech__benefits">
+    <li><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M46.9993 21.7983C46.9993 26.845 43.4901 31.243 38.6518 32.2522C38.6024 32.2614 38.5552 32.2682 38.5058 32.2682C38.1713 32.2682 37.8704 32.0275 37.8008 31.6813C37.7223 31.2846 37.9715 30.8948 38.3621 30.8145C42.5315 29.9432 45.5582 26.1529 45.5582 21.8012C45.5582 16.729 41.5169 12.6019 36.5507 12.6019C36.0096 12.6019 35.4707 12.6524 34.9386 12.751C35.4618 14.1932 35.7469 15.7501 35.7469 17.3759C35.7469 17.7817 35.4258 18.1096 35.0284 18.1096C34.631 18.1096 34.31 17.7817 34.31 17.3759C34.31 10.8157 29.0853 5.47744 22.6618 5.47744C17.7763 5.47744 13.3736 8.62565 11.7058 13.3129C11.6968 13.3358 11.6878 13.3587 11.6766 13.3817C11.6025 13.7141 11.3084 13.9618 10.9604 13.9526C8.69497 13.9068 6.55755 14.7735 4.94064 16.3923C3.3286 18.0066 2.43948 20.1688 2.43948 22.4756C2.43948 26.3461 4.99677 29.7372 8.65608 30.7209C8.96816 30.8058 9.27353 30.87 9.59233 30.9135C9.98524 30.9686 10.2614 31.34 10.2053 31.7413C10.1559 32.1082 9.84605 32.3742 9.49357 32.3742C9.45989 32.3742 9.42846 32.3719 9.39478 32.3673C9.02208 32.3146 8.6494 32.2389 8.28567 32.138C3.99737 30.9847 1 27.0086 1 22.4731C1 19.7674 2.04177 17.2337 3.93223 15.3401C5.70366 13.5654 8.00949 12.5633 10.4726 12.4831C12.4304 7.39724 17.2827 4.00391 22.6572 4.00391C27.7607 4.00391 32.1902 7.00307 34.348 11.3668C35.071 11.2086 35.8074 11.1283 36.5483 11.1283C42.3137 11.1306 47 15.916 47 21.8L46.9993 21.7983Z" fill="#3D0F9A" stroke-width="0.856038" stroke="#3D0F9A"/>
+    <mask id="ben0-0" fill="white">
+    <path d="M35.7496 31.992C35.7496 38.6193 30.4891 43.9918 23.9998 43.9918C17.5106 43.9918 12.25 38.6193 12.25 31.992C12.25 25.3647 17.5106 19.9922 23.9998 19.9922C30.4891 19.9922 35.7496 25.3647 35.7496 31.992Z"/>
+    </mask>
+    <path d="M35.7496 31.992C35.7496 38.6193 30.4891 43.9918 23.9998 43.9918C17.5106 43.9918 12.25 38.6193 12.25 31.992C12.25 25.3647 17.5106 19.9922 23.9998 19.9922C30.4891 19.9922 35.7496 25.3647 35.7496 31.992Z" stroke-width="4.89164" stroke="#FF5A00" mask="url(#ben0-0)"/>
+    <path d="M24.1665 31.2763C22.9743 30.9874 22.4916 30.8246 22.4916 29.7171C22.4916 28.8663 23.1674 28.1762 24.0004 28.1762C24.8334 28.1762 25.5091 28.8663 25.5091 29.7171C25.5091 30.1229 25.8302 30.4508 26.2276 30.4508C26.625 30.4508 26.9461 30.1229 26.9461 29.7171C26.9461 28.3115 25.9964 27.126 24.7188 26.7981V25.9291C24.7188 25.5232 24.3978 25.1953 24.0004 25.1953C23.603 25.1953 23.2819 25.5232 23.2819 25.9291V26.7981C22.0044 27.126 21.0547 28.3115 21.0547 29.7171C21.0547 32.0328 22.7294 32.4388 23.8363 32.707L23.8365 32.7071C25.0287 32.996 25.5114 33.1588 25.5114 34.2663C25.5114 35.117 24.8356 35.8071 24.0026 35.8071C23.1696 35.8071 22.4939 35.117 22.4939 34.2663C22.4939 33.8604 22.1728 33.5325 21.7754 33.5325C21.378 33.5325 21.0569 33.8604 21.0569 34.2663C21.0569 35.6718 22.0066 36.8573 23.2842 37.1852V38.0543C23.2842 38.4601 23.6052 38.788 24.0026 38.788C24.4 38.788 24.7211 38.4601 24.7211 38.0543V37.1852C25.9986 36.8573 26.9483 35.6718 26.9483 34.2663C26.9483 31.9505 25.2736 31.5446 24.1667 31.2763L24.1665 31.2763Z" fill="#3D0F9A" stroke-width="0.366873" stroke="#3D0F9A"/>
+    </svg>
+    <div><h3>Free cloud setup</h3>
+    <p>Every client gets our production-grade AWS infrastructure with automated deployments for free.</p></div></li>
+    <li><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M37.8031 17.9992C37.8031 21.2025 35.2064 23.7992 32.0031 23.7992C28.7999 23.7992 26.2031 21.2025 26.2031 17.9992C26.2031 14.796 28.7999 12.1992 32.0031 12.1992C35.2064 12.1992 37.8031 14.796 37.8031 17.9992Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#FF5A00"/>
+    <path d="M22 30H26C27.0609 30 28.0783 29.5786 28.8284 28.8284C29.5786 28.0783 30 27.0609 30 26C30 24.9391 29.5786 23.9217 28.8284 23.1716C28.0783 22.4214 27.0609 22 26 22H20C18.8 22 17.8 22.4 17.2 23.2L6 34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#3D0F9A"/>
+    <path d="M14 42.0005L17.2 39.2005C17.8 38.4005 18.8 38.0005 20 38.0005H28C30.2 38.0005 32.2 37.2005 33.6 35.6005L42.8 26.8005C43.5718 26.0712 44.0222 25.0651 44.0522 24.0037C44.0822 22.9422 43.6893 21.9123 42.96 21.1405C42.2307 20.3688 41.2246 19.9183 40.1631 19.8883C39.1017 19.8583 38.0718 20.2512 37.3 20.9805L28.9 28.7805" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#3D0F9A"/>
+    <path d="M4 32L16 44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#3D0F9A"/>
+    <path d="M18 10C18 13.3137 15.3137 16 12 16C8.68629 16 6 13.3137 6 10C6 6.68629 8.68629 4 12 4C15.3137 4 18 6.68629 18 10Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#FF5A00"/>
+    </svg>
+    <div><h3>Low running costs</h3>
+    <p>The same functionality costs 2-5 times less than on typical PaaS or serverless setups.</p></div></li>
+    <li><svg aria-hidden="true" width="48" height="47" viewBox="0 0 48 47" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <use href="#ben2-1" fill="#3D0F9A"/>
+    <mask id="ben2-0" maskUnits="userSpaceOnUse" x="2" y="1.5" width="44" height="44" fill="black">
+    <rect fill="white" x="2" y="1.5" width="44" height="44"/>
+    <use href="#ben2-1"/>
+    </mask>
+    <path d="M44.1789 43.6789C45.271 42.5857 45.271 40.8144 44.1789 39.7211L40.4948 36.037C42.4911 32.1625 41.4426 27.4158 38 24.7425V4.6C38 3.4402 37.0598 2.5 35.9 2.5H5.1C3.9402 2.5 3 3.4402 3 4.6V34C3 35.1598 3.9402 36.1 5.1 36.1H24.3353C26.633 40.5404 32.0917 42.2831 36.537 39.9948L40.2169 43.6747C40.741 44.2022 41.4535 44.4993 42.197 44.4999C42.9406 44.5007 43.6538 44.2054 44.1789 43.6789ZM24.7 31.9C24.7018 31.4302 24.7465 30.9616 24.8337 30.5H26.8C27.1867 30.5 27.5 30.1866 27.5 29.8C27.5 29.4134 27.1867 29.1 26.8 29.1H25.2349C25.5311 28.3393 25.9462 27.6306 26.4648 27H29.6C29.9867 27 30.3 26.6866 30.3 26.3C30.3 25.9134 29.9867 25.6 29.6 25.6H27.99C30.5583 23.7894 33.9719 23.7317 36.6 25.4544V34C36.6 34.3866 36.2867 34.7 35.9 34.7H25.2348C24.8827 33.8084 24.7013 32.8585 24.7 31.9ZM5.10003 3.9H35.9C36.2867 3.9 36.6 4.21336 36.6 4.6V8.1H4.40003V4.6C4.40003 4.21335 4.71339 3.9 5.10003 3.9ZM4.40003 34V9.5H15.6V34.7H5.10003C4.71339 34.7 4.40003 34.3866 4.40003 34ZM17 34.7V9.5H36.6V23.8353C33.0237 21.9605 28.6382 22.6803 25.8487 25.6001H20.5C20.1134 25.6001 19.8 25.9134 19.8 26.3001C19.8 26.6867 20.1134 27.0001 20.5 27.0001H24.7441C24.3223 27.6543 23.9867 28.3601 23.7451 29.1001H20.5C20.1133 29.1001 19.8 29.4134 19.8 29.8001C19.8 30.1867 20.1133 30.5001 20.5 30.5001H23.4189C23.185 31.9058 23.2969 33.3474 23.7451 34.7001L17 34.7ZM25.9544 36.1H35.9C37.0598 36.1 38 35.1598 38 34V26.6318C39.9982 28.7515 40.6273 31.8181 39.6254 34.5533C38.6235 37.2885 36.1623 39.2231 33.268 39.5507C30.3735 39.8781 27.542 38.5422 25.9544 36.1ZM37.7592 39.2381C38.5161 38.6834 39.1834 38.0161 39.7381 37.2592L43.1892 40.7108C43.4518 40.9741 43.5991 41.331 43.5984 41.703C43.5975 42.0749 43.4488 42.4312 43.1849 42.6933C42.6322 43.2213 41.7614 43.2193 41.2109 42.6892L37.7592 39.2381Z" stroke-width="0.548864" stroke="#3D0F9A" mask="url(#ben2-0)"/>
+    <path d="M22.5983 21.3992C22.8815 21.3992 23.1366 21.2285 23.2449 20.967C23.3533 20.7054 23.2934 20.4044 23.0933 20.2042L20.0882 17.1992L23.0933 14.1941C23.3585 13.9194 23.3547 13.4828 23.0846 13.2129C22.8148 12.9428 22.3781 12.939 22.1034 13.2043L18.6034 16.7043C18.3301 16.9777 18.3301 17.4207 18.6034 17.6941L22.1034 21.1941C22.2347 21.3253 22.4126 21.3992 22.5983 21.3992Z" fill="#FF5A00"/>
+    <path d="M30.5097 21.1941C30.7831 21.4674 31.2261 21.4674 31.4995 21.1941L34.9995 17.6941C35.2728 17.4207 35.2728 16.9777 34.9995 16.7043L31.4995 13.2043C31.2248 12.939 30.7882 12.9428 30.5183 13.2129C30.2483 13.4827 30.2444 13.9194 30.5097 14.1941L33.5147 17.1992L30.5097 20.2042C30.2364 20.4777 30.2364 20.9207 30.5097 21.1941Z" fill="#FF5A00"/>
+    <path d="M25.1437 21.3505C25.2263 21.3837 25.3144 21.4005 25.4034 21.4003C25.6899 21.4004 25.9474 21.2259 26.0537 20.96L28.8537 13.96C28.9465 13.7276 28.9084 13.4634 28.7535 13.267C28.5987 13.0704 28.3508 12.9714 28.1032 13.0072C27.8556 13.043 27.6459 13.2082 27.5532 13.4405L24.7532 20.4405C24.6842 20.613 24.6866 20.8058 24.7599 20.9764C24.8332 21.1472 24.9713 21.2817 25.1437 21.3505Z" fill="#FF5A00"/>
+    <circle cx="32.5142" cy="31.858" r="7.5767" fill="white"/>
+    <circle cx="32.5172" cy="31.861" r="9.72035" stroke="white"/>
+    <defs>
+    <path id="ben2-1" d="M44.1789 43.6789C45.271 42.5857 45.271 40.8144 44.1789 39.7211L40.4948 36.037C42.4911 32.1625 41.4426 27.4158 38 24.7425V4.6C38 3.4402 37.0598 2.5 35.9 2.5H5.1C3.9402 2.5 3 3.4402 3 4.6V34C3 35.1598 3.9402 36.1 5.1 36.1H24.3353C26.633 40.5404 32.0917 42.2831 36.537 39.9948L40.2169 43.6747C40.741 44.2022 41.4535 44.4993 42.197 44.4999C42.9406 44.5007 43.6538 44.2054 44.1789 43.6789ZM24.7 31.9C24.7018 31.4302 24.7465 30.9616 24.8337 30.5H26.8C27.1867 30.5 27.5 30.1866 27.5 29.8C27.5 29.4134 27.1867 29.1 26.8 29.1H25.2349C25.5311 28.3393 25.9462 27.6306 26.4648 27H29.6C29.9867 27 30.3 26.6866 30.3 26.3C30.3 25.9134 29.9867 25.6 29.6 25.6H27.99C30.5583 23.7894 33.9719 23.7317 36.6 25.4544V34C36.6 34.3866 36.2867 34.7 35.9 34.7H25.2348C24.8827 33.8084 24.7013 32.8585 24.7 31.9ZM5.10003 3.9H35.9C36.2867 3.9 36.6 4.21336 36.6 4.6V8.1H4.40003V4.6C4.40003 4.21335 4.71339 3.9 5.10003 3.9ZM4.40003 34V9.5H15.6V34.7H5.10003C4.71339 34.7 4.40003 34.3866 4.40003 34ZM17 34.7V9.5H36.6V23.8353C33.0237 21.9605 28.6382 22.6803 25.8487 25.6001H20.5C20.1134 25.6001 19.8 25.9134 19.8 26.3001C19.8 26.6867 20.1134 27.0001 20.5 27.0001H24.7441C24.3223 27.6543 23.9867 28.3601 23.7451 29.1001H20.5C20.1133 29.1001 19.8 29.4134 19.8 29.8001C19.8 30.1867 20.1133 30.5001 20.5 30.5001H23.4189C23.185 31.9058 23.2969 33.3474 23.7451 34.7001L17 34.7ZM25.9544 36.1H35.9C37.0598 36.1 38 35.1598 38 34V26.6318C39.9982 28.7515 40.6273 31.8181 39.6254 34.5533C38.6235 37.2885 36.1623 39.2231 33.268 39.5507C30.3735 39.8781 27.542 38.5422 25.9544 36.1ZM37.7592 39.2381C38.5161 38.6834 39.1834 38.0161 39.7381 37.2592L43.1892 40.7108C43.4518 40.9742 43.5991 41.331 43.5984 41.703C43.5975 42.0749 43.4488 42.4312 43.1849 42.6933C42.6322 43.2213 41.7614 43.2193 41.2109 42.6892L37.7592 39.2381Z"/>
+    </defs>
+    </svg>
+    <div><h3>Know what breaks</h3>
+    <p>After launch we track errors, performance and user behavior with Sentry, New Relic and PostHog. All three have startup-friendly prices, or even free plans.</p></div></li>
+    <li><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M24 26V4L40 12L24 20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#FF5A00"/>
+    <path d="M41.1214 20.4433C42.1857 23.7235 42.2852 27.2405 41.4083 30.5758C40.5313 33.911 38.7146 36.9241 36.1745 39.2566C33.6343 41.5891 30.4776 43.1428 27.0798 43.7329C23.6821 44.323 20.1863 43.9246 17.0085 42.5851C13.8306 41.2455 11.1045 39.0213 9.15434 36.1771C7.2042 33.3328 6.11217 29.9882 6.00819 26.5411C5.9042 23.0941 6.79263 19.6897 8.56777 16.733C10.3429 13.7764 12.93 11.3919 16.0214 9.86328M16.0034 19.9933C15.0012 21.3273 14.3487 22.8909 14.1054 24.5416C13.8622 26.1924 14.0358 27.8777 14.6106 29.4442C15.1853 31.0106 16.1429 32.4083 17.396 33.51C18.6492 34.6117 20.1581 35.3823 21.7852 35.7516C23.4124 36.1209 25.1061 36.0772 26.7121 35.6244C28.318 35.1717 29.7851 34.3243 30.9798 33.1594C32.1744 31.9946 33.0586 30.5493 33.5518 28.9553C34.045 27.3613 34.1315 25.6692 33.8034 24.0333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#3D0F9A"/>
+    </svg>
+    <div><h3>A CTO who knows your code</h3>
+    <p>A <a href="/services/fractional-cto/">fractional CTO</a> joins every project at no extra cost, reviews the decisions that are hard to undo and helps you talk to investors.</p></div></li>
+    </ul></div>
+    </section>
+
+    {{- /* The reviews are in the front matter: `reviews`. The photos are the
+           files of the live MVP Development page. */}}
+    {{- $live := site.GetPage "/services/mvp-development" }}
+    <section class="mvp-reviews">
+    <div class="mvp-container">
+    <div class="mvp-reviews__head"><h2 class="mvp-h2">Trusted by founders</h2>
+    <a class="mvp-reviews__clutch" href="https://clutch.co/profile/ivelum#reviews" target="_blank" rel="noopener">
+    <svg aria-hidden="true" width="35" height="40" viewBox="0 0 35 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clutch-0)">
+    <path d="M27.3195 28.3262C25.3264 30.1367 22.6949 31.1402 19.8071 31.1402C13.4411 31.1402 8.76615 26.4163 8.76615 19.9306C8.76615 13.4449 13.2924 8.91996 19.8071 8.91996C22.6446 8.91996 25.3264 9.8749 27.3698 11.6853L28.7588 12.8923L34.9303 6.65863L33.3857 5.25051C29.7542 1.93713 24.9328 0.078125 19.8048 0.078125C8.36343 0.078125 0.0546875 8.42052 0.0546875 19.8821C0.0546875 31.2951 8.56251 39.9357 19.8048 39.9357C25.0289 39.9357 29.9007 38.0767 33.4864 34.7102L34.9784 33.3021L28.7108 27.073L27.3195 28.3262Z" fill="#18171A"/>
+    <path d="M19.5083 13.3477C21.2634 13.3477 22.9467 14.0522 24.1877 15.3062C25.4288 16.5602 26.126 18.2611 26.126 20.0345C26.126 21.808 25.4288 23.5088 24.1877 24.7629C22.9467 26.0169 21.2634 26.7214 19.5083 26.7214C17.7532 26.7214 16.07 26.0169 14.8289 24.7629C13.5878 23.5088 12.8906 21.808 12.8906 20.0345C12.8906 18.2611 13.5878 16.5602 14.8289 15.3062C16.07 14.0522 17.7532 13.3477 19.5083 13.3477Z" fill="#FF3D2E"/>
+    </g>
+    <defs>
+    <clipPath id="clutch-0">
+    <rect width="35" height="40" fill="white"/>
+    </clipPath>
+    </defs>
+    </svg>
+    <span><span class="mvp-reviews__stars" aria-hidden="true"><svg viewBox="0 0 16 16"><path id="mvp-star" d="M8.00285 0.25C8.14286 0.24991 8.2801 0.289014 8.39904 0.362887C8.51798 0.43676 8.61387 0.542452 8.67585 0.668L10.5579 4.483L14.7679 5.095C14.9064 5.11511 15.0364 5.17355 15.1434 5.26372C15.2504 5.35388 15.33 5.47218 15.3733 5.60523C15.4166 5.73829 15.4218 5.8808 15.3883 6.01665C15.3548 6.1525 15.284 6.27628 15.1839 6.374L12.1379 9.344L12.8569 13.536C12.8806 13.6739 12.8653 13.8157 12.8126 13.9454C12.7599 14.0751 12.672 14.1874 12.5588 14.2697C12.4456 14.352 12.3116 14.401 12.172 14.4111C12.0324 14.4212 11.8928 14.3921 11.7689 14.327L8.00285 12.347L4.23685 14.327C4.11303 14.392 3.97351 14.4211 3.83404 14.411C3.69456 14.4009 3.56069 14.352 3.44753 14.2699C3.33437 14.1877 3.24644 14.0755 3.19366 13.946C3.14088 13.8165 3.12536 13.6749 3.14885 13.537L3.86885 9.343L0.820851 6.374C0.720417 6.27632 0.64935 6.15247 0.615702 6.01647C0.582055 5.88047 0.587172 5.73777 0.630475 5.60453C0.673778 5.47129 0.753534 5.35284 0.860706 5.26261C0.967879 5.17238 1.09818 5.11397 1.23685 5.094L5.44685 4.483L7.32985 0.668C7.39183 0.542452 7.48771 0.43676 7.60665 0.362887C7.72559 0.289014 7.86283 0.24991 8.00285 0.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E62415"/></svg>
+    {{- range seq 4 }}<svg viewBox="0 0 16 16"><use href="#mvp-star"/></svg>{{ end }}</span>5.0 · 18 reviews on Clutch</span></a></div>
+    <ul class="mvp-reviews__grid">
+    {{- range .Params.reviews }}
+    <li><div class="mvp-reviews__author">
+    {{ partial "image.html" (dict
+      "Img" ($live.Resources.Get (printf "img/avatars/%s" .photo))
+      "Alt" ""
+      "Width" 72
+      "LazyLoading" true
+    ) }}
+    <div><a href="{{ .linkedin }}" target="_blank" rel="noopener" aria-label="{{ .name }} on LinkedIn">{{ .name }}
+    {{- (resources.Get "img/ico-linkedin-colored.svg").Content | strings.TrimSpace | safeHTML }}</a>
+    <p>{{ .position }}</p></div></div>
+    <blockquote>{{ .text }}</blockquote></li>
+    {{- end }}
+    </ul></div>
+    </section>
+
+    {{- /* The questions are the `details` shortcodes in the content of the page:
+           the FAQPage structured data is collected from them too. */}}
+    <section class="mvp-faq">
+    <div class="mvp-container mvp-faq__row">
+    <h2 class="mvp-h2">FAQ</h2>
+    <div class="mvp-faq__list">
+    {{- range $i, $q := partial "structured-data/faq.html" (slice .) }}
+    <details{{ if eq $i 0 }} open{{ end }}><summary><h3>{{ replace $q.name "no-code" `<span class="mvp-faq__nobr">no-code</span>` | safeHTML }}</h3>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></summary>
+    <p>{{ $q.acceptedAnswer.text }}</p></details>
+    {{- end }}
+    </div></div>
+    </section>
   </main>
 
   {{- $calc := resources.Get "js/mvp-calc.js" | js.Build (dict "minify" true) | fingerprint }}
