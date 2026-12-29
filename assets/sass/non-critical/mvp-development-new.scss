@@ -678,7 +678,7 @@ $mvp-lavender: #cdbbfa;
 }
 
 // The same background as in the hero, whose variable is in critical
-$mvp-process-gradient: linear-gradient(127deg, #f5f1ff, #e2d6ff);
+$mvp-process-gradient: linear-gradient(127deg, #f5f1ff, #ece5ff);
 $mvp-process-line: nth($skill-colors, 4);
 
 // The steps and the return line share one grid, so the line always runs from
@@ -882,10 +882,6 @@ $mvp-process-line: nth($skill-colors, 4);
       left: 0;
       top: 232px;
     }
-  }
-
-  &__step--launch &__num {
-    background: $primary-orange;
   }
 
   // Phones have a small simple drawing instead of the big one
@@ -1266,6 +1262,230 @@ $mvp-process-line: nth($skill-colors, 4);
       &:last-child {
         background: $primary-orange;
       }
+    }
+  }
+}
+
+// The animation of the process, see js/mvp-process.js. The script sets `is-anim`
+// on the block and `is-on`, `is-in`, `is-run` and `is-again` on the steps:
+// without it everything stays static.
+@keyframes mvp-process-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes mvp-process-wipe {
+  from {
+    clip-path: inset(0 100% 0 0 round 8px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 8px);
+  }
+}
+
+@keyframes mvp-process-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes mvp-process-type {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+
+  30% {
+    transform: translateY(-5px);
+  }
+}
+
+.mvp-process {
+  &__flow {
+    position: relative;
+  }
+
+  // The runner with its trail, below the numbers
+  &__run {
+    height: 100%;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+    z-index: 1;
+
+    path {
+      fill: none;
+      stroke: $primary-orange;
+      stroke-linecap: round;
+      stroke-width: 3px;
+    }
+
+    .is-tail {
+      opacity: 0.35;
+    }
+
+    circle {
+      fill: $primary-orange;
+    }
+
+    .is-arrow {
+      stroke: $white;
+      stroke-linejoin: round;
+      stroke-width: 2.2px;
+    }
+  }
+
+  &__num {
+    transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.25s;
+  }
+
+  &.is-anim .is-on &__num {
+    background: $primary-orange;
+    transform: scale(1.22);
+  }
+
+  // The runner shows the direction instead of the arrows
+  &.is-anim &__loop {
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  &.is-anim &__tile,
+  &.is-anim &__mini {
+    transform-origin: 50% 100%;
+    transition: transform 0.55s cubic-bezier(0.25, 1.35, 0.45, 1), opacity 0.3s;
+  }
+
+  &.is-anim &__step:not(.is-in) &__tile,
+  &.is-anim &__step:not(.is-in) &__mini {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: transform 0.4s ease-in, opacity 0.3s;
+  }
+
+  // From `lg` up the drawings stand on the line and grow out of it
+  &.is-anim &__step:not(.is-in) &__tile {
+    @include media-up(lg) {
+      opacity: 1;
+      transform: scaleY(0);
+    }
+  }
+
+  // --d is the delay inside a drawing: the first time it has to grow first
+  &__step {
+    --d: 0.3s;
+
+    &.is-again {
+      --d: 0s;
+    }
+  }
+
+  .is-run &__chat {
+    b {
+      animation: mvp-process-pop 0.4s var(--d) cubic-bezier(0.3, 1.5, 0.5, 1) both;
+      transform-origin: 100% 100%;
+    }
+
+    i {
+      animation: mvp-process-pop 0.4s calc(var(--d) + 0.45s) cubic-bezier(0.3, 1.5, 0.5, 1) both;
+      transform-origin: 0 100%;
+    }
+
+    u {
+      animation: mvp-process-type 1s calc(var(--d) + 0.9s) 3;
+
+      &:nth-child(2) {
+        animation-delay: calc(var(--d) + 1.05s);
+      }
+
+      &:nth-child(3) {
+        animation-delay: calc(var(--d) + 1.2s);
+      }
+    }
+  }
+
+  .is-run &__cost {
+    b {
+      animation: mvp-process-pop 0.4s var(--d) cubic-bezier(0.3, 1.5, 0.5, 1) both;
+      transform-origin: 0 100%;
+    }
+
+    i {
+      animation: mvp-process-wipe 0.5s calc(var(--d) + 0.3s) ease-out both;
+
+      &:nth-of-type(2) {
+        animation-delay: calc(var(--d) + 0.42s);
+      }
+
+      &:nth-of-type(3) {
+        animation-delay: calc(var(--d) + 0.54s);
+      }
+    }
+  }
+
+  .is-run &__weeks {
+    u {
+      animation: mvp-process-wipe 0.4s var(--d) ease-out both;
+    }
+
+    span:nth-child(2) u {
+      animation-delay: calc(var(--d) + 0.3s);
+    }
+
+    span:nth-child(3) u {
+      animation-delay: calc(var(--d) + 0.6s);
+    }
+  }
+
+  .is-run &__app {
+    s {
+      animation: mvp-process-wipe 0.45s var(--d) ease-out both;
+    }
+
+    span u {
+      animation: mvp-process-pop 0.35s calc(var(--d) + 0.3s) cubic-bezier(0.3, 1.5, 0.5, 1) both;
+
+      &:nth-child(2) {
+        animation-delay: calc(var(--d) + 0.4s);
+      }
+
+      &:nth-child(3) {
+        animation-delay: calc(var(--d) + 0.5s);
+      }
+    }
+
+    em {
+      animation: mvp-process-wipe 0.3s calc(var(--d) + 0.6s) ease-out both;
+    }
+
+    b {
+      animation: mvp-process-pop 0.5s calc(var(--d) + 0.75s) cubic-bezier(0.3, 2, 0.5, 1) both;
+    }
+  }
+
+  .is-run &__users u {
+    animation: mvp-process-up 0.45s calc(var(--d) + var(--k) * 0.09s) cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    transform-origin: 50% 100%;
+  }
+
+  // On the way back the caption is painted while the runner passes under it,
+  // --s is the painted share: from right to left, below `lg` from left to right
+  &.is-anim &__next {
+    --s: 0;
+    background: linear-gradient(270deg, $dark-orange calc(var(--s) * 100%), $font-color-default 0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    @include media-down(lg) {
+      background-image: linear-gradient(90deg, $dark-orange calc(var(--s) * 100%), $font-color-default 0);
     }
   }
 }
