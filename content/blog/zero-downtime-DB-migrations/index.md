@@ -1,5 +1,5 @@
 ---
-title: 'Zero-downtime database migrations: practical examples'
+title: 'Zero-downtime database migration: step-by-step examples'
 description: 'How to add, remove, or rename columns and change data types in a production database without downtime, with step-by-step migration recipes.'
 thumbnail: thumbnail.png
 author: Denis Stebunov
@@ -12,14 +12,14 @@ migrations and provide quick recipes for the most common scenarios.
 **Contents:**
 
 - [How does a deployment process work?](#how-does-a-deployment-process-work)
-- [How to run the DB migration script](#how-to-run-the-db-migration-script)
+- [How to run a database migration script without downtime](#how-to-run-the-db-migration-script)
 - [What can cause downtime during database migration?](#what-can-cause-downtime-during-database-migration)
 - [Example 1: downtime caused by a new column](#example-1-downtime-caused-by-a-new-column) ([solution](#solution-1))
 - [Example 2: downtime caused by a column removal](#example-2-downtime-caused-by-a-column-removal) ([solution](#solution-2))
 - [Example 3: renaming a column or changing its data type](#example-3-renaming-a-column-or-changing-its-data-type) ([solution](#solution-3))
 - [Example 4: renaming a table](#example-4-renaming-a-table) ([solution](#solution-4))
 - [A generic approach to maintaining backward DB compatibility](#a-generic-approach-to-maintaining-backward-db-compatibility)
-- [Heavy DB operations](#heavy-db-operations)
+- [Heavy DB operations in PostgreSQL and MySQL](#heavy-db-operations)
 - [Conclusion](#conclusion)
 
 ## How does a deployment process work?
@@ -53,7 +53,7 @@ a database upgrade should look like this:
 
 ![Deployment process with the DB upgrade](deployment-process-with-DB-upgrade.svg)
 
-## How to run the DB migration script
+## How to run a database migration script without downtime {#how-to-run-the-db-migration-script}
 
 Please note that how you run a DB migration script matters. For example, it might be tempting to make it part of the
 application startup, like this:
@@ -381,7 +381,7 @@ Quick recap:
   [4](#example-4-renaming-a-table)) illustrate how exactly you can plan your
   deployment phases to avoid downtime caused by broken backward compatibility.
 
-## Heavy DB operations
+## Heavy DB operations in PostgreSQL and MySQL {#heavy-db-operations}
 
 Another common reason for downtime during the DB upgrade is that some
 modifications performed by the database migration script can cause a heavy load
@@ -410,7 +410,7 @@ painfully slow. What could we do?
   In many cases, you can reduce the risk of downtime by using a slightly
   different set of operations that will be easier for the database server to
   process. Here're some useful links:
-  - [MySQL — Online DDL Operations](MySQL — Online DDL Operations)
+  - [MySQL — Online DDL Operations >](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html)
   - Postgres — check the
     [django-pg-zero-downtime-migrations >](https://github.com/tbicr/django-pg-zero-downtime-migrations#how-it-works)
     package that provides a detailed explanation of how locks are working in
@@ -457,4 +457,5 @@ I hope this article may help you avoid some downtime in your project. Less
 downtime enables more frequent deployments, and therefore makes development
 faster. If your releases still need maintenance windows, a
 [software project audit](/services/software-project-audit/) is a quick way to
-find what blocks zero-downtime deployments in your project. Happy migrations!
+find what blocks [zero-downtime deployments](/blog/zero-downtime-deployment/) in
+your project. Happy migrations!
