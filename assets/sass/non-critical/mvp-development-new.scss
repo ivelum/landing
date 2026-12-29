@@ -553,6 +553,8 @@ $mvp-lavender: #cdbbfa;
 
 .mvp-idea {
   background: $background-darker;
+  // At the ends of the slider the handle is wider than the margin of the page
+  overflow-x: clip;
   padding: 3.5rem 0;
 
   @include media-up(sm) {
@@ -598,11 +600,9 @@ $mvp-lavender: #cdbbfa;
     }
   }
 
-  // The place for the "before / after" slider. From `lg` up it is as tall as
-  // the texts next to it.
+  // The "before / after" slider, `.mvp-ba` at the end of the file. From `lg` up
+  // it is as tall as the texts next to it.
   &__visual {
-    background: $violet-light-background;
-    border-radius: 4px;
     height: 300px;
 
     @include media-up(sm) {
@@ -2627,14 +2627,6 @@ $mvp-vs-cell: #e9e2fb;
     }
   }
 
-  // The heading stays in place, below the sticky header, while the list scrolls
-  .mvp-h2 {
-    @include media-up(lg) {
-      position: sticky;
-      top: $header-height-desktop + 40px;
-    }
-  }
-
   &__list {
     margin-top: 0.75rem;
 
@@ -2715,5 +2707,389 @@ $mvp-vs-cell: #e9e2fb;
 
   &__nobr {
     white-space: nowrap;
+  }
+}
+
+// The "before / after" slider of the block "From idea or prototype to MVP"
+$mvp-ba-violet: nth($mvp-vs-column, 3);
+$mvp-ba-orange: mix($primary-orange, $white, 80%);
+
+// --p is where the handle stands, the script changes it. --top is the height of
+// the names, --pad and --gap the space around the tiles and between them, --in
+// the padding of a tile, --label, --num and --ask the sizes of the texts, --lw
+// the width of the lines, --dot the size of a dot, --r the radius of the handle.
+.mvp-ba {
+  --ask: 12px;
+  --dot: 7px;
+  --gap: 8px;
+  --in: 10px;
+  --label: 11px;
+  --lw: 1.75px;
+  --num: 18px;
+  --p: 42%;
+  --pad: 14px;
+  --r: 22px;
+  --top: 44px;
+  cursor: ew-resize;
+  height: 100%;
+  position: relative;
+  // Down scrolls the page, sideways moves the handle
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+
+  @include media-up(sm) {
+    --ask: 13px;
+    --dot: 10px;
+    --gap: 16px;
+    --in: 16px;
+    --label: 13px;
+    --lw: 2.25px;
+    --num: 24px;
+    --p: 37.5%;
+    --pad: 24px;
+    --r: 28px;
+    --top: 54px;
+  }
+
+  @include media-up(md) {
+    --ask: 14px;
+    --label: 14px;
+    --num: 28px;
+    --top: 64px;
+  }
+
+  &__layer {
+    border-radius: 4px;
+    display: grid;
+    gap: var(--gap);
+    grid-template-rows: minmax(0, 58fr) minmax(0, 42fr);
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+    padding: var(--top) var(--pad) var(--pad);
+    position: absolute;
+
+    &--mvp {
+      background: $mvp-lavender;
+    }
+
+    // On top, cut off at the handle
+    &--idea {
+      background: $white;
+      clip-path: inset(0 calc(100% - var(--p)) 0 0);
+    }
+  }
+
+  &__name {
+    color: $mvp-ba-violet;
+    font-size: $font-size-smaller;
+    font-weight: $font-weight-semi-bold;
+    left: var(--pad);
+    line-height: var(--top);
+    position: absolute;
+    top: 0;
+
+    @include media-up(sm) {
+      font-size: $font-size-default;
+    }
+
+    @include media-up(md) {
+      font-size: $font-size-bigger;
+    }
+  }
+
+  &__layer--mvp &__name {
+    color: $primary-violet;
+    left: auto;
+    right: var(--pad);
+  }
+
+  &__line {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: 36fr 64fr;
+    min-height: 0;
+
+    & + & {
+      grid-template-columns: 60fr 40fr;
+    }
+  }
+
+  // --head is the height of the label and the number: the charts start below it
+  &__tile {
+    --head: calc(var(--in) + var(--label) * 1.35 + var(--num) * 1.2);
+    background: $white;
+    border-radius: 4px;
+    color: $font-color-dark;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+
+    p {
+      font-size: var(--label);
+      line-height: 1.35;
+      padding: var(--in);
+      position: relative;
+      z-index: 1;
+    }
+
+    small {
+      color: $font-color-gray;
+      display: block;
+      font-size: inherit;
+    }
+
+    b {
+      display: block;
+      font-size: var(--num);
+      font-variant-numeric: tabular-nums;
+      font-weight: $font-weight-bold;
+      line-height: 1.2;
+    }
+
+    svg {
+      bottom: 0;
+      left: 0;
+      overflow: visible;
+      position: absolute;
+      width: 100%;
+    }
+
+    path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  &__tile--users {
+    background: $mvp-vs-head;
+    color: $white;
+    text-align: right;
+
+    small {
+      color: $mvp-lavender;
+    }
+
+    svg {
+      height: calc(100% - var(--head) - var(--r) * 0.6);
+    }
+  }
+
+  &__tile &__grid {
+    stroke: $mvp-ba-violet;
+    stroke-width: 1.5px;
+  }
+
+  &__tile &__area {
+    fill: $mvp-ba-violet;
+    fill-opacity: 0.6;
+  }
+
+  &__tile &__second {
+    stroke: $mvp-lavender;
+    stroke-width: calc(var(--lw) * 0.8);
+  }
+
+  &__tile &__main {
+    stroke: $mvp-ba-orange;
+    stroke-width: var(--lw);
+  }
+
+  &__tile--revenue {
+    svg {
+      height: calc(100% - var(--head) - 2px);
+    }
+
+    path {
+      fill: $mvp-lavender;
+
+      &:nth-child(2) {
+        fill: $mvp-calc-track;
+      }
+
+      &:nth-child(3) {
+        fill: $mvp-ba-violet;
+      }
+    }
+  }
+
+  &__tile--uptime {
+    background: $primary-orange;
+    color: $white;
+
+    small {
+      color: $white;
+    }
+
+    svg {
+      bottom: var(--in);
+      height: calc(100% - var(--head) - var(--in) - 6px);
+    }
+
+    path {
+      stroke: $white;
+      stroke-width: var(--lw);
+    }
+  }
+
+  &__dot {
+    background: $white;
+    border-radius: 50%;
+    height: var(--dot);
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: var(--dot);
+  }
+
+  &__tile--users &__dot {
+    box-shadow: 0 0 0 calc(var(--dot) * 0.45) rgba($mvp-ba-orange, 0.4);
+  }
+
+  &__ring {
+    aspect-ratio: 1;
+    max-height: 72%;
+    position: relative;
+    width: 72%;
+  }
+
+  &__tile--ring {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--in) * 0.8);
+    justify-content: center;
+
+    svg {
+      display: block;
+      height: 100%;
+      position: static;
+      transform: rotate(-90deg);
+    }
+
+    circle {
+      fill: none;
+      stroke: $mvp-vs-cell;
+      stroke-width: 3.5px;
+
+      & + circle {
+        stroke: $mvp-ba-violet;
+        stroke-dasharray: 72 100;
+        stroke-linecap: round;
+        transition: stroke-dasharray 1.2s ease-out;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+    }
+
+    b {
+      display: grid;
+      font-size: calc(var(--num) * 0.86);
+      inset: 0;
+      place-items: center;
+      position: absolute;
+    }
+
+    small {
+      font-size: var(--label);
+      line-height: 1.2;
+    }
+  }
+
+  // Empty until the visitor opens it
+  &.is-live:not(.is-ring) circle + circle {
+    stroke-dasharray: 0 100;
+  }
+
+  // The questions of the founder: the charts under them are the answers
+  &__empty {
+    min-height: 0;
+    padding: var(--in);
+    position: relative;
+
+    p {
+      color: $mvp-ba-violet;
+      font-size: var(--ask);
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+
+    svg {
+      height: 100%;
+      inset: 0;
+      position: absolute;
+      width: 100%;
+    }
+
+    rect {
+      fill: none;
+      height: calc(100% - 2px);
+      rx: 4px;
+      stroke: $mvp-calc-track;
+      stroke-dasharray: 8 6;
+      stroke-linecap: round;
+      stroke-width: 2px;
+      width: calc(100% - 2px);
+      x: 1px;
+      y: 1px;
+
+      @include media-up(sm) {
+        stroke-dasharray: 12 9;
+      }
+    }
+  }
+
+  // For the keyboard and screen readers, the pointer works on the whole slider
+  &__range {
+    height: 100%;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+  }
+
+  &__bar {
+    background: $primary-orange;
+    bottom: 0;
+    left: var(--p);
+    margin-left: -1.5px;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 3px;
+  }
+
+  // Stands between the two lines of tiles
+  &__handle {
+    background: $white;
+    border: 4px solid $primary-orange;
+    border-radius: 50%;
+    color: $primary-violet;
+    display: grid;
+    height: calc(var(--r) * 2);
+    left: 50%;
+    place-items: center;
+    position: absolute;
+    top: calc(var(--top) + (100% - var(--top) - var(--pad) - var(--gap)) * 0.58 + var(--gap) / 2);
+    transform: translate(-50%, -50%);
+    width: calc(var(--r) * 2);
+
+    svg {
+      display: block;
+      height: 16px;
+      width: 24px;
+    }
+  }
+
+  &__range:focus-visible ~ &__bar &__handle {
+    outline: 3px solid $primary-violet;
+    outline-offset: 2px;
   }
 }

@@ -314,7 +314,25 @@
     <h2 class="mvp-h2">From idea or prototype to MVP</h2>
     <p class="mvp-idea__lead">Some agencies expect you to know exactly what to build before they start. We don’t. Come with whatever you have.</p>
     <div class="mvp-idea__row">
-    <div class="mvp-idea__visual" aria-hidden="true"></div>
+    {{- /* The "before / after" slider, see js/mvp-slider.js. The idea lies over
+           the MVP. The pictures are hidden from screen readers, the range is
+           what they and the keyboard use. */}}
+    <div class="mvp-idea__visual"><div class="mvp-ba" data-ba>
+    <div class="mvp-ba__layer mvp-ba__layer--mvp" aria-hidden="true"><span class="mvp-ba__name">Your MVP</span>
+    <div class="mvp-ba__line">
+    <div class="mvp-ba__tile mvp-ba__tile--ring"><div class="mvp-ba__ring"><svg viewBox="0 0 45 45"><circle cx="22.5" cy="22.5" r="15.915"/><circle cx="22.5" cy="22.5" r="15.915"/></svg><b data-ring>72%</b></div><small>Retention</small></div>
+    <div class="mvp-ba__tile mvp-ba__tile--users"><p><small>Active users</small><b data-users>1,248</b></p><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path class="mvp-ba__grid" d="M40 25H960M40 50H960M40 75H960"/><path class="mvp-ba__area" data-area /><path class="mvp-ba__second" data-second /><path class="mvp-ba__main" data-main /></svg><i class="mvp-ba__dot" data-dot-users></i></div>
+    </div>
+    <div class="mvp-ba__line">
+    <div class="mvp-ba__tile mvp-ba__tile--revenue"><p><small>Revenue</small><b>$8.4k</b></p><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path data-wave /><path data-wave /><path data-wave /></svg></div>
+    <div class="mvp-ba__tile mvp-ba__tile--uptime"><p><small>Uptime</small><b>99.9%</b></p><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path data-pulse /></svg><i class="mvp-ba__dot" data-dot-pulse></i></div>
+    </div></div>
+    <div class="mvp-ba__layer mvp-ba__layer--idea" aria-hidden="true"><span class="mvp-ba__name">Idea or prototype</span>
+    <div class="mvp-ba__line"><div class="mvp-ba__empty"><svg><rect/></svg><p>Will they come back?</p></div><div class="mvp-ba__empty"><svg><rect/></svg><p>Will anyone use it?</p></div></div>
+    <div class="mvp-ba__line"><div class="mvp-ba__empty"><svg><rect/></svg><p>Will they pay?</p></div><div class="mvp-ba__empty"><svg><rect/></svg><p>Will it break?</p></div></div></div>
+    <input class="mvp-ba__range" type="range" min="0" max="100" step="1" value="38" aria-label="Compare the idea with the finished MVP">
+    <div class="mvp-ba__bar" aria-hidden="true"><span class="mvp-ba__handle"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 0.9 8 7 15M17 1l6.1 7L17 15" transform="translate(2 1.2) scale(.84)"/></svg></span></div>
+    </div></div>
     <ul class="mvp-idea__list">
     <li class="mvp-idea__item"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
     <use href="#ic0-idea" fill="#3D0F9A"/>
@@ -617,4 +635,6 @@
 
   {{- $calc := resources.Get "js/mvp-calc.js" | js.Build (dict "minify" true) | fingerprint }}
   <script src="{{ $calc.RelPermalink }}" defer></script>
+  {{- $slider := resources.Get "js/mvp-slider.js" | js.Build (dict "minify" true) | fingerprint }}
+  <script src="{{ $slider.RelPermalink }}" defer></script>
 {{- end }}
