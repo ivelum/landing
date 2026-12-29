@@ -2248,7 +2248,7 @@ $mvp-vs-cell: #e9e2fb;
       --pr: 24px;
       --pt: 28px;
       --px: 28px;
-      gap: 20px;
+      gap: 24px;
     }
 
     @include media-up(lg) {
@@ -2263,7 +2263,6 @@ $mvp-vs-cell: #e9e2fb;
       --pic: 180px;
       --pt: 28px;
       --px: 32px;
-      gap: 24px;
       margin-top: 3.5rem;
     }
   }
@@ -2567,45 +2566,78 @@ $mvp-vs-cell: #e9e2fb;
     }
   }
 
+  // White cards. Below `sm` the icon stands to the left of the title, on the
+  // other screens above it.
   &__benefits {
     display: grid;
-    gap: 24px;
+    gap: 12px;
     margin-top: 2rem;
 
     @include media-up(sm) {
+      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       margin-top: 2.5rem;
     }
 
     @include media-up(md) {
-      gap: 32px;
-      grid-template-columns: 1fr 1fr;
+      gap: 24px;
     }
 
     @include media-up(lg) {
-      gap: 32px 40px;
       margin-top: 3rem;
     }
 
     @include media-up(xl) {
-      gap: 40px 56px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       margin-top: 3.5rem;
     }
 
     li {
+      align-items: center;
+      background: $white;
+      border: 1px solid $border-color-default;
+      border-radius: 4px;
       display: grid;
-      gap: 16px;
+      gap: 12px 16px;
       grid-template-columns: 40px minmax(0, 1fr);
+      padding: 20px;
 
-      @include media-up(lg) {
-        gap: 20px;
-        grid-template-columns: 48px minmax(0, 1fr);
+      @include media-up(sm) {
+        display: block;
+        padding: 24px 20px;
+      }
+
+      @include media-up(md) {
+        padding: 28px;
+      }
+
+      @include media-up(xl) {
+        padding: 28px 24px;
+      }
+
+      > div {
+        display: contents;
+
+        @include media-up(sm) {
+          display: block;
+          margin-top: 20px;
+        }
+
+        @include media-up(md) {
+          margin-top: 28px;
+        }
       }
     }
 
     svg {
       display: block;
-      height: auto;
-      width: 100%;
+      height: 40px;
+      width: 40px;
+
+      @include media-up(sm) {
+        height: 48px;
+        width: 48px;
+      }
     }
 
     h3 {
@@ -2613,7 +2645,10 @@ $mvp-vs-cell: #e9e2fb;
       font-size: $font-size-bigger;
       font-weight: $font-weight-default;
       line-height: 1.75rem;
-      margin-bottom: 0.5rem;
+
+      @include media-up(sm) {
+        margin-bottom: 0.5rem;
+      }
 
       @include media-up(lg) {
         font-size: 1.25rem;
@@ -2622,14 +2657,41 @@ $mvp-vs-cell: #e9e2fb;
 
       @include media-up(xl) {
         font-size: 1.375rem;
-        line-height: 2.1875rem;
       }
+    }
+
+    p {
+      font-size: $font-size-default;
+      grid-column: 1 / -1;
+      line-height: 1.5rem;
     }
 
     a {
       background-image: none;
       color: $primary-violet;
       text-decoration: underline;
+    }
+  }
+
+  // The breaks in the titles of the cards: from `xl` up in all of them, below
+  // `md` only in the longest one
+  &__h-br {
+    @include media-down(xl) {
+      display: none;
+    }
+
+    &--cto {
+      @include media-down(xl) {
+        display: inline;
+      }
+
+      @include media-up(md) {
+        display: none;
+      }
+
+      @include media-up(xl) {
+        display: inline;
+      }
     }
   }
 }
