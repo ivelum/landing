@@ -426,6 +426,34 @@
     </a></div>
     </div>
     </section>
+
+    {{- /* Comparison. Below `sm` the radio buttons choose, with CSS only, which
+           option stands next to ivelum. The roles have to stay: without them
+           screen readers lose the table, because its rows are grids. */}}
+    <section class="mvp-vs">
+    <div class="mvp-container">
+    <h2 class="mvp-h2">Freelancer, <br class="mvp-vs__br">AI builder or<br> MVP development <br class="mvp-vs__br">company?</h2>
+    <p class="mvp-vs__lead">Freelancers and AI builders are fine for testing an idea on a few friends. A team makes sense when real customers will use the product and pay for it.</p>
+    <input class="mvp-vs__radio" type="radio" name="vs" id="vs-freelancer" checked>
+    <input class="mvp-vs__radio" type="radio" name="vs" id="vs-ai">
+    <div class="mvp-vs__switch"><label for="vs-freelancer">Freelancer</label><label for="vs-ai">AI or no-code</label></div>
+    <table class="mvp-vs__table" role="table" aria-label="Freelancer, AI or no-code builder and ivelum compared">
+    <thead role="rowgroup">
+    <tr role="row"><td role="cell"></td><th role="columnheader" scope="col" class="is-freelancer">Freelancer</th><th role="columnheader" scope="col" class="is-ai">AI or no-code</th><th role="columnheader" scope="col" class="is-ivelum">
+    {{ replace ((resources.Get "img/logo.svg").Content | strings.TrimSpace) "<svg " "<svg role=\"img\" aria-label=\"ivelum\" " 1 | safeHTML }}
+    </th></tr>
+    </thead>
+    <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row">Who builds it</th><td role="cell" class="is-freelancer">One person</td><td role="cell" class="is-ai">You and a tool</td><td role="cell" class="is-ivelum"><span>Senior <span class="mvp-vs__nobr">full-stack</span> team</span></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Technical leadership</th><td role="cell" class="is-freelancer is-you">You provide it</td><td role="cell" class="is-ai is-you">None</td><td role="cell" class="is-ivelum"><span>Free fractional CTO</span></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Design and user flows</th><td role="cell" class="is-freelancer is-you">Separate hire</td><td role="cell" class="is-ai">Templates</td><td role="cell" class="is-ivelum"><span>Included</span></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Security and infrastructure</th><td role="cell" class="is-freelancer">Depends on the person</td><td role="cell" class="is-ai">Limited by the platform</td><td role="cell" class="is-ivelum"><span>Included</span></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Who owns the code</th><td role="cell" class="is-freelancer">Depends on the contract</td><td role="cell" class="is-ai">Depends on the platform</td><td role="cell" class="is-ivelum"><span>You do</span></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">When the product takes off</th><td role="cell" class="is-freelancer is-you">Find a team, hand over</td><td role="cell" class="is-ai is-you">Often a rebuild</td><td role="cell" class="is-ivelum"><span>The same team keeps going</span></td></tr>
+    </tbody>
+    </table>
+    </div>
+    </section>
   </main>
 
   {{- $calc := resources.Get "js/mvp-calc.js" | js.Build (dict "minify" true) | fingerprint }}

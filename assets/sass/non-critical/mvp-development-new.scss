@@ -1629,3 +1629,360 @@ $mvp-calc-thumb: 24px;
     }
   }
 }
+
+// Not in _vars.scss: the shades of the ivelum column, from its top cell down,
+// and the fill of the other cells
+$mvp-vs-head: #5434ae;
+$mvp-vs-column: #5a39b8, #6441c3, #6e4ccd, #7957d7, #8463e0, $primary-orange;
+$mvp-vs-cell: #e9e2fb;
+
+// It is a real table laid out with grid. The roles in the markup keep it a
+// table for screen readers, which lose it when `display` changes.
+.mvp-vs {
+  background: $background-darker;
+  padding: 3.5rem 0;
+
+  @include media-up(sm) {
+    padding: 5rem 0;
+  }
+
+  @include media-up(xl) {
+    padding: 6.25rem 0;
+  }
+
+  // Two classes: the site resets the top margin with p:first-of-type
+  & &__lead {
+    margin-top: 1.25rem;
+
+    @include media-up(lg) {
+      max-width: 760px;
+    }
+
+    @include media-up(xl) {
+      max-width: 860px;
+    }
+  }
+
+  // The heading takes four lines below `sm` and two on the other screens
+  &__br {
+    @include media-up(sm) {
+      display: none;
+    }
+  }
+
+  // The switch is only for phones, where one option fits next to ivelum. The
+  // radio buttons are invisible but not removed: the keyboard needs them.
+  &__radio {
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    width: 1px;
+
+    @include media-up(sm) {
+      display: none;
+    }
+  }
+
+  &__switch {
+    background: $mvp-vs-cell;
+    border-radius: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 2rem;
+    padding: 4px;
+
+    @include media-up(sm) {
+      display: none;
+    }
+
+    // Not a fixed height: with a large font in the browser the longer label
+    // takes two lines
+    label {
+      align-items: center;
+      border-radius: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      font-size: $font-size-default;
+      justify-content: center;
+      line-height: 1.5rem;
+      min-height: 2.5rem;
+      padding: 0.25rem 0.5rem;
+      text-align: center;
+    }
+  }
+
+  @each $option in freelancer, ai {
+    #vs-#{$option}:checked ~ &__switch [for='vs-#{$option}'] {
+      background: $white;
+      color: $primary-violet;
+    }
+
+    #vs-#{$option}:focus-visible ~ &__switch [for='vs-#{$option}'] {
+      outline: 2px solid $primary-violet;
+      outline-offset: 1px;
+    }
+  }
+
+  @include media-down(sm) {
+    #vs-freelancer:checked ~ &__table .is-ai,
+    #vs-ai:checked ~ &__table .is-freelancer {
+      display: none;
+    }
+  }
+
+  // --h is the least height of a cell, --in its left padding
+  &__table {
+    --h: 52px;
+    --in: 12px;
+    display: block;
+    margin-top: 1rem;
+
+    @include media-up(sm) {
+      --h: 56px;
+      --in: 14px;
+      margin-top: 2.5rem;
+    }
+
+    @include media-up(lg) {
+      --in: 16px;
+      margin-top: 3rem;
+    }
+
+    @include media-up(xl) {
+      --h: 64px;
+      --in: 20px;
+      margin-top: 3.5rem;
+    }
+
+    thead,
+    tbody {
+      display: block;
+    }
+
+    // Below `lg` the question takes a line of its own above the cells
+    tr {
+      display: grid;
+      gap: 0 8px;
+      grid-template-columns: minmax(0, 163fr) minmax(0, 164fr);
+      margin-top: 1rem;
+
+      @include media-up(sm) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) 190px;
+        margin-top: 1.25rem;
+      }
+
+      @include media-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) 262px;
+      }
+
+      @include media-up(lg) {
+        gap: 0 12px;
+        grid-template-columns: 232px repeat(2, minmax(0, 1fr)) 256px;
+        margin: 0;
+      }
+
+      @include media-up(xl) {
+        gap: 0 16px;
+        grid-template-columns: 240px repeat(2, minmax(0, 1fr)) 296px;
+      }
+    }
+
+    th {
+      color: $font-color-dark;
+      font-weight: $font-weight-default;
+      padding: 0;
+      text-align: left;
+    }
+
+    thead tr {
+      align-items: center;
+      height: 3.25rem;
+      margin: 0;
+
+      @include media-up(sm) {
+        height: 3.5rem;
+      }
+
+      @include media-up(lg) {
+        height: 4rem;
+      }
+
+      @include media-up(xl) {
+        height: 4.5rem;
+      }
+    }
+
+    thead th {
+      font-size: $font-size-default;
+      line-height: 1.5rem;
+
+      @include media-up(sm) {
+        font-size: $font-size-bigger;
+        line-height: 1.75rem;
+      }
+
+      @include media-up(lg) {
+        font-size: 1.25rem;
+        line-height: 1.875rem;
+        padding-left: var(--in);
+      }
+
+      @include media-up(xl) {
+        font-size: 1.375rem;
+        line-height: 2.1875rem;
+      }
+    }
+
+    // The empty corner above the questions
+    thead td {
+      display: none;
+
+      @include media-up(lg) {
+        display: block;
+      }
+    }
+
+    tbody tr:first-child {
+      margin-top: 1.25rem;
+
+      @include media-up(lg) {
+        margin: 0;
+      }
+    }
+
+    tbody th {
+      font-size: $font-size-smaller;
+      grid-column: 1 / -1;
+      line-height: 1.25rem;
+      margin-bottom: 0.5rem;
+
+      @include media-up(sm) {
+        font-size: $font-size-default;
+        line-height: 1.5rem;
+      }
+
+      @include media-up(lg) {
+        align-self: center;
+        grid-column: auto;
+        margin: 8px 0 0;
+      }
+    }
+
+    tbody td {
+      align-items: center;
+      background: $mvp-vs-cell;
+      border-radius: 4px;
+      display: flex;
+      font-size: $font-size-smaller;
+      line-height: 1.25rem;
+      min-height: var(--h);
+      padding: 4px 4px 4px var(--in);
+      text-wrap: balance;
+
+      @include media-up(md) {
+        font-size: $font-size-default;
+        line-height: 1.5rem;
+      }
+
+      @include media-up(lg) {
+        font-size: $font-size-smaller;
+        line-height: 1.25rem;
+        margin-top: 8px;
+      }
+
+      @include media-up(xl) {
+        font-size: $font-size-default;
+        line-height: 1.5rem;
+      }
+    }
+
+    // What the client has to take care of
+    tbody .is-you {
+      background: none;
+      border: 1px dashed nth($skill-colors, 4);
+      color: $font-color-gray;
+      padding-left: calc(var(--in) - 1px);
+    }
+
+    .is-ivelum {
+      @include media-up(md) {
+        --in: 18px;
+      }
+
+      @include media-up(lg) {
+        --in: 20px;
+      }
+
+      @include media-up(xl) {
+        --in: 24px;
+      }
+
+      // The site's logo, white on this background
+      svg {
+        display: block;
+        height: auto;
+        width: 88px;
+
+        @include media-up(sm) {
+          width: 104px;
+        }
+
+        @include media-up(lg) {
+          width: 133px;
+        }
+      }
+
+      .logo-g-text path {
+        fill: $white;
+      }
+
+      .logo-g-sign path {
+        fill: $primary-orange;
+      }
+    }
+
+    thead .is-ivelum {
+      align-items: center;
+      background: $mvp-vs-head;
+      border-radius: 4px;
+      display: flex;
+      height: 100%;
+      padding-left: var(--in);
+
+      @include media-up(lg) {
+        border-radius: 4px 4px 0 0;
+      }
+    }
+
+    // From `lg` up the cells close into one column. The gap of the other cells
+    // becomes a part of the padding, so the texts stay on one line.
+    tbody .is-ivelum {
+      color: $white;
+      font-weight: $font-weight-semi-bold;
+
+      @include media-up(lg) {
+        border-radius: 0;
+        margin: 0;
+        padding-top: 12px;
+      }
+    }
+
+    @for $i from 1 through length($mvp-vs-column) {
+      tbody tr:nth-child(#{$i}) .is-ivelum {
+        background: nth($mvp-vs-column, $i);
+      }
+    }
+
+    tbody tr:last-child .is-ivelum {
+      @include media-up(lg) {
+        border-radius: 0 0 4px 4px;
+      }
+    }
+  }
+
+  &__nobr {
+    white-space: nowrap;
+  }
+}
