@@ -1,5 +1,5 @@
 ---
-title: 'Before you code: 3 steps to plan a software feature'
+title: 'Feature planning: 3 steps to take before you code'
 description: 'Before writing code, understand why the feature matters, design the UX, and plan the data structures. A simple planning routine that saves rework later.'
 thumbnail: thumbnail.png
 author: Denis Stebunov
