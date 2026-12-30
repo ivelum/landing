@@ -4,10 +4,8 @@ description: "AI helps write code faster, but the effect isn't as dramatic as yo
 author: Denis Stebunov
 thumbnail: thumbnail.png
 date: 2026-11-26T19:36:00+0200
----
-
-{{< youtube id="e9Oh972aSMA" title="Developers 2.0: What comes after \"AI-powered\"" >}}
-
+aliases:
+  - /blog/developers-2.0/
 ---
 
 Almost all developers are using AI now, and some of them even call themselves

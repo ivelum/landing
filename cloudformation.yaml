@@ -63,6 +63,7 @@ Resources:
             // Original query parameters are intentionally not forwarded.
             var redirects = {
                 '/blog/hiring-developers-before-and-after-ai/': { location: '/blog/hiring-software-developers-before-and-after-ai/', statusCode: 301 },
+                '/blog/developers-2.0/': { location: '/blog/product-builders/', statusCode: 301 },
                 '/blog/dont-start-with-mobile/': { location: '/blog/why-most-startups-shouldnt-start-with-a-mobile-app/', statusCode: 301 },
                 '/admin': { location: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', statusCode: 302 },
                 '/consultation': { location: 'https://calendly.com/ivelum/consultation', statusCode: 302 },
