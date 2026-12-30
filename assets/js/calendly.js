@@ -97,6 +97,9 @@ import * as params from '@params';
 
   close.addEventListener('click', () => modal.close());
 
+  // The blog asks for Calendly only when the popup opens
+  if ('loadOnClick' in modal.dataset) return;
+
   // Calendly is heavy (widget.js, then the booking page with reCAPTCHA and
   // Stripe), so it starts a second after the page has loaded rather than
   // right at the load event, leaving that second to the page itself.

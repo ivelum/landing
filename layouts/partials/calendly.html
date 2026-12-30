@@ -1,3 +1,6 @@
+{{- /* LoadOnClick: Calendly is requested only when the popup opens, not in
+       advance. Without it the calendar is preloaded, see calendly.js. */ -}}
+{{- $loadOnClick := false }}{{ with . }}{{ $loadOnClick = .LoadOnClick }}{{ end -}}
 {{- $org := hugo.Data.company.organization -}}
 {{- $contact := site.GetPage "/contact" }}
 {{- $offices := sort (where $contact.Pages "Params.category" "address") "File.Path" }}
@@ -12,7 +15,7 @@
 }}
 {{/* The bouncing logo the contact page already shows while Crisp loads. */}}
 {{- $loading := ($contact.Resources.Get "img/loading.svg").Content | strings.TrimSpace | safeHTML }}
-<dialog class="booking-modal" data-view="book" aria-labelledby="booking-title" tabindex="-1" inert>
+<dialog class="booking-modal" data-view="book" aria-labelledby="booking-title" tabindex="-1" inert{{ if $loadOnClick }} data-load-on-click{{ end }}>
   {{/* Outside the views: every one of them is closed from the same corner. */}}
   <button class="booking-modal--close" type="button" aria-label="Close">
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">

@@ -1,14 +1,14 @@
 // The footer of the blog. The other pages have their own, see _site-footer.scss
 .footer {
   margin-top: 3rem;
-  padding: 3rem 0;
+  padding: 3rem 0 2rem;
   @include media-up(lg) {
     margin-top: 4rem;
-    padding: 4rem 0;
+    padding-top: 4rem;
   }
   @include media-up(xl) {
     margin-top: 6rem;
-    padding: 6rem 0;
+    padding-top: 6rem;
   }
 
   &--blog {
@@ -25,51 +25,102 @@
     }
   }
 
-  &--grid-simple {
-    align-items: flex-start;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+  // One grid for everything: the menu and the bottom line are `display: contents`,
+  // so the privacy policy always shares the left edge with the Company column
+  &--grid {
+    display: grid;
+    column-gap: 1.25rem;
+    // The second column never gets narrower than its longest item. Not
+    // `max-content`: the row with the logo and the button would widen it.
+    grid-template-columns: minmax(0, 2fr) minmax(6.25rem, 1fr);
     @include media-up(md) {
-      flex-direction: row;
-      justify-content: space-between;
+      column-gap: 0;
+      grid-template-columns: minmax(0, 284fr) minmax(0, 168fr) minmax(0, 168fr) minmax(0, 108fr);
+    }
+    // The logo takes what the four columns of the menu leave
+    @include media-up(lg) {
+      column-gap: 4rem;
+      grid-template-columns: minmax(0, 1fr) repeat(4, max-content);
     }
   }
 
-  &--menu {
-    display: grid;
-    gap: 1.5rem 1.25rem;
-    // The second column never gets narrower than its longest item
-    grid-template-columns: minmax(0, 2fr) minmax(max-content, 1fr);
-    width: 100%;
+  &--brand {
+    align-items: center;
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    margin-bottom: 2rem;
     @include media-up(md) {
-      display: flex;
-      gap: 2rem;
-      white-space: nowrap;
-      width: auto;
+      margin-bottom: 2.5rem;
     }
     @include media-up(lg) {
-      gap: 4rem;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 2rem;
+      grid-column: auto;
+      justify-content: flex-start;
+      margin-bottom: 0;
+    }
+  }
+
+  &--brand &--logo svg {
+    display: block;
+  }
+
+  // .btn at the size of the footer: 48px high, 24px at the sides with the border
+  &--book {
+    font-size: $font-size-default;
+    font-weight: $font-weight-default;
+    gap: 0.75rem;
+    padding: 0.875rem 1.375rem;
+
+    svg {
+      display: none;
+      @include media-up(md) {
+        display: block;
+      }
+    }
+  }
+
+  &--menu,
+  &--bottom {
+    display: contents;
+  }
+
+  &--menu {
+    @include media-up(md) {
+      white-space: nowrap;
     }
   }
 
   &--bottom {
-    align-items: flex-start;
-    border-top: 1px solid rgba($primary-violet, 0.15);
-    display: flex;
-    flex-direction: column;
     font-size: $font-size-smaller;
-    gap: 0.5rem;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    @include media-up(md) {
-      align-items: center;
-      flex-direction: row;
-      gap: 2rem;
+    line-height: 1.5;
+
+    // The line above it
+    &::before {
+      background-color: rgba($primary-violet, 0.14);
+      content: '';
+      grid-column: 1 / -1;
+      height: 1px;
+      margin: 3rem 0 1.75rem;
+    }
+
+    > a {
+      grid-column: -2;
+      justify-self: start;
     }
   }
 
   &--submenu {
+    // The second row of the menu, while it has two columns
+    &:nth-child(n + 3) {
+      margin-top: 1.5rem;
+      @include media-up(md) {
+        margin-top: 0;
+      }
+    }
+
     &-title {
       color: $font-color-dark;
       display: block;
