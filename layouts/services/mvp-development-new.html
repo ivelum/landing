@@ -439,7 +439,7 @@
     </div>
     <div class="mvp-pricing__who"><h3>Who gets 20% off</h3>
     <p>Bootstrapped startups under five years old, and VC-backed startups at Series B or earlier. The maximum discount is $2,000.</p>
-    <a href="{{ hugo.Data.company.organization.bookingURL }}" data-contact-open="book" class="btn btn-big btn-with-arrow">
+    <a href="/contact/" data-contact-open="form" data-contact-variant="startup-discount" class="btn btn-big btn-with-arrow">
     Claim your discount
     {{ (resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML }}
     </a></div>
