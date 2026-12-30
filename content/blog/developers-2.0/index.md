@@ -1,5 +1,5 @@
 ---
-title: 'Developers 2.0: What comes after "AI-powered"'
+title: 'Product Builders: What comes after "AI-powered"'
 description: "AI helps write code faster, but the effect isn't as dramatic as you might think. The most significant improvements are enabled by people."
 author: Denis Stebunov
 thumbnail: thumbnail.png
@@ -72,10 +72,10 @@ What AI changes in this equation is that it makes it easier to expand into
 new areas and learn new skills for those people who want to do so. And once
 that happens, the most natural thing for such people would be to get more
 autonomy and build complete features or even projects themselves. This is what
-I call Full-stack Developer 2.0: One person who can work on product, design,
+I call a Product Builder: one person who can work on product, design,
 engineering, and security.
 
-![Full-stack Developer 2.0](full-stack-developer-2.0.jpg)
+![Product Builder](product-builder.png)
 
 Not only developers can switch to this role. For example, it could be a product
 manager or a designer who wants to build things themselves. Anyone can acquire
@@ -135,7 +135,7 @@ isn’t so large, a one-person team might be the best fit.
 
 ## Bottom line
 
-As I mentioned above, not everyone will move into this Developer 2.0 role, but
+As I mentioned above, not everyone will move into this Product Builder role, but
 some people will. We at ivelum specialize in finding and training such people,
 who can build it all. We provide them everything they might need, tools,
 practice, coaching, and also put a certain bar on the quality of their work,

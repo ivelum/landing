@@ -155,7 +155,7 @@ However, when we talk about the code the candidate produced themselves together
 with their AI agent, it’s precisely the right conditions that perfectly match
 their future work.
 
-## New requirements: Full-stack Developer 2.0
+## New requirements: Product Builder {#new-requirements-full-stack-developer-20}
 
 For more than a decade, we hired almost exclusively
 [full-stack developers](/blog/why-go-full-stack/). It
@@ -178,10 +178,10 @@ full-stack development, now it’s easier to do it than ever.
 
 But what do full-stack developers do, those who were already full-stack before
 AI? Well, they have an opportunity to expand even further. This is what we call
-[Full-stack Developer 2.0](/blog/developers-2.0/): One person who can work on
+a [Product Builder](/blog/developers-2.0/): one person who can work on
 product, design, engineering, and security.
 
-![Full-stack Developer 2.0](full-stack-developer-20.png)
+![Product Builder](product-builder.png)
 
 Doing it all professionally is a very high bar, although not impossible. In
 fact, such people existed long before AI. Maybe you’ve heard about the
@@ -223,7 +223,7 @@ While our hiring pipeline looks the same on the surface, AI has actually
 changed the way we hire developers. We say YES to:
 
 - **New job requirements**: see the
-  [Full-stack Developer 2.0](#new-requirements-full-stack-developer-20) above.
+  [Product Builder](#new-requirements-full-stack-developer-20) role above.
 - **Discussing experience**: one of the best ways to learn more about the
   candidate.
 - **AI take-home challenges**: proved to be a very strong signal.
@@ -237,7 +237,7 @@ changed the way we hire developers. We say YES to:
 
 It doesn't mean that everyone should do the same. Despite all the improvements
 we made and the abundance of candidates on today's job market, hiring for our
-Full-stack Developer 2.0 role remains difficult because the bar is really high.
+Product Builder role remains difficult because the bar is really high.
 If you need to fill up developer positions in your company quickly, you may want
 to stick to more traditional job descriptions, like separate roles for product
 managers, designers, and developers.
