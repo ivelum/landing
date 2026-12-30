@@ -30,7 +30,7 @@
           </span>
         </div>
       </div>
-      <h1 class="home--slogan">We sell <span class="home--slogan-accent">expertise</span></h1>
+      <h1 class="home--slogan">We&nbsp;sell <span class="home--slogan-accent">expertise</span></h1>
       <a href="/contact/" data-contact-open="contact" class="btn btn-big btn-with-arrow home--cta">
         Talk to an expert
         {{(resources.Get "img/arrow-button.svg").Content | strings.TrimSpace | safeHTML}}
@@ -51,11 +51,11 @@
                  the heading and the copy, see home.scss. */}}
           <div class="home--who-we-are-visual" aria-hidden="true">
             {{ partial "image.html" (dict
-                 "Img" ($.Resources.Get "img/logo-developer-2.svg")
+                 "Img" ($.Resources.Get "img/logo-product-builder.svg")
                  "Class" "home--who-we-are-logo"
                  "LazyLoading" true
-                 "Alt" ""
-                 "Width" 300
+                 "Alt" "Product Builder"
+                 "Width" 233
                ) }}
             <div class="home--who-we-are-figure">
               {{ partial "image.html" (dict

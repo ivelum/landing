@@ -1,11 +1,11 @@
-{{- /* The homepage from "Hire Developer 2.0" down to the end. Called with the
+{{- /* The homepage from "Hire a Product Builder" down to the end. Called with the
        homepage itself as the context, so the homepage and its design
        prototypes under /preview/ share the same blocks. */ -}}
   <div class="container">
     {{ partial "heading.html" (dict
       "Level" 2
       "Anchor" "hire-developer-2-0"
-      "Text" (`Hire <span class="home--hire-us-accent">Developer 2.0</span> if you need to...` | safeHTML)
+      "Text" (`Hire a <span class="home--hire-us-accent">Product Builder</span> if you need to...` | safeHTML)
     ) }}
     <div class="home--hire-us">
     {{- range sort (where .Pages "Params.category" "hire-us") "File.Path" }}

@@ -13,6 +13,10 @@ $visual-width: 583;
 $visual-column: 335;
 $visual-column-scale: 0.85;
 
+// The logo with the illustration is taller than the one the layout was drawn
+// for, so between the phone and the full size it is shown at 78% of its width
+$logo-scale: 0.78;
+
 // A moment of the loop, in seconds, as a keyframe percentage
 @function eq-at($seconds) {
   @return percentage($seconds / 5.9);
@@ -447,30 +451,22 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
   }
 
 
+  // The font size comes from h1, which has the same scale as the slogan in the
+  // footer, see _site-footer.scss
   &--slogan {
     color: $white;
-    font-size: 2.5rem;
-    line-height: 1.2;
+    letter-spacing: -0.02em;
+    line-height: 1;
     margin-top: 2.75rem;
     @include media-up(md) {
-      font-size: 2.75rem;
       margin-top: 3rem;
     }
     @include media-up(lg) {
-      font-size: 3.25rem;
       margin-top: 3.375rem;
     }
-    @include media-up(xl) {
-      font-size: 3.75rem;
-    }
 
-    // On a line of its own on phones
     &-accent {
       color: $primary-orange;
-      display: block;
-      @include media-up(md) {
-        display: inline;
-      }
     }
   }
 
@@ -496,7 +492,7 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
     }
   }
 
-  // "Who we are": a lavender band right under the hero, with the Developer 2.0
+  // "Who we are": a lavender band right under the hero, with the Product Builder
   // illustration and its sparkles (hero-corona.js) beside the copy and the
   // skill cards in a row below.
   &--who-we-are {
@@ -716,23 +712,27 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
       }
     }
 
-    // On top in one column: 220px wide at 375, larger from 768 up; beside the
-    // copy, 10px under the circle in the full-size design
+    // On top in one column: 200px wide on phones, larger from 768 up; beside
+    // the copy, 10px under the circle in the full-size design
     &-logo {
       height: auto;
-      max-width: #{math.div(220, $visual-column-scale)}px;
-      width: percentage(math.div(220, $visual-column));
+      width: 200px;
       z-index: 2;
+      @include media-up(sm) {
+        width: #{math.div(220 * $logo-scale, $visual-column-scale)}px;
+      }
       @include media-up(md) {
-        max-width: #{math.div(280, $visual-column-scale)}px;
-        width: percentage(math.div(280, $visual-column));
+        width: #{math.div(280 * $logo-scale, $visual-column-scale)}px;
       }
       @include media-up(lg) {
-        left: percentage(math.div(141, 583));
-        max-width: none;
+        left: percentage(math.div(291, $visual-width));
         position: absolute;
         top: percentage(math.div(328, 407));
-        width: percentage(math.div(300, 583));
+        transform: translateX(-50%);
+        width: percentage(math.div(300 * $logo-scale, $visual-width));
+      }
+      @include media-up(xl) {
+        width: 233px;
       }
     }
 

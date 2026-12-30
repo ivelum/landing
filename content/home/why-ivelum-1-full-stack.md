@@ -1,6 +1,6 @@
 ---
 category: why-ivelum
-title: Senior Full-stack 2.0 developers
+title: Product Builders
 image: img/full-stack-developers.svg
 ---
 
