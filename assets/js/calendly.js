@@ -98,9 +98,8 @@ import * as params from '@params';
   close.addEventListener('click', () => modal.close());
 
   // Calendly is heavy (widget.js, then the booking page with reCAPTCHA and
-  // Stripe), so it starts a second after the page has loaded rather than
-  // right at the load event, leaving that second to the page itself.
-  const preloadLater = () => setTimeout(preload, 1000);
+  // Stripe), so give the page 1.5 seconds after load before preloading it.
+  const preloadLater = () => setTimeout(preload, 1500);
   if (document.readyState === 'complete') {
     preloadLater();
   } else {
