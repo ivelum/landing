@@ -4,11 +4,6 @@
     font-size: 0;
   }
 
-  &--intro {
-    font-style: italic;
-    margin-bottom: 2rem;
-  }
-
   &--item {
     border-top: 1px solid $border-color-default;
     display: inline-block;
@@ -86,7 +81,6 @@
 
     img {
       display: block;
-      height: 120px;
       margin: 0;
       max-width: none;
       width: 140px;

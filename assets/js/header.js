@@ -194,7 +194,7 @@ const setupSubmenus = (header) => {
     };
 
     // The whole submenu: the item, the panel and the gap between them, which
-    // is covered by pseudo-elements (see `--submenu.is-open` in _header.scss)
+    // is covered by pseudo-elements (see `--submenu.is-open` in _menu.scss)
     root.addEventListener('pointerenter', onEnter);
     root.addEventListener('pointerleave', onLeave);
 
@@ -228,7 +228,16 @@ const setupSubmenus = (header) => {
       wasUnderCursor = event.detail !== 0 && pointerType === 'mouse';
       // `detail` is 0 when the button is pressed from the keyboard
       if (mediaLg.matches && current === submenu && event.detail === 0) {
-        panel.querySelector('a, button')?.focus();
+        const focusFirst = () => panel.querySelector('a, button')?.focus();
+        const styles = document.getElementById('deferred-styles');
+        if (styles?.media === 'print') {
+          // A hidden panel cannot take focus. Don't steal it if the user moved on.
+          styles.addEventListener('load', () => {
+            if (current === submenu && document.activeElement === toggle) focusFirst();
+          }, { once: true });
+        } else {
+          focusFirst();
+        }
       }
     });
 

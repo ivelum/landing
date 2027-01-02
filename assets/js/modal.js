@@ -57,6 +57,17 @@ export function setupModal(modal, { onClose } = {}) {
     // Safari picks a different element for that than the other browsers.
     // Tabbing from here still walks the controls in order.
     open(trigger) {
+      // A direct link to the form or an early click can beat the stylesheet.
+      // Keep just the latest request and fall back to native dialogs on error.
+      const styles = document.getElementById('deferred-styles');
+      if (styles?.media === 'print') {
+        styles.onload = styles.onerror = () => {
+          styles.onload = styles.onerror = null;
+          styles.media = 'all';
+          this.open(trigger);
+        };
+        return;
+      }
       opener = trigger;
       modal.inert = false;
       modal.showModal();

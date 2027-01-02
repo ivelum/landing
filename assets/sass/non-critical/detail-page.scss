@@ -1,6 +1,12 @@
 @import './base';
 @import '../youtube';
+@import '../youtube-modal';
+@import '../testimonials';
 @import '../special-offer';
+
+.detail-page .youtube-preview {
+  margin-top: 1.5rem;
+}
 
 .fractional-cto {
   background-color: $background-darker;

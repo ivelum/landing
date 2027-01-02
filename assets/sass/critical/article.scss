@@ -1,7 +1,6 @@
-@import './base';
+@import './blog-base';
 @import '../breadcrumbs';
-@import '../tooltip';
-@import '../youtube';
+@import './article-content';
 
 .article {
   position: relative;
@@ -25,26 +24,6 @@
     border-top: solid 1px $font-color-default;
     border-bottom: 0;
     margin: 2rem 0;
-  }
-
-  &--back-link {
-    color: $font-color-default;
-    display: inline-block;
-    font-size: .875rem;
-    margin-bottom: 1rem;
-    @include media-up(lg) {
-      position: absolute;
-      top: 0.5rem;
-    }
-
-    svg {
-      @include transition(transform 0.25s);
-      margin-top: -3px; // fix position
-    }
-
-    &:hover svg {
-      transform: translateX(-4px);
-    }
   }
 
   &--subtitle {
@@ -101,20 +80,6 @@
     img {
       margin-bottom: 2px;
     }
-  }
-
-  &--content img {
-    display: block;
-    margin: 0 auto;
-
-    @include media-down(md) {
-      max-width: 100%;
-      height: auto;
-    }
-  }
-
-  &--content a:not(h1 > a, h2 > a, h3 > a, .btn, .author-card--name, .testimonials--clutch-winner) {
-    @include link-underline;
   }
 
   ol, ul {

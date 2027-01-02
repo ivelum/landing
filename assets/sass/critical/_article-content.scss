@@ -1,0 +1,15 @@
+.article {
+  &--content img {
+    display: block;
+    margin: 0 auto;
+
+    @include media-down(md) {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  &--content a:not(h1 > a, h2 > a, h3 > a, .btn, .author-card--name, .testimonials--clutch-winner) {
+    @include link-underline;
+  }
+}

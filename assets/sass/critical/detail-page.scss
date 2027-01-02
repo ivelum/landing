@@ -1,6 +1,14 @@
-@import './article';
+@import './base';
+@import './article-content';
 @import '../author-card';
-@import '../testimonials';
+
+// The intro testimonial and author appear alongside the heading.
+.testimonials {
+  &--intro {
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+}
 
 .detail-page {
   position: relative;
@@ -9,8 +17,18 @@
     margin-bottom: 1rem;
 
     .article--back-link {
-      margin-bottom: 0;
-      position: static;
+      color: $font-color-default;
+      display: inline-block;
+      font-size: .875rem;
+
+      svg {
+        @include transition(transform 0.25s);
+        margin-top: -3px;
+      }
+
+      &:hover svg {
+        transform: translateX(-4px);
+      }
     }
   }
 
@@ -523,9 +541,5 @@
         font-size: 1.25rem;
       }
     }
-  }
-
-  .youtube-preview {
-    margin-top: 1.5rem;
   }
 }

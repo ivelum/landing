@@ -1,7 +1,3 @@
-@import '../mixins';
-@import '../vars';
-
-@import '../author-card';
-@import '../cookie-consent';
-@import '../blog-footer';
+@import './shared';
+@import '../contact-form';
 @import '../footer';

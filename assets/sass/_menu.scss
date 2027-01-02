@@ -1,5 +1,143 @@
+$header-dropdown-width: 16.25rem;
+// The icons in the dropdown stand under the first letter of the menu item:
+// minus the padding and the border of the panel
+$header-dropdown-left: calc(-1.75rem - 1px);
+
+.header {
+  // The gap between an open menu and its item belongs to the menu: the cursor
+  // can stop there for as long as it likes. As wide as the panel, which covers
+  // its lower edge; the rules below set the sizes for the Services and Industries menus.
+  &--submenu.is-open::after {
+    @include media-up(lg) {
+      content: '';
+      position: absolute;
+    }
+  }
+
+  &--submenu.is-open:not(.is-wide)::after {
+    @include media-up(lg) {
+      bottom: calc(50% - 2.5rem);
+      left: $header-dropdown-left;
+      top: 100%;
+      width: $header-dropdown-width;
+    }
+  }
+
+  &--submenu.is-open &--submenu-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  // What a menu item opens: a section of the accordion in the burger menu and
+  // a dropdown on desktop.
+  &--submenu-panel {
+    @include media-up(lg) {
+      display: block;
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      transform: translateY(-6px);
+      transition: opacity 150ms ease-out, transform 150ms ease-out, visibility 0s linear 150ms;
+      visibility: hidden;
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+        transition: none;
+      }
+    }
+  }
+
+  // From one open menu straight to another: fading one white panel out while
+  // the other fades in would let the page show through both of them
+  &--menu-items.is-switching &--submenu-panel {
+    @include media-up(lg) {
+      transition: none;
+    }
+  }
+
+  &--submenu.is-open &--submenu-panel {
+    @include media-down(lg) {
+      display: block;
+    }
+    @include media-up(lg) {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+      transition-delay: 0s;
+      visibility: visible;
+    }
+  }
+
+  &--submenu-items {
+    padding-top: 0.3125rem;
+  }
+
+  &--submenu-panel#{&}--submenu-items {
+    @include media-up(lg) {
+      // The same look and the same distance from the header as the Services and Industries menus
+      background-color: $white;
+      border: 1px solid $border-color-default;
+      border-radius: 4px;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(23, 23, 26, 0.08);
+      left: $header-dropdown-left;
+      padding: 1.75rem;
+      top: calc(50% + 2.4375rem);
+      width: $header-dropdown-width;
+    }
+  }
+
+  &--submenu-item {
+    color: $white;
+    display: block;
+    line-height: 1.7;
+    padding: 0.4375rem 0;
+    @include media-up(lg) {
+      align-items: center;
+      color: $font-color-dark;
+      display: flex;
+      font-size: $font-size-bigger;
+      gap: 0.875rem;
+      line-height: 1.6;
+      padding: 0;
+
+      & + & {
+        margin-top: 1.25rem;
+      }
+    }
+
+    img {
+      display: none;
+      @include media-up(lg) {
+        display: block;
+        flex-shrink: 0;
+      }
+    }
+
+    &:focus-visible {
+      @include media-up(lg) {
+        outline: 2px solid $primary-violet;
+        outline-offset: 4px;
+      }
+    }
+
+    &::before {
+      content: '–';
+      margin: 0 0.5rem 0 1rem;
+      @include media-up(lg) {
+        content: unset;
+      }
+    }
+
+    &:hover,
+    &.is-active {
+      color: rgba($white, 0.6);
+      @include media-up(lg) {
+        color: $primary-violet;
+      }
+    }
+  }
+}
+
 // The Services and Industries menus. Opening and closing is shared with the other dropdowns:
-// see `--submenu-panel` in _header.scss.
+// see `--submenu-panel` above.
 .menu {
   @include media-up(lg) {
     background-color: $white;

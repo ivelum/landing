@@ -13,7 +13,8 @@
   {{- if hugo.IsProduction }}
     {{- $css = $css | minify | fingerprint }}
   {{- end }}
-  <link rel="preload" href="{{ $css.RelPermalink }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="{{ $css.RelPermalink }}" as="style">
   <noscript><link rel="stylesheet" href="{{ $css.RelPermalink }}"></noscript>
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}" media="print">
+  <link id="deferred-styles" rel="stylesheet" href="{{ $css.RelPermalink }}" media="print"
+        onload="this.media='all'" onerror="this.remove()">
 {{- end }}

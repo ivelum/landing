@@ -1,10 +1,95 @@
 @import './base';
 
 @import '../technology-stack';
+@import '../author-card';
 @import '../testimonials';
 @import '../youtube';
+@import '../youtube-modal';
+@import '../youtube-latest';
 
 .home {
+  &--who-we-are {
+    &-skills {
+      margin-top: 2rem;
+      @include media-up(md) {
+        margin-top: 3rem;
+      }
+      @include media-up(lg) {
+        margin-top: 4.5rem;
+      }
+
+      &-title {
+        color: $primary-violet;
+        font-size: 1.375rem;
+        font-weight: $font-weight-semi-bold;
+        line-height: 1.5;
+      }
+
+      &-list {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        @include media-up(md) {
+          gap: 1rem;
+          grid-template-columns: 1fr 1fr;
+        }
+        @include media-up(lg) {
+          grid-template-columns: repeat(4, 1fr);
+          margin-top: 1.25rem;
+        }
+      }
+    }
+
+    &-skill {
+      @for $i from 1 through length($skill-colors) {
+        &:nth-child(#{$i}) {
+          --skill-color: #{nth($skill-colors, $i)};
+        }
+      }
+      // White cards on the lavender band
+      background-color: $white;
+      border-left: 4px solid var(--skill-color);
+      border-radius: 4px;
+      padding: 0.75rem 1rem 0.75rem 1.25rem;
+
+      &-head {
+        align-items: center;
+        color: $font-color-dark;
+        display: flex;
+        font-size: $font-size-bigger;
+        gap: 0.625rem;
+        line-height: 1.4;
+      }
+
+      &-icon {
+        align-items: center;
+        background-color: var(--skill-color);
+        border-radius: 50%;
+        display: flex;
+        flex-shrink: 0;
+        height: 2rem;
+        justify-content: center;
+        width: 2rem;
+
+        img {
+          display: block;
+          height: auto;
+          width: 1.125rem;
+        }
+      }
+
+      &-text {
+        line-height: 1.5;
+        margin-top: 0.125rem;
+
+        p {
+          font-size: $font-size-default;
+          margin: 0;
+        }
+      }
+    }
+  }
+
   &--hire-us {
     display: grid;
     gap: 1rem;
