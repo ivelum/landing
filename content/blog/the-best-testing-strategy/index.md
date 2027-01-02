@@ -182,7 +182,7 @@ end user's perspective.
 
 ![Test types comparison](unit-integration-e2e-comparison.png)
 
-## Testing trophy vs. testing pyramid: what should we use? {#so-what-should-we-use}
+## Testing trophy vs. testing pyramid: what should we use?
 
 Looking at the table above, we see no clear winner. Integration tests may look
 more balanced (and I like them), but they're not a silver bullet and aren't the

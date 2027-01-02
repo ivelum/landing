@@ -72,7 +72,7 @@ production—not exactly what we've tested on staging. It does not sound very
 reliable, and with active development, we will run into a problem sooner or
 later. Could we do a better job?
 
-## What about preview environments vs. staging? {#what-about-dedicated-feature-environments}
+## What about preview environments vs. staging?
 
 Some teams use so-called "feature environments" (or preview environments) that
 usually come with automation. A special script creates a new clean staging environment for every
@@ -154,7 +154,7 @@ Staging forces developers to wait and not merge their work until it's "fully
 tested." The thing is, it's impossible to "fully test" it in isolation when
 multiple developers are working on the same codebase.
 
-## How to test without a staging environment {#there-must-be-a-better-way}
+## How to test without a staging environment
 
 While we can work around some of the staging problems using better workflows,
 clever automation, and (maybe) a lot of computing resources, the main issue

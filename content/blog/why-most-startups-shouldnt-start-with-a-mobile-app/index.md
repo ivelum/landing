@@ -197,7 +197,7 @@ screen. They can work offline, store data on the user's device, access the
 camera and microphone, geolocation, respond to touch and multi-touch gestures,
 use biometric authentication, and send push notifications.
 
-## When to build a mobile app first, and when a web app {#use-cases}
+## When to build a mobile app first, and when a web app
 
 To use a mobile app, people first need to install it from the app store, and
 then it remains on their phone. Depending on the use case, this could be

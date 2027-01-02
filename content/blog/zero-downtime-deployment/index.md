@@ -85,7 +85,7 @@ them in one of our previous posts. Please check it out:
 
 - [Zero-downtime database migration: step-by-step examples](/blog/zero-downtime-db-migrations/)
 
-## Zero-downtime backend deployment {#deploying-the-backend}
+## Zero-downtime backend deployment
 
 ![Deploying the backend](deployment-process-with-DB-upgrade.svg)
 
@@ -104,7 +104,7 @@ servers like Nginx Unit, uWSGI, PHP-FPM, and others. In this case, the
 deployment script tells the application server to do a hot code reload, and the
 application server tries to do it without dropping a single request.
 
-## Updating the frontend without downtime {#updating-the-frontend}
+## Updating the frontend without downtime
 
 Depending on how we built our frontend, we may have more or fewer items to care
 about. Let's start with the most obvious, which is relevant to almost everyone.
@@ -214,7 +214,7 @@ Alternative solutions may include some logic built into the app, for example:
   older backend instance, it should try again after a while, hoping that the
   request will be served from a new instance next time.
 
-## Zero-downtime deployment best practices: summary {#summary}
+## Zero-downtime deployment best practices: summary
 
 In this post, we covered the basic principles of zero-downtime deployment for
 all major web app components: the backend, the frontend, and the database. The

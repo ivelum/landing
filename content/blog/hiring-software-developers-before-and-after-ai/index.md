@@ -153,7 +153,7 @@ However, when we talk about the code the candidate produced themselves together
 with their AI agent, it’s precisely the right conditions that perfectly match
 their future work.
 
-## New requirements: Product Builder {#new-requirements-full-stack-developer-20}
+## New requirements: Product Builder
 
 For more than a decade, we hired almost exclusively
 [full-stack developers](/blog/why-go-full-stack/). It

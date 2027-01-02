@@ -53,7 +53,7 @@ a database upgrade should look like this:
 
 ![Deployment process with the DB upgrade](deployment-process-with-DB-upgrade.svg)
 
-## How to run a database migration script without downtime {#how-to-run-the-db-migration-script}
+## How to run a database migration script without downtime
 
 Please note that how you run a DB migration script matters. For example, it might be tempting to make it part of the
 application startup, like this:
@@ -381,7 +381,7 @@ Quick recap:
   [4](#example-4-renaming-a-table)) illustrate how exactly you can plan your
   deployment phases to avoid downtime caused by broken backward compatibility.
 
-## Heavy DB operations in PostgreSQL and MySQL {#heavy-db-operations}
+## Heavy DB operations in PostgreSQL and MySQL
 
 Another common reason for downtime during the DB upgrade is that some
 modifications performed by the database migration script can cause a heavy load

@@ -130,7 +130,7 @@ raises more funding, salaries rise, approaching market rates by Series A
 and beyond.
 
 
-## Technical cofounder or CTO: the alternative {#an-alternative-hiring-a-cto}
+## Technical cofounder or CTO: the alternative
 
 A technical cofounder would typically take on the CTO role, but if you don't
 have one, you can hire a CTO instead. If you offer little or no equity, though,
