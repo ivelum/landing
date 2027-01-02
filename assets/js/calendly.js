@@ -107,7 +107,7 @@ import * as params from '@params';
     window.addEventListener('load', preloadLater, { once: true });
   }
 
-  const footer = document.querySelector('.site-footer, .footer--blog');
+  const footer = document.querySelector('.footer, .blog-footer');
   if (footer && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;

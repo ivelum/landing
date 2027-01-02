@@ -452,7 +452,7 @@ $eq-card-gone: (at: 5.3, pos: (320, -97, 2), speed: (1300, -170, -4));
 
 
   // The font size comes from h1, which has the same scale as the slogan in the
-  // footer, see _site-footer.scss
+  // footer, see _footer.scss
   &--slogan {
     color: $white;
     letter-spacing: -0.02em;

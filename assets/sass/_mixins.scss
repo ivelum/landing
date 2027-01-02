@@ -106,6 +106,16 @@
   }
 }
 
+@mixin logo-colors {
+  .logo-g-text path {
+    fill: $primary-violet;
+  }
+
+  .logo-g-sign path {
+    fill: $primary-orange;
+  }
+}
+
 // Hover only where there is a real pointer. On a touch screen `:hover`
 // sticks to the last tapped element until the next tap, so a button stays
 // highlighted after you have left it — for example once a popup has opened

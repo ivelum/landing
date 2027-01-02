@@ -1,14 +1,14 @@
 {{- /* The footer of the blog; the other pages have footer.html. */}}
 {{- $org := hugo.Data.company.organization }}
-<div class="footer footer--blog">
+<div class="blog-footer">
   <nav class="container">
-    <div class="footer--grid">
-      <div class="footer--brand">
-        <a class="footer--logo" href="/" aria-label="ivelum">{{ (resources.Get "img/logo.svg").Content | strings.TrimSpace | safeHTML }}</a>
+    <div class="blog-footer--grid">
+      <div class="blog-footer--brand">
+        <a class="blog-footer--logo" href="/" aria-label="ivelum">{{ (resources.Get "img/logo.svg").Content | strings.TrimSpace | safeHTML }}</a>
         <a
           href="{{ $org.bookingURL }}"
           data-contact-open="book"
-          class="btn footer--book"
+          class="btn blog-footer--book"
         >
           {{
             (resources.Get "img/ico-calendar.svg").Content
@@ -17,7 +17,7 @@
           Book a call
         </a>
       </div>
-      <div class="footer--menu">
+      <div class="blog-footer--menu">
         {{- range site.Menus.main }}
           {{- /* Subsections come from the same data as the header menus */}}
           {{- $items := slice }}
@@ -36,17 +36,17 @@
               {{- $items = $items | append (dict "Name" .Name "URL" .URL) }}
             {{- end }}
           {{- end }}
-          <div class="footer--submenu">
+          <div class="blog-footer--submenu">
             {{- if .URL }}
-              <a class="footer--submenu-title" href="{{ .URL }}">{{ .Name }}</a>
+              <a class="blog-footer--submenu-title" href="{{ .URL }}">{{ .Name }}</a>
             {{- else }}
-              <div class="footer--submenu-title">{{ .Name }}</div>
+              <div class="blog-footer--submenu-title">{{ .Name }}</div>
             {{- end }}
             {{- with $items }}
-              <div class="footer--submenu-items">
+              <div class="blog-footer--submenu-items">
                 {{- range . }}
                   <a
-                    class="footer--submenu-item{{ if eq $.RelPermalink .URL }} is-active{{ end }}"
+                    class="blog-footer--submenu-item{{ if eq $.RelPermalink .URL }} is-active{{ end }}"
                     href="{{ .URL }}"
                   >
                     {{- .Name -}}
@@ -57,9 +57,9 @@
           </div>
         {{- end }}
       </div>
-      <div class="footer--bottom">
+      <div class="blog-footer--bottom">
         <span>© {{ site.Title }} {{ $org.foundingDate }}–{{ dateFormat "2006" now }}</span>
-        <a class="footer--submenu-item" href="{{ (site.GetPage "/privacy").RelPermalink }}">Privacy policy</a>
+        <a class="blog-footer--submenu-item" href="{{ (site.GetPage "/privacy").RelPermalink }}">Privacy policy</a>
       </div>
     </div>
   </nav>

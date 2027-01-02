@@ -12,30 +12,30 @@
      (dict "Name" "YouTube" "Icon" "ico-youtube.svg" "URL" $org.profiles.youtube)
      (dict "Name" "RSS" "Icon" "ico-rss.svg" "URL" "https://ivelum.com/blog/index.xml")
 }}
-<footer class="site-footer">
+<footer class="footer">
   <div class="container">
-    <div class="site-footer--top">
+    <div class="footer--top">
       {{- /* Links from the content lead to #talk */}}
-      <h2 class="site-footer--slogan" id="talk">
+      <h2 class="footer--slogan" id="talk">
         Let’s build<br>
-        <span class="site-footer--slogan-accent">great things</span><br>
+        <span class="footer--slogan-accent">great things</span><br>
         together
       </h2>
-      <div class="site-footer--contact">
-        <div class="site-footer--person">
+      <div class="footer--contact">
+        <div class="footer--person">
           {{ partial "image.html" (dict
             "Img" (resources.Get (printf "img/avatars/%s.png" (urlize $cto.name)))
             "Alt" ""
-            "Class" "site-footer--person-photo"
+            "Class" "footer--person-photo"
             "Width" 50
             "LazyLoading" true
           ) }}
           <div>
-            <div class="site-footer--person-name">{{ $cto.name }}</div>
-            <div class="site-footer--person-position">{{ $cto.role }} at {{ site.Title }}</div>
+            <div class="footer--person-name">{{ $cto.name }}</div>
+            <div class="footer--person-position">{{ $cto.role }} at {{ site.Title }}</div>
           </div>
         </div>
-        <div class="site-footer--actions">
+        <div class="footer--actions">
           <a
             href="{{ $org.bookingURL }}"
             data-contact-open="book"
@@ -47,17 +47,17 @@
             }}
             Book a call
           </a>
-          <div class="site-footer--email">
+          <div class="footer--email">
             <span>or</span>
-            <a href="mailto:{{ $org.email }}" class="site-footer--link is-email">{{ $org.email }}</a>
+            <a href="mailto:{{ $org.email }}" class="footer--link is-email">{{ $org.email }}</a>
           </div>
         </div>
       </div>
       {{- range $offices }}
-        <div class="site-footer--office" data-tz="{{ .Params.footer.timeZone }}" data-city="{{ .Params.footer.city }}">
+        <div class="footer--office" data-tz="{{ .Params.footer.timeZone }}" data-city="{{ .Params.footer.city }}">
           {{- /* The hands stay hidden until office-clock.js has set the time */}}
           <svg
-            class="site-footer--clock"
+            class="footer--clock"
             width="40"
             height="40"
             viewBox="0 0 40 40"
@@ -73,22 +73,22 @@
               <circle cx="20" cy="20" r="1.75" fill="currentColor" stroke="none"/>
             </g>
           </svg>
-          <div class="site-footer--office-country">{{ .Params.footer.country }}</div>
-          <div class="site-footer--office-address">{{ delimit .Params.footer.address "<br>" | safeHTML }}</div>
+          <div class="footer--office-country">{{ .Params.footer.country }}</div>
+          <div class="footer--office-address">{{ delimit .Params.footer.address "<br>" | safeHTML }}</div>
           <a
-            class="site-footer--link is-phone"
+            class="footer--link is-phone"
             href="tel:{{ replace .Params.phone " " "" }}"
           >
             {{- .Params.phone -}}
           </a>
-          <div class="site-footer--office-time" data-clock-label>{{ .Params.footer.city }} · {{ .Params.footer.offset }}</div>
+          <div class="footer--office-time" data-clock-label>{{ .Params.footer.city }} · {{ .Params.footer.offset }}</div>
         </div>
       {{- end }}
-      <div class="site-footer--social">
+      <div class="footer--social">
         <span>Follow us</span>
         {{- range $social }}
           <a
-            class="site-footer--social-link"
+            class="footer--social-link"
             href="{{ .URL }}"
             target="_blank"
             rel="noopener"
@@ -99,7 +99,7 @@
         {{- end }}
       </div>
     </div>
-    <nav class="site-footer--menu" aria-label="Footer">
+    <nav class="footer--menu" aria-label="Footer">
       {{- range site.Menus.main }}
         {{- /* Subsections come from the same data as the header menus */}}
         {{- $items := slice }}
@@ -118,21 +118,21 @@
             {{- $items = $items | append (dict "Name" .Name "URL" .URL) }}
           {{- end }}
         {{- end }}
-        <div class="site-footer--column">
+        <div class="footer--column">
           {{- if .URL }}
             <a
-              class="site-footer--link is-title"
+              class="footer--link is-title"
               href="{{ .URL }}"
               {{- if eq $.RelPermalink .URL }} aria-current="page"{{ end }}
             >
               {{- .Name -}}
             </a>
           {{- else }}
-            <div class="site-footer--column-title">{{ .Name }}</div>
+            <div class="footer--column-title">{{ .Name }}</div>
           {{- end }}
           {{- range $items }}
             <a
-              class="site-footer--link"
+              class="footer--link"
               href="{{ .URL }}"
               {{- if eq $.RelPermalink .URL }} aria-current="page"{{ end }}
             >
@@ -142,11 +142,11 @@
         </div>
       {{- end }}
     </nav>
-    <div class="site-footer--legal">
-      <div class="site-footer--column">© {{ site.Title }} {{ $org.foundingDate }}–{{ dateFormat "2006" now }}</div>
-      <div class="site-footer--column">
+    <div class="footer--legal">
+      <div class="footer--column">© {{ site.Title }} {{ $org.foundingDate }}–{{ dateFormat "2006" now }}</div>
+      <div class="footer--column">
         <a
-          class="site-footer--link is-legal"
+          class="footer--link is-legal"
           href="{{ (site.GetPage "/privacy").RelPermalink }}"
           {{- if eq .RelPermalink "/privacy/" }} aria-current="page"{{ end }}
         >

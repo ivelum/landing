@@ -3,8 +3,6 @@
 @import './typography';
 @import './vars';
 
-@import './footer';
-
 .page-not-found {
   .wrapper {
     align-items: center;
@@ -15,6 +13,7 @@
   }
 
   .logo {
+    @include logo-colors;
     margin-top: 2rem;
     @include media-up(md) {
       margin-top: 3rem;

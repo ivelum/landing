@@ -10,10 +10,10 @@ const read = (timeZone, options) => Object.fromEntries(
     .map(({ type, value }) => [type, value]),
 );
 
-const clocks = [...document.querySelectorAll('.site-footer--office')].map((root) => ({
+const clocks = [...document.querySelectorAll('.footer--office')].map((root) => ({
   timeZone: root.dataset.tz,
   city: root.dataset.city,
-  face: root.querySelector('.site-footer--clock'),
+  face: root.querySelector('.footer--clock'),
   hands: root.querySelector('[data-clock-hands]'),
   hourHand: root.querySelector('[data-clock-hour]'),
   minuteHand: root.querySelector('[data-clock-minute]'),
