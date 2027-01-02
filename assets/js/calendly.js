@@ -97,9 +97,6 @@ import * as params from '@params';
 
   close.addEventListener('click', () => modal.close());
 
-  // The blog asks for Calendly only when the popup opens
-  if ('loadOnClick' in modal.dataset) return;
-
   // Calendly is heavy (widget.js, then the booking page with reCAPTCHA and
   // Stripe), so it starts a second after the page has loaded rather than
   // right at the load event, leaving that second to the page itself.
@@ -110,12 +107,13 @@ import * as params from '@params';
     window.addEventListener('load', preloadLater, { once: true });
   }
 
-  if ('IntersectionObserver' in window) {
+  const footer = document.querySelector('.site-footer, .footer--blog');
+  if (footer && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();
       preload();
     }, { rootMargin: '600px 0px' });
-    observer.observe(document.querySelector('.site-footer'));
+    observer.observe(footer);
   }
 })();

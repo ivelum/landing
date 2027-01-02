@@ -4,8 +4,7 @@
 // - analytics: PostHog, started through window.loadPostHog (posthog.html);
 // - marketing: RB2B visitor identification, started through window.loadRb2b
 //   (rb2b.html).
-// Calendly, Crisp and YouTube are not here: they load only when the visitor
-// clicks to use them.
+// Calendly preloads in calendly.js. Crisp and YouTube load on interaction.
 //
 // Bump `revision` whenever the list of cookies or services changes, so that
 // everyone is asked again.
