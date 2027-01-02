@@ -176,7 +176,7 @@ full-stack development, now it’s easier to do it than ever.
 
 But what do full-stack developers do, those who were already full-stack before
 AI? Well, they have an opportunity to expand even further. This is what we call
-a [Product Builder](/blog/product-builders/): one person who can work on
+a Full-stack Developer 2.0, or [Product Builder](/blog/product-builders/): one person who can work on
 product, design, engineering, and security.
 
 ![Product Builder](product-builder.png)
