@@ -4,8 +4,6 @@ description: 'How we hire software developers in the AI era: no CVs, no live cod
 author: Denis Stebunov
 thumbnail: thumbnail.png
 date: 2026-12-23T10:28:00+0200
-aliases:
-  - /blog/hiring-developers-before-and-after-ai/
 ---
 
 {{< youtube id="RFDJJzZzU5M" title="Hiring in the AI era: What has actually changed // BuildStuff 2026" >}}
